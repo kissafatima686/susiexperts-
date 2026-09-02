@@ -1,26 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './StrategicSection.css';
 
 const strategicCards = [
   {
     title: 'Immigration for Professionals',
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-    link: '#services'
+    link: '/immigration/business-immigration-lawyers'
   },
   {
     title: 'Immigration for Investors',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-    link: '#services'
+    link: '/immigration/investor-visa-lawyers'
   },
   {
     title: 'Federal Immigration Litigation',
     image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-    link: '#services'
+    link: '/immigration/federal-immigration-litigation'
   },
   {
     title: 'Corporate Concierge Immigration Services',
     image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80',
-    link: '#services'
+    link: '/immigration/corporate-concierge'
   }
 ];
 
@@ -84,8 +85,8 @@ export default function StrategicSection() {
         {/* 2x2 Grid of Visual Cards: Slides Down to Top */}
         <div className="strategic-cards-grid">
           {strategicCards.map((card, index) => (
-            <a 
-              href={card.link} 
+            <Link 
+              to={card.link} 
               className={`strategic-card slide-from-bottom card-delay-${index + 1}`} 
               key={index}
             >
@@ -100,7 +101,7 @@ export default function StrategicSection() {
                   </svg>
                 </div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
