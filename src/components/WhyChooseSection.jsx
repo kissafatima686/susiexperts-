@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './WhyChooseSection.css';
 
 const statsData = [
@@ -83,13 +83,36 @@ const faqData = [
 
 export default function WhyChooseSection() {
   const [openIndex, setOpenIndex] = useState(0); // First item open by default
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section className="why-section" id="why-us">
+    <section className={`why-section ${isVisible ? 'in-view' : ''}`} id="why-us" ref={sectionRef}>
       <div className="why-container">
         
         {/* Top Header with Cursive 'Why' Watermark */}
@@ -101,7 +124,7 @@ export default function WhyChooseSection() {
         {/* 4 Stats Metric Columns */}
         <div className="why-stats-grid">
           {statsData.map((item, idx) => (
-            <div className="why-stat-column" key={idx}>
+            <div className={`why-stat-column card-delay-${idx + 1}`} key={idx}>
               <div className="why-stat-icon-wrap">{item.icon}</div>
               <div className="why-stat-number">{item.number}</div>
               <div className="why-stat-label">{item.label}</div>
