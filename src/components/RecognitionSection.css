@@ -1,0 +1,289 @@
+.recognition-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 4.5rem 3.5rem;
+  font-family: var(--font-family);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.recognition-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.recognition-title {
+  font-family: var(--font-family);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #002868; /* Deep navy blue matching colombohurdlaw.com */
+  margin-bottom: 2.25rem;
+  letter-spacing: -0.015em;
+}
+
+.recognition-subtitle {
+  font-size: 0.86rem;
+  color: #6b7280;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.recognition-badges-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.recognition-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(100%);
+  opacity: 0.82;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.recognition-badge:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Badge 0: Google 5-Star */
+.google-badge {
+  padding: 0.35rem 0.75rem;
+}
+
+.google-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.google-logo-text {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #27272a;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.google-stars {
+  color: #d4882b;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+
+/* Badge 1: BBB A+ */
+.bbb-badge {
+  border: 1.5px solid #52525b;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  background-color: #ffffff;
+}
+
+.bbb-content {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bbb-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #27272a;
+}
+
+.bbb-flame {
+  width: 18px;
+  height: 18px;
+}
+
+.bbb-text {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.bbb-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #d4d4d8;
+}
+
+.bbb-right {
+  display: flex;
+  align-items: center;
+}
+
+.bbb-rating {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.2px;
+}
+
+/* Badge 2: Martindale-Hubbell AV Preeminent */
+.av-badge {
+  background-color: #3f3f46;
+  color: #ffffff;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid #27272a;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.2);
+}
+
+.av-content {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.av-top-label {
+  font-size: 0.52rem;
+  color: #d4d4d8;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+  text-align: right;
+}
+
+.av-top-label sup {
+  font-size: 0.4rem;
+}
+
+.av-main-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.av-crest {
+  font-size: 1.1rem;
+  font-weight: 900;
+  font-style: italic;
+  font-family: Georgia, serif;
+  color: #ffffff;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 2px;
+  letter-spacing: -1px;
+  background: rgba(255,255,255,0.08);
+}
+
+.av-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.av-preeminent {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.av-preeminent sup {
+  font-size: 0.45rem;
+}
+
+.av-subtext {
+  font-size: 0.48rem;
+  color: #e4e4e7;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+  max-width: 140px;
+}
+
+/* Badge 3: Super Lawyers */
+.super-lawyers-badge {
+  border: 1.5px solid #71717a;
+  border-radius: 6px;
+  padding: 0.4rem 1.15rem;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.sl-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sl-top-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #52525b;
+  margin-bottom: 1px;
+  position: relative;
+  background: #ffffff;
+  padding: 0 4px;
+}
+
+.sl-logo-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #27272a;
+  letter-spacing: -0.5px;
+}
+
+.sl-reg {
+  font-size: 0.55rem;
+  vertical-align: super;
+  font-family: sans-serif;
+}
+
+/* Badge 4: Chambers and Partners */
+.chambers-badge {
+  padding: 0.4rem 0.85rem;
+}
+
+.chambers-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chambers-main {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #27272a;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.chambers-sub {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #52525b;
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .recognition-section {
+    padding: 3.5rem 1.5rem;
+  }
+  .recognition-title {
+    font-size: 1.35rem;
+  }
+  .recognition-badges-grid {
+    gap: 1.75rem;
+  }
+}

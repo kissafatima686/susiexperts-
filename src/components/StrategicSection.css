@@ -1,0 +1,246 @@
+.strategic-section {
+  position: relative;
+  width: 100%;
+  background-color: #e5e7f3; /* Light blue / lavender ice tint matching screenshot */
+  padding: 6rem 3.5rem 6.5rem 3.5rem;
+  font-family: var(--font-family);
+  overflow: hidden;
+}
+
+/* Watermark emblem on right bottom */
+.strategic-watermark {
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 440px;
+  height: 440px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.strategic-container {
+  max-width: 980px; /* Centered compact elegant width matching screenshot */
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Top 2-Column Header */
+.strategic-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+  overflow: hidden;
+}
+
+/* Heading: Slide In From Left to Right */
+.strategic-title-col.slide-from-left {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.strategic-section.in-view .strategic-title-col.slide-from-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.strategic-title {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 600;
+  color: #031536; /* Deep navy tone */
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  max-width: 360px;
+}
+
+/* Description: Slide In From Right to Left */
+.strategic-desc-col.slide-from-right {
+  opacity: 0;
+  transform: translateX(70px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  will-change: transform, opacity;
+}
+
+.strategic-section.in-view .strategic-desc-col.slide-from-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.strategic-description {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #475569; /* Slate grey */
+  font-weight: 400;
+}
+
+/* 2x2 Grid of Rounded Rectangle Cards: Slide Down to Top */
+.strategic-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.strategic-card.slide-from-bottom {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.strategic-section.in-view .strategic-card.slide-from-bottom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-delay-1 { transition-delay: 0.15s; }
+.card-delay-2 { transition-delay: 0.25s; }
+.card-delay-3 { transition-delay: 0.35s; }
+.card-delay-4 { transition-delay: 0.45s; }
+
+.strategic-card {
+  position: relative;
+  width: 100%;
+  height: 195px; /* Proportional elegant rectangular height matching screenshot */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(3, 21, 54, 0.12);
+  transition: all 0.35s ease;
+}
+
+.strategic-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+/* Dark Navy cinematic gradient overlay */
+.strategic-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 21, 54, 0.3) 0%,
+    rgba(3, 21, 54, 0.72) 55%,
+    rgba(3, 21, 54, 0.94) 100%
+  );
+  transition: background 0.35s ease;
+  z-index: 2;
+}
+
+.strategic-card:hover .strategic-card-img {
+  transform: scale(1.06);
+}
+
+.strategic-card:hover .strategic-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 21, 54, 0.18) 0%,
+    rgba(3, 21, 54, 0.62) 50%,
+    rgba(3, 21, 54, 0.9) 100%
+  );
+}
+
+/* Card Content Bar at Bottom */
+.strategic-card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.strategic-card-title {
+  font-family: var(--font-family);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* White Circle Arrow Button */
+.strategic-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #031536;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
+}
+
+.strategic-arrow-btn svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s ease;
+}
+
+.strategic-card:hover .strategic-arrow-btn {
+  background-color: var(--accent-beige);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.strategic-card:hover .strategic-arrow-btn svg {
+  transform: translate(1px, -1px);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .strategic-header-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .strategic-title {
+    font-size: 1.85rem;
+    max-width: 100%;
+  }
+  .strategic-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .strategic-card {
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .strategic-section {
+    padding: 4rem 1.5rem;
+  }
+  .strategic-title {
+    font-size: 1.65rem;
+  }
+  .strategic-card-title {
+    font-size: 0.95rem;
+  }
+  .strategic-card-content {
+    padding: 1rem 1.2rem;
+  }
+}

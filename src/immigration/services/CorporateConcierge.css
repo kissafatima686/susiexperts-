@@ -1,0 +1,166 @@
+/* Corporate Concierge Immigration Services Page - Exact Colombo & Hurd Theme */
+.corporate-concierge-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-top: 0;
+  color: var(--charcoal-black);
+}
+
+/* Practice Hero Banner - Rich Dark to Medium Blue Linear Gradient */
+.corporate-concierge-page .practice-hero-banner {
+  width: 100%;
+  background: linear-gradient(115deg, #020d22 0%, #031c44 45%, #00367d 100%);
+  padding: 160px 0 100px 0; /* 160px top padding (accounting for fixed header offset) and 100px bottom padding matching DevTools */
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+.corporate-concierge-page .practice-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px; /* 30px side padding matching DevTools box model */
+  box-sizing: border-box;
+}
+
+.corporate-concierge-page .practice-hero-content {
+  max-width: 780px; /* Content box width matching DevTools box model */
+  display: flex;
+  flex-direction: column;
+}
+
+.corporate-concierge-page .practice-hero-title {
+  font-family: var(--font-family);
+  font-size: 2.25rem; /* ~36px */
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* ========================================================= */
+/* MAIN NARRATIVE SECTION                                    */
+/* ========================================================= */
+.corporate-concierge-page .corporate-narrative-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.corporate-concierge-page .corporate-narrative-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.corporate-concierge-page .corporate-main-heading {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.corporate-concierge-page .corporate-block {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.corporate-concierge-page .corporate-h3 {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  line-height: 1.3;
+}
+
+.corporate-concierge-page .corporate-p {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.corporate-concierge-page .corporate-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Light Gray Email Callout Box */
+.corporate-concierge-page .corporate-email-card {
+  background-color: #f3f4f6; /* Matching light gray box in media_1788279687132.png */
+  border-radius: 6px;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  margin: 2.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.corporate-concierge-page .email-card-text {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.corporate-concierge-page .email-card-link {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-decoration: underline;
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.corporate-concierge-page .email-card-link:hover {
+  color: #004494;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .corporate-concierge-page .practice-hero-banner {
+    padding: 130px 0 70px 0;
+  }
+  .corporate-concierge-page .practice-hero-title {
+    font-size: 2rem;
+  }
+  .corporate-concierge-page .corporate-narrative-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .corporate-concierge-page .corporate-main-heading {
+    font-size: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .corporate-concierge-page .corporate-h3 {
+    font-size: 1.25rem;
+  }
+  .corporate-concierge-page .corporate-email-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .corporate-concierge-page .email-card-text {
+    font-size: 0.98rem;
+  }
+  .corporate-concierge-page .email-card-link {
+    font-size: 1.05rem;
+  }
+}
+

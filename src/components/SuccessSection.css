@@ -1,0 +1,515 @@
+.success-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  font-family: var(--font-family);
+  position: relative;
+  border-top: 1px solid #f1f5f9;
+}
+
+.success-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+/* Top Header */
+.success-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-cursive {
+  font-family: 'Playfair Display', Georgia, 'Great Vibes', cursive, serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  color: #64748b;
+  display: block;
+  margin-bottom: -0.65rem;
+  font-weight: 400;
+}
+
+.success-title {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 600;
+  color: #002868;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+/* Main 2-Column Grid */
+.success-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 3.5rem;
+  align-items: end;
+  overflow: visible;
+}
+
+/* Left Column: Slide In Animations */
+.media-mentions-col.slide-from-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.success-section.in-view .media-mentions-col.slide-from-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Right Column: Slide In Animations */
+.case-study-col.slide-from-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  will-change: transform, opacity;
+}
+
+.success-section.in-view .case-study-col.slide-from-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Left Column: Media Mentions */
+.media-mentions-col {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.5rem;
+}
+
+.media-divider-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.divider-line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #cbd5e1;
+}
+
+.divider-text {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #002868;
+  letter-spacing: -0.01em;
+}
+
+.media-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 1.5rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.media-logo-item {
+  color: #94a3b8;
+  font-weight: 700;
+  text-align: center;
+  transition: color 0.25s ease;
+  user-select: none;
+}
+
+.media-logo-item:hover {
+  color: #002868;
+}
+
+.wsj-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  grid-column: span 1;
+}
+
+.abc-logo {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.abc-badge {
+  background-color: #94a3b8;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  padding: 2px 4px;
+  font-weight: 800;
+}
+
+.reuters-logo {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reuters-dots {
+  color: #94a3b8;
+  font-size: 0.65rem;
+}
+
+.univision-logo {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.fox-logo {
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.fox-box {
+  background-color: #94a3b8;
+  color: #ffffff;
+  padding: 1px 3px;
+  font-size: 0.7rem;
+  border-radius: 2px;
+}
+
+.telemundo-logo {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.telemundo-t {
+  border: 1.5px solid #94a3b8;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+}
+
+.forbes-logo {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-style: italic;
+  grid-column: 1 / 2;
+}
+
+.nyt-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  grid-column: 2 / 4;
+}
+
+/* Right Column: Featured Case Study matching media_1788287523719.png */
+.case-study-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-study-wrapper {
+  position: relative;
+}
+
+/* Card Container */
+.case-study-card {
+  background-color: #002868; /* Signature navy blue matching screenshot */
+  border-radius: 16px;
+  padding: 2.75rem 2.25rem 2.25rem 180px; /* Leaves space on left for overlapping poster card */
+  margin-top: 30px;
+  position: relative;
+  box-shadow: 0 12px 35px rgba(0, 40, 104, 0.18);
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Top Right Badge Tab */
+.case-study-badge-tab {
+  position: absolute;
+  top: -28px;
+  right: 30px;
+  background-color: #ffffff;
+  color: #94a3b8;
+  padding: 6px 22px;
+  border-radius: 12px 12px 0 0;
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Overlapping Poster Image Card (Top Left) */
+.case-poster-overlapping {
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 195px;
+  height: 255px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  z-index: 5;
+}
+
+.poster-graphic-card {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #b8d4f2 0%, #dbe9f8 60%, #eaf3fd 100%);
+  padding: 1.25rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.poster-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #002868;
+}
+
+.poster-h-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #002868;
+}
+
+.poster-title-text {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002868;
+  line-height: 1.25;
+  margin-top: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.poster-flag-footer {
+  margin-top: auto;
+  margin-left: -1.15rem;
+  margin-right: -1.15rem;
+  margin-bottom: -1.15rem;
+  width: calc(100% + 2.3rem);
+  height: 75px;
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+}
+
+.poster-flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+/* Right Content */
+.case-right-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-grow: 1;
+}
+
+.case-main-title {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+  letter-spacing: -0.015em;
+}
+
+.case-description-para {
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+/* Bottom Row inside card: Read Action on Left, Meta Tags on Right */
+.case-card-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.read-case-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.read-case-text {
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.read-case-arrow-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.read-case-arrow-circle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.read-case-action-btn:hover .read-case-arrow-circle {
+  background-color: #ffffff;
+  color: #002868;
+}
+
+.case-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.meta-tag-role {
+  color: #ffffff;
+}
+
+.meta-country {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ffffff;
+}
+
+.flag-dutch {
+  font-size: 1.15rem;
+}
+
+/* Bottom Page Link */
+.all-cases-link-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.all-cases-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #002868;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.all-cases-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.all-cases-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.all-cases-link:hover .all-cases-arrow {
+  background-color: #002868;
+  color: #ffffff;
+  border-color: #002868;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .success-main-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .case-study-card {
+    padding: 2.25rem 1.75rem 1.75rem 1.75rem;
+  }
+  .case-poster-overlapping {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .success-section {
+    padding: 4rem 1.5rem;
+  }
+  .success-cursive {
+    font-size: 1.85rem;
+  }
+  .success-title {
+    font-size: 1.75rem;
+  }
+  .media-logos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nyt-logo {
+    grid-column: span 2;
+  }
+}

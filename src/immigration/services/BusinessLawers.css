@@ -1,0 +1,273 @@
+/* Business Immigration Lawyers Page - Exact Colombo & Hurd Theme */
+.business-lawyers-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-top: 0;
+  color: var(--charcoal-black);
+}
+
+/* Practice Hero Banner - Rich Dark to Medium Blue Linear Gradient */
+.practice-hero-banner {
+  width: 100%;
+  background: linear-gradient(115deg, #020d22 0%, #031c44 45%, #00367d 100%);
+  padding: 160px 0 100px 0; /* 160px top padding (accounting for fixed header offset) and 100px bottom padding matching DevTools */
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+.practice-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px; /* 30px side padding matching DevTools box model */
+  box-sizing: border-box;
+}
+
+.practice-hero-content {
+  max-width: 780px; /* Content box width matching DevTools box model */
+  display: flex;
+  flex-direction: column;
+}
+
+.practice-hero-title {
+  font-family: var(--font-family);
+  font-size: 2.6rem; /* ~41px */
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.practice-hero-description {
+  font-family: var(--font-family);
+  font-size: 1.05rem; /* ~17px */
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  font-weight: 400;
+  max-width: 695px; /* Exact 695px width from Chrome DevTools inspector! */
+}
+
+/* ========================================================= */
+/* WAYS WE HELP SECTION                                      */
+/* ========================================================= */
+.ways-we-help-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.ways-we-help-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.ways-we-help-heading {
+  font-family: var(--font-family);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #002868;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 4rem;
+  letter-spacing: -0.01em;
+}
+
+.ways-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+}
+
+.ways-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.ways-column-title {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 600; /* Clean medium font weight */
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px solid #000000; /* Bold Black Divider Line */
+}
+
+.visa-item-card {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1.5px solid #000000; /* Bold Black Divider Line */
+  transition: all 0.2s ease;
+}
+
+.visa-item-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.visa-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #002868;
+  margin-bottom: 0.65rem;
+}
+
+.visa-item-title {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #002868;
+  transition: color 0.2s ease;
+}
+
+/* Arrow Circle Container - Enlarged Size */
+.visa-arrow-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease;
+}
+
+.visa-arrow-icon {
+  width: 21px;
+  height: 21px;
+  color: #002868;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover Animation: Arrow badge fills with dark navy circle, icon turns white */
+.visa-item-header:hover .visa-arrow-circle {
+  background-color: #031536; /* Dark navy circle background */
+  box-shadow: 0 4px 12px rgba(3, 21, 54, 0.25);
+}
+
+.visa-item-header:hover .visa-arrow-icon {
+  color: #ffffff; /* White arrow inside dark navy circle */
+  transform: translate(1px, -1px);
+}
+
+.visa-item-header:hover .visa-item-title {
+  color: #002868;
+}
+
+.visa-item-description {
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #4a5568;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ========================================================= */
+/* WHY CHOOSE SECTION                                        */
+/* ========================================================= */
+.why-choose-lawyers-section {
+  width: 100%;
+  background-color: #eef2f9;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.why-choose-lawyers-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.why-choose-lawyers-title {
+  font-family: var(--font-family);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #002868;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.why-choose-lawyers-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.why-choose-lawyers-item {
+  border-top: 1px solid #d0d7e5;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.why-choose-item-title {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  line-height: 1.35;
+}
+
+.why-choose-item-desc {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #4a5568;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .ways-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .practice-hero-banner {
+    padding: 130px 0 70px 0;
+  }
+  .practice-hero-title {
+    font-size: 2rem;
+  }
+  .practice-hero-description {
+    font-size: 0.98rem;
+  }
+  .ways-we-help-section {
+    padding: 3.5rem 0 4rem 0;
+  }
+  .ways-we-help-heading {
+    font-size: 1.85rem;
+    margin-bottom: 2.5rem;
+  }
+  .why-choose-lawyers-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .why-choose-lawyers-title {
+    font-size: 1.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .why-choose-item-title {
+    font-size: 1.05rem;
+  }
+}
+

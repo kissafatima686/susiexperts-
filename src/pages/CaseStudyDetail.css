@@ -1,0 +1,477 @@
+/* Case Study Detail Page Styles */
+.case-detail-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 155px 0 0 0; /* Zero bottom padding so CTA banner connects seamlessly */
+  box-sizing: border-box;
+  color: var(--charcoal-black);
+}
+
+.case-detail-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.case-detail-main-title {
+  font-family: var(--font-family);
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: #002868; /* Exact deep navy title matching screenshot */
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 2.8rem;
+  letter-spacing: -0.015em;
+  max-width: 960px;
+}
+
+/* 2-Column Grid Layout */
+.case-detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* Left Column Content */
+.case-detail-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-country-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.case-flag-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.case-country-name {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.case-role-subtitle {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #002868; /* Deep navy subhead */
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.case-detail-p {
+  font-family: var(--font-family);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #475569;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.case-detail-p strong {
+  color: #002868;
+  font-weight: 600;
+}
+
+/* Evaluate My Profile Pill CTA Button */
+.case-detail-cta-wrapper {
+  margin-top: 1.75rem;
+}
+
+.btn-evaluate-profile {
+  display: inline-block;
+  background-color: #cf9f6c; /* Exact gold/tan color matching reference */
+  color: #ffffff;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(207, 159, 108, 0.3);
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.btn-evaluate-profile:hover {
+  background-color: #031536 !important; /* Dark Navy Blue upon hover */
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 21, 54, 0.45);
+}
+
+/* Right Column Image Box */
+.case-detail-right-col {
+  width: 100%;
+}
+
+.case-detail-image-box {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.case-detail-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Two Decades Turning Economic Insight Into Opportunity Section */
+.case-insight-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 5rem auto 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.case-insight-container {
+  background-color: #eef2f6; /* Soft lavender / ice blue tint matching screenshot */
+  border-radius: 24px;
+  padding: 4.5rem 4rem;
+  box-sizing: border-box;
+}
+
+.case-insight-title {
+  font-family: var(--font-family);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #002868; /* Exact deep navy title matching reference */
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.015em;
+  max-width: 850px;
+}
+
+.case-insight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.insight-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.visa-category-label {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #002868;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.i797-document-box {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #cbd5e1;
+}
+
+.i797-doc-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.insight-right-col {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.5rem;
+}
+
+.insight-p {
+  font-family: var(--font-family);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #334155;
+  margin-top: 0;
+  margin-bottom: 1.65rem;
+  font-weight: 400;
+}
+
+.insight-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Technical Breakdown Sections */
+.case-narrative-breakdown {
+  width: 100%;
+  max-width: 1100px;
+  margin: 5rem auto 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.case-narrative-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.narrative-step-block {
+  margin-bottom: 4rem;
+}
+
+.step-prelabel {
+  display: block;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #94a3b8; /* Muted slate grey pretitle matching screenshot */
+  margin-bottom: 0.65rem;
+}
+
+.step-heading {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 600;
+  color: #002868; /* Exact deep navy title matching screenshot */
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 1.65rem;
+  letter-spacing: -0.015em;
+}
+
+.step-p {
+  font-family: var(--font-family);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #475569;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.step-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Case Overview Table */
+.case-overview-table-wrapper {
+  margin-bottom: 4.5rem;
+}
+
+.overview-table-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  margin-top: 0.75rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.case-overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+}
+
+.case-overview-table thead tr {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.case-overview-table th {
+  padding: 0.95rem 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.case-overview-table td {
+  padding: 0.95rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.case-overview-table tr:last-child td {
+  border-bottom: none;
+}
+
+.case-overview-table td.col-label {
+  font-weight: 700;
+  color: #1e293b;
+  width: 32%;
+}
+
+/* Attorney Perspective Card Box */
+.attorney-perspective-wrapper {
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.perspective-badge-tab {
+  display: inline-block;
+  background-color: #ffffff;
+  padding: 0.55rem 1.35rem;
+  border-radius: 12px 12px 0 0;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+}
+
+.perspective-card-box {
+  background-color: #eef2f6; /* Soft lavender / ice blue box matching screenshot */
+  border-radius: 0 20px 20px 20px;
+  padding: 3.5rem 3.25rem;
+  box-sizing: border-box;
+}
+
+.perspective-card-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.attorney-profile-mini-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mini-photo-wrapper {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.mini-attorney-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-arrow-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.mini-arrow-btn:hover {
+  background-color: #002868;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.mini-arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mini-attorney-name {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002868;
+  margin: 0 0 0.25rem 0;
+}
+
+.mini-attorney-role {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.attorney-quote-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.attorney-quote-text {
+  font-family: var(--font-family);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: #002868; /* Exact navy quote text */
+  font-style: italic;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+}
+
+/* Disclaimer Footnote */
+.case-legal-disclaimer {
+  font-family: var(--font-family);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 2rem;
+  margin-bottom: 5rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .case-detail-page {
+    padding-top: 130px;
+  }
+  .case-detail-grid,
+  .case-insight-grid,
+  .perspective-card-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .insight-right-col {
+    padding-top: 0;
+  }
+  .case-insight-container,
+  .perspective-card-box {
+    padding: 2.5rem 1.75rem;
+  }
+  .case-detail-main-title,
+  .case-insight-title,
+  .step-heading {
+    font-size: 1.9rem;
+  }
+}

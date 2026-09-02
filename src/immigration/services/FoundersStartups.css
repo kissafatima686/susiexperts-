@@ -1,0 +1,696 @@
+/* U.S. Immigration for Founders Page - Exact Colombo & Hurd Theme */
+.founders-startups-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-top: 0;
+  color: var(--charcoal-black);
+}
+
+/* Practice Hero Banner - Rich Dark to Medium Blue Linear Gradient */
+.founders-startups-page .practice-hero-banner {
+  width: 100%;
+  background: linear-gradient(115deg, #020d22 0%, #031c44 45%, #00367d 100%);
+  padding: 160px 0 100px 0; /* 160px top padding (accounting for fixed header offset) and 100px bottom padding matching DevTools */
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+.founders-startups-page .practice-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px; /* 30px side padding matching DevTools box model */
+  box-sizing: border-box;
+}
+
+.founders-startups-page .practice-hero-content {
+  max-width: 780px; /* Content box width matching DevTools box model */
+  display: flex;
+  flex-direction: column;
+}
+
+.founders-startups-page .practice-hero-title {
+  font-family: var(--font-family);
+  font-size: 2.25rem; /* ~36px */
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.founders-startups-page .practice-hero-description {
+  font-family: var(--font-family);
+  font-size: 0.96rem; /* ~15.5px */
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  margin-bottom: 1.75rem;
+  font-weight: 400;
+  max-width: 695px;
+}
+
+/* Green Checkmark Bullet List */
+.founders-startups-page .hero-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.founders-startups-page .hero-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  color: #ffffff;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.founders-startups-page .green-check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #84cc16; /* Bright lime green badge */
+  color: #031c44; /* Dark navy check icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.founders-startups-page .green-check-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ========================================================= */
+/* BUILD AND SCALE YOUR STARTUP SECTION                      */
+/* ========================================================= */
+.founders-startups-page .build-scale-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .build-scale-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .build-scale-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.founders-startups-page .build-scale-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.founders-startups-page .build-scale-title {
+  font-family: var(--font-family);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #002868;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.founders-startups-page .build-scale-para {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-top: 0;
+  margin-bottom: 1.35rem;
+  font-weight: 400;
+}
+
+.founders-startups-page .build-scale-para:last-of-type {
+  margin-bottom: 0;
+}
+
+.founders-startups-page .build-scale-image-wrap {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.founders-startups-page .build-scale-img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ========================================================= */
+/* VISA OPTIONS FOR FOUNDERS SECTION                         */
+/* ========================================================= */
+.founders-startups-page .visa-options-section {
+  width: 100%;
+  background-color: #eef2f9; /* Light blue background as shown in screenshot */
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .visa-options-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .visa-options-heading {
+  font-family: var(--font-family);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #002868;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 4rem;
+  letter-spacing: -0.01em;
+}
+
+.founders-startups-page .ways-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+}
+
+.founders-startups-page .ways-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.founders-startups-page .ways-column-title {
+  font-family: var(--font-family);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.founders-startups-page .visa-item-card {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.founders-startups-page .visa-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #002868;
+  margin-bottom: 0.5rem;
+}
+
+.founders-startups-page .visa-item-title {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #002868;
+  transition: color 0.2s ease;
+}
+
+.founders-startups-page .visa-arrow-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.founders-startups-page .visa-arrow-icon {
+  width: 20px;
+  height: 20px;
+  color: #002868;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.founders-startups-page .visa-item-header:hover .visa-arrow-circle {
+  background-color: #031536;
+  box-shadow: 0 4px 12px rgba(3, 21, 54, 0.25);
+}
+
+.founders-startups-page .visa-item-header:hover .visa-arrow-icon {
+  color: #ffffff;
+  transform: translate(1px, -1px);
+}
+
+.founders-startups-page .visa-item-description {
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ========================================================= */
+/* STARTUP VISA GUIDE SECTION                                */
+/* ========================================================= */
+.founders-startups-page .startup-guide-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .startup-guide-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .guide-main-heading {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  letter-spacing: -0.015em;
+}
+
+.founders-startups-page .guide-block {
+  margin-bottom: 3.5rem;
+}
+
+.founders-startups-page .guide-h3 {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #002868;
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.3;
+}
+
+.founders-startups-page .guide-h4 {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #002868;
+  margin-top: 1.75rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.35;
+}
+
+.founders-startups-page .guide-p {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.founders-startups-page .guide-list {
+  padding-left: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.founders-startups-page .guide-list li {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-bottom: 0.85rem;
+}
+
+.founders-startups-page .guide-steps-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.founders-startups-page .guide-steps-list li {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-bottom: 1rem;
+  padding-left: 0;
+}
+
+.founders-startups-page .guide-link-note {
+  font-size: 0.92rem;
+  color: #4a5568;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.founders-startups-page .text-inline-link {
+  color: #002868;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.founders-startups-page .text-inline-link:hover {
+  color: #004494;
+}
+
+.founders-startups-page .guide-note-box {
+  background-color: #f7fafc;
+  border-left: 4px solid #002868;
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #2d3748;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Callout Card ("See if you qualify...") */
+.founders-startups-page .profile-eval-card {
+  background-color: #eef2f9; /* Light lavender-blue card as shown in screenshot */
+  border-radius: 16px;
+  padding: 3.25rem 2rem;
+  text-align: center;
+  margin: 3rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.founders-startups-page .eval-card-title {
+  font-family: var(--font-family);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+}
+
+.founders-startups-page .eval-card-subtitle {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  color: #4a5568;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+}
+
+.founders-startups-page .btn-evaluate-pill {
+  display: inline-block;
+  background-color: #d4882b; /* Gold/Tan pill button as shown in screenshot */
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(212, 136, 43, 0.25);
+}
+
+.founders-startups-page .btn-evaluate-pill:hover {
+  background-color: #be751f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 136, 43, 0.35);
+  color: #ffffff;
+}
+
+/* ========================================================= */
+/* FREQUENTLY ASKED QUESTIONS SECTION                        */
+/* ========================================================= */
+.founders-startups-page .faq-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .faq-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .faq-main-heading {
+  font-family: var(--font-family);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #002868;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  letter-spacing: -0.015em;
+}
+
+.founders-startups-page .faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.founders-startups-page .faq-accordion-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.founders-startups-page .faq-accordion-item.is-open {
+  border-color: #002868;
+  box-shadow: 0 4px 12px rgba(0, 40, 104, 0.06);
+}
+
+.founders-startups-page .faq-question-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #002868;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease;
+}
+
+.founders-startups-page .faq-question-text {
+  flex-grow: 1;
+  padding-right: 1rem;
+}
+
+.founders-startups-page .faq-toggle-icon {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #002868;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.founders-startups-page .faq-answer-content {
+  padding: 0 1.5rem 1.25rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.founders-startups-page .faq-answer-text {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #4a5568;
+  margin: 0.75rem 0 0 0;
+}
+
+.founders-startups-page .faq-footer-note {
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  color: #4a5568;
+  text-align: center;
+  margin: 0;
+}
+
+.founders-startups-page .faq-here-link {
+  color: #002868;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.founders-startups-page .faq-here-link:hover {
+  color: #004494;
+}
+
+/* ========================================================= */
+/* CLIENT SUCCESS STORIES SECTION                            */
+/* ========================================================= */
+.founders-startups-page .client-success-stories-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .client-success-stories-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.founders-startups-page .stories-main-heading {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 3rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.founders-startups-page .story-block {
+  margin-bottom: 2.75rem;
+}
+
+.founders-startups-page .story-block:last-child {
+  margin-bottom: 0;
+}
+
+.founders-startups-page .story-title {
+  font-family: var(--font-family);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+.founders-startups-page .story-text {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin: 0;
+  font-weight: 400;
+}
+
+.founders-startups-page .story-text strong {
+  color: #002868;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .founders-startups-page .ways-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .founders-startups-page .practice-hero-banner {
+    padding: 130px 0 70px 0;
+  }
+  .founders-startups-page .practice-hero-title {
+    font-size: 2rem;
+  }
+  .founders-startups-page .practice-hero-description {
+    font-size: 0.98rem;
+  }
+  .founders-startups-page .build-scale-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .founders-startups-page .build-scale-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .founders-startups-page .visa-options-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .founders-startups-page .visa-options-heading {
+    font-size: 1.85rem;
+    margin-bottom: 2.5rem;
+  }
+  .founders-startups-page .startup-guide-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .founders-startups-page .guide-main-heading {
+    font-size: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .founders-startups-page .guide-h3 {
+    font-size: 1.25rem;
+  }
+  .founders-startups-page .profile-eval-card {
+    padding: 2.5rem 1.5rem;
+  }
+  .founders-startups-page .eval-card-title {
+    font-size: 1.35rem;
+  }
+  .founders-startups-page .faq-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .founders-startups-page .faq-main-heading {
+    font-size: 1.85rem;
+    margin-bottom: 2.5rem;
+  }
+  .founders-startups-page .faq-question-btn {
+    font-size: 0.98rem;
+    padding: 1.1rem 1.25rem;
+  }
+  .founders-startups-page .client-success-stories-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .founders-startups-page .stories-main-heading {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .founders-startups-page .story-title {
+    font-size: 1.15rem;
+  }
+}
+
+
+
+
+

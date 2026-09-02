@@ -1,0 +1,159 @@
+.stats-bar-section {
+  width: 100%;
+  background-color: #071527; /* Deepest Midnight Navy */
+  border-top: 1px solid rgba(197, 160, 89, 0.3);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  color: var(--white);
+  padding: 1.75rem 3rem;
+  font-family: var(--font-sans);
+}
+
+.stats-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.stat-block {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+/* Clutch Wreath Badge Image Styling */
+.clutch-wreath-img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.stat-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-beige);
+  letter-spacing: 0.75px;
+  margin-bottom: 0.15rem;
+}
+
+.main-stat-title {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.1rem;
+  letter-spacing: -0.01em;
+}
+
+.bottom-desc {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  color: #cbd5e1;
+}
+
+.bottom-desc strong {
+  color: var(--accent-beige);
+}
+
+/* Ratings Blocks */
+.rating-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.stars {
+  color: var(--accent-gold);
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.score {
+  font-family: var(--font-family);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.rating-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviews-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  opacity: 0.95;
+  margin-bottom: 0.1rem;
+}
+
+.platform-text {
+  font-size: 0.72rem;
+  opacity: 0.8;
+  color: #cbd5e1;
+}
+
+.clutch-text-brand {
+  font-weight: 700;
+  color: var(--white);
+}
+
+.trustpilot-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #00b67a; /* Trustpilot green */
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tp-star {
+  color: var(--accent-gold);
+}
+
+/* Shield Check Icon Styling */
+.shield-badge-wrapper {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold); /* Gold shield tone */
+  flex-shrink: 0;
+}
+
+.shield-icon {
+  width: 36px;
+  height: 36px;
+}
+
+/* Vertical Dividers */
+.stat-divider {
+  width: 1px;
+  height: 42px;
+  background-color: rgba(197, 160, 89, 0.25);
+}
+
+/* Responsive Scaling */
+@media (max-width: 1100px) {
+  .stats-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .stat-divider {
+    display: none;
+  }
+}

@@ -1,0 +1,247 @@
+/* Hero Section Container */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8.5rem 5rem 6.5rem 5rem;
+  overflow: hidden;
+  font-family: var(--font-family);
+}
+
+/* 5-Image Smooth Crossfade Slider */
+.hero-slider-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-slide-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.6s;
+  transform: scale(1);
+}
+
+.hero-slide-item.active {
+  opacity: 1;
+  visibility: visible;
+  animation: smoothKenBurns 9s ease-out infinite alternate;
+}
+
+@keyframes smoothKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Cinematic Midnight Navy Gradient Overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(3, 21, 54, 0.94) 0%,
+    rgba(3, 21, 54, 0.82) 42%,
+    rgba(3, 21, 54, 0.45) 75%,
+    rgba(3, 21, 54, 0.25) 100%
+  );
+  z-index: 1;
+}
+
+/* Constant Elegant Text Content on Left */
+.hero-content-container {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.hero-subtitle {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-main-title {
+  font-family: var(--font-family);
+  font-size: 2.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.18;
+  margin-bottom: 1.65rem;
+  letter-spacing: -0.025em;
+}
+
+.hero-lead-text {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+  margin-bottom: 1.35rem;
+}
+
+.hero-desc-text {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+  margin-bottom: 2.25rem;
+}
+
+.hero-btn-wrap {
+  display: flex;
+  align-items: center;
+}
+
+/* White Pill Action Button matching Screenshot */
+.btn-hero-white-pill {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #031536; /* Deep navy text */
+  padding: 0.85rem 2.25rem;
+  border-radius: 50px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+  border: 1px solid #ffffff;
+}
+
+.btn-hero-white-pill:hover {
+  background-color: var(--accent-beige);
+  border-color: var(--accent-beige);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(207, 159, 108, 0.5);
+}
+
+/* Bottom Left Slider Indicators and Pause Button */
+.hero-slider-controls {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-dots-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-dot-btn {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.hero-dot-btn:hover {
+  border-color: #ffffff;
+  transform: scale(1.2);
+}
+
+.hero-dot-btn.active {
+  background-color: #cf9f6c; /* Active dot in warm beige */
+  border-color: #cf9f6c;
+  transform: scale(1.25);
+}
+
+.hero-pause-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: color 0.2s ease;
+  margin-left: 0.25rem;
+}
+
+.hero-pause-btn:hover {
+  color: #ffffff;
+}
+
+.pause-bars {
+  letter-spacing: -2px;
+  font-size: 0.68rem;
+}
+
+.play-triangle {
+  font-size: 0.68rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: 7rem 2.5rem 5rem 2.5rem;
+  }
+  .hero-main-title {
+    font-size: 2.35rem;
+  }
+  .hero-slider-controls {
+    left: 2.5rem;
+    bottom: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 6.5rem 1.5rem 4.5rem 1.5rem;
+  }
+  .hero-main-title {
+    font-size: 1.95rem;
+  }
+  .hero-subtitle {
+    font-size: 0.98rem;
+  }
+  .hero-lead-text,
+  .hero-desc-text {
+    font-size: 0.86rem;
+  }
+  .hero-slider-controls {
+    left: 1.5rem;
+    bottom: 1.5rem;
+  }
+}

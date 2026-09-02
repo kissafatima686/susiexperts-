@@ -1,0 +1,372 @@
+/* Attorney Profile Page Styles - Official Colombo & Hurd Law Theme */
+.attorney-profile-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-top: 0;
+  color: var(--charcoal-black);
+  position: relative;
+}
+
+/* Official Floating Left Social Accounts Bar matching live colombohurdlaw.com */
+.sticky-social-sidebar {
+  position: fixed;
+  left: 0;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.2);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  overflow: hidden;
+}
+
+.social-sidebar-btn {
+  width: 36px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background-color: #002868;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.social-sidebar-btn.facebook {
+  background-color: #002868;
+}
+
+.social-sidebar-btn.linkedin {
+  background-color: #031536;
+}
+
+.social-sidebar-btn.copy-link {
+  background-color: #002868;
+}
+
+.social-sidebar-btn:hover {
+  background-color: #cf9f6c;
+  color: #ffffff;
+}
+
+.social-sidebar-btn.copy-link.copied {
+  background-color: #10b981;
+}
+
+.social-sidebar-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.copied-tooltip {
+  position: absolute;
+  left: 44px;
+  top: 80px;
+  background-color: #031536;
+  color: #ffffff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.2s ease;
+}
+
+/* Official Hero Header Section matching colombohurdlaw.com .hero */
+.profile-hero-banner {
+  width: 100%;
+  background-color: #002868; /* Solid deep navy */
+  min-height: 280px;
+  padding: 130px 2rem 2.5rem 2rem;
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+.profile-hero-inner {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile-hero-title-box {
+  width: calc(100% - 340px);
+  padding-left: 1rem;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.profile-hero-name {
+  font-family: var(--font-family);
+  font-size: 2.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.profile-hero-role {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #c5a072; /* warm subtle gold accent */
+  margin-bottom: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Official Main Grid Container matching colombohurdlaw.com .intro-grid */
+.profile-main-container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem 2rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 3.5rem;
+}
+
+/* Left Column with Overlapping Portrait Card (.intro-grid__image) */
+.profile-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-portrait-card {
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: -150px; /* Overlaps up into hero banner so top edge aligns level with attorney name */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  background-color: #e2e8f0;
+  position: relative;
+  z-index: 5;
+}
+
+.profile-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Phone Number Link matching colombohurdlaw.com */
+.profile-phone-box {
+  margin-top: 1.75rem;
+  text-align: center;
+  width: 100%;
+}
+
+.profile-phone-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #002868;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.profile-phone-link svg {
+  fill: #002868;
+  width: 18px;
+  height: 18px;
+}
+
+.profile-phone-link:hover {
+  color: var(--accent-beige);
+}
+
+.profile-phone-link:hover svg {
+  fill: var(--accent-beige);
+}
+
+/* Request Consultation Button matching colombohurdlaw.com .schedule-call */
+.btn-profile-consultation {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  background-color: #cf9f6c;
+  color: #ffffff;
+  padding: 0.95rem 1.25rem;
+  border-radius: 50px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(207, 159, 108, 0.3);
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-profile-consultation:hover {
+  background-color: #bf8f5e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(207, 159, 108, 0.45);
+  color: #ffffff;
+}
+
+/* Right Column Content matching colombohurdlaw.com .intro-grid__content */
+.profile-right-col {
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.profile-back-link:hover {
+  color: #002868;
+}
+
+.profile-bio-text {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.profile-bio-text p {
+  margin-bottom: 1.15rem;
+  font-weight: 400;
+}
+
+/* Section Divider Lines */
+.profile-hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+/* Knowledge & Experience Section */
+.profile-knowledge-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #002868;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.profile-detail-block {
+  margin-bottom: 0.5rem;
+}
+
+.profile-detail-subtitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+}
+
+.profile-bullet-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.profile-bullet-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+  line-height: 1.55;
+}
+
+.profile-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  color: #6b7280;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Profile Not Found State */
+.profile-not-found {
+  text-align: center;
+  padding: 6rem 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.profile-not-found h2 {
+  font-size: 2rem;
+  color: #002868;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .profile-hero-banner {
+    min-height: auto;
+    padding: 100px 1.5rem 2rem 1.5rem;
+  }
+  .profile-hero-inner {
+    justify-content: flex-start;
+  }
+  .profile-hero-title-box {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 0;
+  }
+  .profile-main-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .profile-left-col {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .profile-portrait-card {
+    margin-top: -80px;
+  }
+  .profile-right-col {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-hero-banner {
+    padding: 90px 1.25rem 2rem 1.25rem;
+  }
+  .profile-hero-name {
+    font-size: 1.85rem;
+  }
+  .profile-main-container {
+    padding: 0 1.25rem 3.5rem 1.25rem;
+  }
+  .sticky-social-sidebar {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+}

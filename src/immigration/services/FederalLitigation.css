@@ -1,0 +1,426 @@
+/* Federal Immigration Litigation Page - Exact Colombo & Hurd Theme */
+.federal-litigation-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-top: 0;
+  color: var(--charcoal-black);
+}
+
+/* Practice Hero Banner - Rich Dark to Medium Blue Linear Gradient */
+.federal-litigation-page .practice-hero-banner {
+  width: 100%;
+  background: linear-gradient(115deg, #020d22 0%, #031c44 45%, #00367d 100%);
+  padding: 160px 0 110px 0; /* 160px top padding (accounting for fixed header offset) and 110px bottom padding matching DevTools */
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+
+.federal-litigation-page .practice-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px; /* 30px side padding matching DevTools box model */
+  box-sizing: border-box;
+}
+
+.federal-litigation-page .practice-hero-content {
+  max-width: 720px; /* Content box width matching DevTools box model */
+  display: flex;
+  flex-direction: column;
+}
+
+.federal-litigation-page .practice-hero-title {
+  font-family: var(--font-family);
+  font-size: 2.25rem; /* ~36px */
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.federal-litigation-page .practice-hero-description {
+  font-family: var(--font-family);
+  font-size: 0.96rem; /* ~15.5px */
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.federal-litigation-page .hero-desc-p2 {
+  margin-bottom: 2rem;
+}
+
+.federal-litigation-page .hero-cta-wrapper {
+  margin-top: 0.5rem;
+}
+
+.federal-litigation-page .btn-evaluate-pill {
+  display: inline-block;
+  background-color: #d4882b; /* Warm gold-tan pill CTA button matching media_1788279985330.png */
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(212, 136, 43, 0.3);
+}
+
+.federal-litigation-page .btn-evaluate-pill:hover {
+  background-color: #be751f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 136, 43, 0.4);
+  color: #ffffff;
+}
+
+/* ========================================================= */
+/* WHAT WE DO SECTION                                        */
+/* ========================================================= */
+.federal-litigation-page .litigation-whatwedo-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.federal-litigation-page .litigation-whatwedo-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.federal-litigation-page .whatwedo-main-heading {
+  font-family: var(--font-family);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.federal-litigation-page .litigation-block {
+  margin-bottom: 3.5rem;
+}
+
+.federal-litigation-page .litigation-block:last-child {
+  margin-bottom: 0;
+}
+
+.federal-litigation-page .litigation-h3 {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #002868;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  line-height: 1.3;
+}
+
+.federal-litigation-page .litigation-p {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4a5568;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.federal-litigation-page .litigation-p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================================= */
+/* LITIGATION FOCUS AREAS CARDS GRID                         */
+/* ========================================================= */
+.federal-litigation-page .litigation-focus-section {
+  width: 100%;
+  background-color: #eef2f9; /* Light lavender-blue background matching media_1788282081712.png */
+  padding: 4.5rem 0 5rem 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Semi-transparent CH watermark in background */
+.federal-litigation-page .litigation-focus-section::after {
+  content: '';
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 24px solid rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.federal-litigation-page .litigation-focus-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.federal-litigation-page .litigation-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.federal-litigation-page .litigation-card {
+  display: block;
+  position: relative;
+  background: linear-gradient(135deg, #02122c 0%, #052656 60%, #00367d 100%);
+  border-radius: 16px;
+  padding: 2.25rem 1.75rem 1.75rem 1.75rem;
+  text-decoration: none;
+  box-sizing: border-box;
+  min-height: 150px;
+  box-shadow: 0 10px 25px rgba(2, 18, 44, 0.18);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.federal-litigation-page .litigation-card-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+.federal-litigation-page .litigation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(2, 18, 44, 0.28);
+}
+
+.federal-litigation-page .litigation-card-content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.federal-litigation-page .litigation-card-title {
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+  padding-right: 1rem;
+  max-width: 280px;
+}
+
+.federal-litigation-page .litigation-card-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.federal-litigation-page .litigation-card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.federal-litigation-page .litigation-card:hover .litigation-card-arrow {
+  transform: scale(1.1);
+  background-color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* LEADERSHIP SECTION                                        */
+/* ========================================================= */
+.federal-litigation-page .litigation-leadership-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 5.5rem 0 6rem 0;
+  box-sizing: border-box;
+}
+
+.federal-litigation-page .litigation-leadership-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.federal-litigation-page .leadership-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.federal-litigation-page .leadership-divider {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #e2e8f0;
+}
+
+.federal-litigation-page .leadership-heading {
+  font-family: var(--font-family);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #002868;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.federal-litigation-page .leadership-card-center {
+  display: flex;
+  justify-content: center;
+}
+
+.federal-litigation-page .leader-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  max-width: 260px;
+  transition: transform 0.25s ease;
+}
+
+.federal-litigation-page .leader-profile-card:hover {
+  transform: translateY(-4px);
+}
+
+.federal-litigation-page .leader-img-wrapper {
+  width: 220px;
+  height: 220px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+.federal-litigation-page .leader-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.federal-litigation-page .leader-card-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.federal-litigation-page .leader-card-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.federal-litigation-page .leader-profile-card:hover .leader-card-badge {
+  background-color: #002868;
+  color: #ffffff;
+}
+
+.federal-litigation-page .leader-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.federal-litigation-page .leader-name {
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002868;
+  text-decoration: none;
+  margin-bottom: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.federal-litigation-page .leader-name:hover {
+  color: #004494;
+}
+
+.federal-litigation-page .leader-role {
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #4a5568;
+  margin: 0;
+  max-width: 220px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .federal-litigation-page .practice-hero-banner {
+    padding: 130px 0 70px 0;
+  }
+  .federal-litigation-page .practice-hero-title {
+    font-size: 2rem;
+  }
+  .federal-litigation-page .practice-hero-description {
+    font-size: 0.98rem;
+  }
+  .federal-litigation-page .litigation-whatwedo-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .federal-litigation-page .whatwedo-main-heading {
+    font-size: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .federal-litigation-page .litigation-h3 {
+    font-size: 1.25rem;
+  }
+  .federal-litigation-page .litigation-leadership-section {
+    padding: 4rem 0 4.5rem 0;
+  }
+  .federal-litigation-page .leadership-heading {
+    font-size: 1.85rem;
+  }
+}
+
+
+
+

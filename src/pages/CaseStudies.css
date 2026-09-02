@@ -1,0 +1,330 @@
+/* Case Studies Page Styles */
+.case-studies-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 195px 0 0 0; /* Zero bottom padding so CTA banner connects seamlessly to footer */
+  box-sizing: border-box;
+  color: var(--charcoal-black);
+}
+
+.case-studies-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.case-studies-title {
+  font-family: var(--font-family);
+  font-size: 2.65rem;
+  font-weight: 700;
+  color: #475569; /* Sleek grey heading color */
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.015em;
+}
+
+/* Featured Wrapper */
+.featured-case-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 3.5rem;
+}
+
+.featured-tag-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+/* Featured 2-Column Card Box - Reduced Height */
+.featured-case-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  min-height: 250px;
+  height: 275px; /* Compact reduced length */
+}
+
+/* Left Image Column - Full Crisp Image (Dark Blue Tint Removed) */
+.featured-card-image-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.featured-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 1; /* 100% full visibility - no dark blue overlay */
+  mix-blend-mode: normal;
+}
+
+/* Right Content Column */
+.featured-card-content-col {
+  padding: 2.2rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.featured-case-heading {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #002868;
+  line-height: 1.4;
+  margin-top: auto; /* Vertically centered / lower-mid position */
+  margin-bottom: auto;
+  padding-top: 0.5rem;
+}
+
+.featured-read-more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #002868;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  width: fit-content;
+  margin-top: auto;
+}
+
+.featured-read-more:hover {
+  color: #cf9f6c;
+}
+
+.read-more-arrow {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.featured-read-more:hover .read-more-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* 3-Column Case Studies Grid - Zero Hover Animations */
+.case-grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem 1.6rem;
+  margin-top: 3.5rem;
+  margin-bottom: 4rem;
+}
+
+.case-grid-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  /* Removed hover lift animation */
+  transform: none !important;
+}
+
+.grid-card-banner {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #002868;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.grid-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.88;
+  /* Removed hover scale animation */
+  transform: none !important;
+}
+
+.grid-card-badge-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(3, 21, 54, 0.55) 0%, rgba(0, 40, 104, 0.35) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.grid-badge-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.grid-badge-heading {
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.grid-badge-sub {
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 0.2rem;
+}
+
+.grid-badge-flag {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.grid-card-title {
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #002868; /* Exact deep navy title matching screenshot */
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Pagination Bar Styles Matching Reference Screenshot */
+.case-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 3.5rem;
+  padding: 1rem 0;
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.page-num-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #002868;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  line-height: 1;
+}
+
+.page-num-btn.active {
+  font-weight: 800;
+  color: #002868;
+  border-bottom: 2px solid #002868;
+}
+
+.page-num-btn:hover:not(.active) {
+  color: #cf9f6c;
+}
+
+.page-ellipsis {
+  font-family: var(--font-family);
+  font-size: 0.98rem;
+  color: #002868;
+  opacity: 0.75;
+  user-select: none;
+}
+
+.pagination-next-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #002868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.pagination-next-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2px;
+}
+
+.pagination-next-btn:hover {
+  border-color: #002868;
+  background-color: #002868;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 4px 14px rgba(0, 40, 104, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  .case-grid-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .case-studies-page {
+    padding-top: 140px;
+  }
+  .case-grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .featured-case-card {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
+  }
+  .featured-card-image-col {
+    min-height: 220px;
+  }
+  .featured-card-content-col {
+    padding: 2rem 1.5rem;
+  }
+  .pagination-next-btn {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    margin-left: 1rem;
+  }
+  .case-pagination-bar {
+    justify-content: space-between;
+  }
+}
