@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RecognitionSection from '../../components/RecognitionSection';
 import TestimonialsSection from '../../components/TestimonialsSection';
@@ -7,6 +7,35 @@ import './L1Visa.css';
 
 export default function L1Visa() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const whatIsRef = useRef(null);
+  const requirementsRef = useRef(null);
+  const goalsRef = useRef(null);
+  const faqRef = useRef(null);
+
+  const [isWhatIsVisible, setIsWhatIsVisible] = useState(false);
+  const [isRequirementsVisible, setIsRequirementsVisible] = useState(false);
+  const [isGoalsVisible, setIsGoalsVisible] = useState(false);
+  const [isFaqVisible, setIsFaqVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWhatIs = new IntersectionObserver(([entry]) => setIsWhatIsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerReq = new IntersectionObserver(([entry]) => setIsRequirementsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerGoals = new IntersectionObserver(([entry]) => setIsGoalsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerFaq = new IntersectionObserver(([entry]) => setIsFaqVisible(entry.isIntersecting), { threshold: 0.1 });
+
+    if (whatIsRef.current) observerWhatIs.observe(whatIsRef.current);
+    if (requirementsRef.current) observerReq.observe(requirementsRef.current);
+    if (goalsRef.current) observerGoals.observe(goalsRef.current);
+    if (faqRef.current) observerFaq.observe(faqRef.current);
+
+    return () => {
+      if (whatIsRef.current) observerWhatIs.unobserve(whatIsRef.current);
+      if (requirementsRef.current) observerReq.unobserve(requirementsRef.current);
+      if (goalsRef.current) observerGoals.unobserve(goalsRef.current);
+      if (faqRef.current) observerFaq.unobserve(faqRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -112,21 +141,21 @@ export default function L1Visa() {
       {/* Recognition / Badges Banner */}
       <RecognitionSection title="More than 20 years of Excellence in Immigration Law" />
 
-      {/* What Are the L-1A & L-1B Visas? Section */}
-      <section className="l1-whatis-section">
+      {/* What Is the L-1 Visa? Section */}
+      <section className={`l1-whatis-section ${isWhatIsVisible ? 'in-view' : ''}`} ref={whatIsRef}>
         <div className="l1-whatis-container">
           <div className="l1-whatis-grid">
             
-            {/* Left Column: Narrative & Features */}
+            {/* Left Column: Narrative & Features (Animates Bottom to Top) */}
             <div className="l1-whatis-content">
-              <h2 className="l1-whatis-heading">What Are the L-1A &amp; L-1B Visas?</h2>
+              <h2 className="l1-whatis-heading">What Is the L-1 Visa?</h2>
               
               <p className="l1-whatis-p">
-                The L-1 non-immigrant visa category allows foreign companies to expand their business into the United States or transfer existing key personnel to an established U.S. operation. <strong>L-1A visas</strong> cater to executives and managers (up to 7 years stay), while <strong>L-1B visas</strong> apply to key employees with specialized proprietary knowledge (up to 5 years stay).
+                The L-1 intracompany transferee visa allows foreign enterprises to transfer executive, managerial, or specialized knowledge employees to an existing or new U.S. branch, subsidiary, or affiliate operation.
               </p>
               
               <p className="l1-whatis-p">
-                Our experienced L-1 corporate immigration lawyers assist multinational corporations, mid-sized enterprises, and foreign startups with corporate structuring, petition preparation, and seamless transfer logistics.
+                Our L-1 legal team provides strategic counsel for corporate expansions, cross-border corporate structure documentation, and individual transferee petitions.
               </p>
 
               {/* 2x2 Feature Checkmark Grid */}
@@ -137,7 +166,7 @@ export default function L1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Dual intent allowed</span>
+                  <span>No lottery cap</span>
                 </div>
 
                 <div className="l1-feature-item">
@@ -146,7 +175,7 @@ export default function L1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Automatic work permit for spouses</span>
+                  <span>Spouse automatic work authorization</span>
                 </div>
 
                 <div className="l1-feature-item">
@@ -155,7 +184,7 @@ export default function L1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>No PERM needed for EB-1C Green Card</span>
+                  <span>New office expansion path</span>
                 </div>
 
                 <div className="l1-feature-item">
@@ -164,7 +193,7 @@ export default function L1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>15-day Premium Processing</span>
+                  <span>Direct EB-1C Green Card path</span>
                 </div>
               </div>
 
@@ -176,12 +205,12 @@ export default function L1Visa() {
               </div>
             </div>
 
-            {/* Right Column: Image */}
+            {/* Right Column: Image (Animates Right to Left) */}
             <div className="l1-whatis-img-col">
               <div className="l1-img-wrapper">
                 <img 
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
-                  alt="Multinational corporate headquarters building" 
+                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" 
+                  alt="Executive managing corporate operations" 
                   className="l1-statue-img" 
                 />
               </div>
@@ -191,20 +220,20 @@ export default function L1Visa() {
         </div>
       </section>
 
-      {/* L-1A & L-1B Visa Requirements: Do You Qualify? Section */}
-      <section className="l1-requirements-section">
+      {/* L-1 Visa Requirements: Do You Qualify? Section */}
+      <section className={`l1-requirements-section ${isRequirementsVisible ? 'in-view' : ''}`} ref={requirementsRef}>
         <div className="l1-requirements-container">
           <h2 className="requirements-main-heading">
-            L-1A &amp; L-1B Visa Requirements:<br />Do You Qualify?
+            L-1 Visa Requirements:<br />Do You Qualify?
           </h2>
 
           <p className="requirements-intro-p">
-            USCIS assesses L-1 petitions based on corporate ownership structure, continuous 1-year prior foreign employment, and qualifying executive, managerial, or specialized knowledge roles. Key requirements include:
+            USCIS requires applicants to satisfy specific foreign employment duration, corporate ownership relationships, and role definitions to qualify for an L-1 visa:
           </p>
 
           <div className="criteria-table">
             {l1Criteria.map((row, idx) => (
-              <div className="criteria-row" key={idx}>
+              <div className={`criteria-row criteria-row-delay-${idx + 1}`} key={idx}>
                 <div className="criteria-col">
                   <span className="criteria-check">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
@@ -229,7 +258,7 @@ export default function L1Visa() {
           </div>
 
           <p className="requirements-footer-text">
-            For more details on each of these criteria, check out our <a href="#contact" className="l1-inline-link">in-depth look into L-1A &amp; L-1B eligibility criteria</a>.
+            For more details on each of these requirements, check out our <a href="#contact" className="l1-inline-link">in-depth look into L-1 eligibility requirements</a>.
           </p>
 
           <div className="requirements-cta-wrapper">
@@ -241,38 +270,38 @@ export default function L1Visa() {
       </section>
 
       {/* Achieve Your Immigration Goals Section */}
-      <section className="l1-goals-section">
+      <section className={`l1-goals-section ${isGoalsVisible ? 'in-view' : ''}`} ref={goalsRef}>
         <div className="l1-goals-container">
           
           <h2 className="goals-main-heading">
-            Achieve Your Corporate Goals with<br />Experienced L-1 Lawyers
+            Achieve Your Immigration Goals with<br />Experienced L-1 Lawyers
           </h2>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Corporate Intracompany Transfer Experts</h3>
-            <p className="goals-p">
-              We specialize in corporate transferee visas like the L-1A and L-1B. Our team provides expert guidance and personalized support to help multinational businesses seamlessly transfer key leaders and technical talent to the United States.
+          <div className="goals-block goals-delay-1">
+            <h3 className="goals-block-title">Multinational Corporate Transfer Experts</h3>
+            <p className="goals-block-p">
+              We guide companies of all sizes—from tech startups opening their first U.S. office to established conglomerates—through seamless intracompany transfers.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Global Reach, Local Support</h3>
-            <p className="goals-p">
-              With over 450 team members across the U.S., Latin America, and around the globe, we serve corporate executives and HR directors worldwide with personalized legal representation.
+          <div className="goals-block goals-delay-2">
+            <h3 className="goals-block-title">Global Reach, Local Support</h3>
+            <p className="goals-block-p">
+              With over 450 team members across the U.S., Latin America, and around the globe, we provide personalized guidance tailored to international business operations.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Strategic, Data-Driven Guidance</h3>
-            <p className="goals-p">
-              We create a strategy based on your corporate structure, expansion timeline, and evolving USCIS adjudication policies. By leveraging comprehensive data, we maximize petition approval rates.
+          <div className="goals-block goals-delay-3">
+            <h3 className="goals-block-title">Comprehensive New Office Structuring</h3>
+            <p className="goals-block-p">
+              We assist new office petitioners with business plan evaluation, commercial lease validation, organizational charting, and initial 1-year approval strategies.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Exclusive Technology Platform</h3>
-            <p className="goals-p">
-              Our proprietary client portal gives corporate HR managers and executives 24/7 visibility into case status, secure document uploads, and direct communication with their dedicated legal team throughout the L-1 petition journey.
+          <div className="goals-block goals-delay-4">
+            <h3 className="goals-block-title">Exclusive Technology Platform</h3>
+            <p className="goals-block-p">
+              Our proprietary client portal gives you 24/7 visibility into case progress, document transfer, and direct communication with your dedicated legal team.
             </p>
           </div>
 
@@ -280,201 +309,49 @@ export default function L1Visa() {
       </section>
 
       {/* Frequently Asked Questions about L-1 Section */}
-      <section className="l1-faq-section">
+      <section className={`l1-faq-section ${isFaqVisible ? 'in-view' : ''}`} ref={faqRef}>
         <div className="l1-faq-container">
-          <h2 className="faq-main-heading">
-            Frequently Asked Questions about L-1A &amp; L-1B
+          <h2 className="l1-faq-heading">
+            Frequently Asked Questions about L-1 Visas
           </h2>
 
-          <div className="faq-accordion-list">
+          <div className="l1-faq-accordion" onMouseLeave={() => setOpenFaqIndex(null)}>
             {l1Faqs.map((faq, idx) => (
-              <div className={`faq-accordion-item ${openFaqIndex === idx ? 'is-open' : ''}`} key={idx}>
-                <button className="faq-accordion-header" onClick={() => toggleFaq(idx)}>
-                  <span className="faq-question-text">{faq.question}</span>
-                  <span className="faq-toggle-icon">
-                    {openFaqIndex === idx ? '−' : '+'}
-                  </span>
-                </button>
-                {openFaqIndex === idx && (
-                  <div className="faq-accordion-body">
-                    <p className="faq-answer-text">{faq.answer}</p>
+              <div 
+                key={idx} 
+                className={`faq-item faq-card-delay-${(idx % 4) + 1} ${openFaqIndex === idx ? 'is-open' : ''}`}
+                onMouseEnter={() => setOpenFaqIndex(idx)}
+              >
+                <button 
+                  className="faq-question-btn"
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaqIndex === idx}
+                >
+                  <span className="question-text">{faq.question}</span>
+                  <div className="faq-icon-wrapper">
+                    <svg className="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                   </div>
-                )}
+                </button>
+
+                <div className="faq-answer-wrapper">
+                  <div className="faq-answer-content">
+                    <p className="answer-text">{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+
+          <p className="faq-footer-note">
+            Have additional questions about your L-1 visa options? <a href="#contact" className="l1-inline-link">Schedule a consultation with our attorneys</a>.
+          </p>
         </div>
       </section>
 
       {/* Testimonials Section */}
       <TestimonialsSection />
-
-      {/* Learn More about L-1 Visas (Resources Section) */}
-      <section className="l1-resources-section">
-        <div className="l1-resources-container">
-          <div className="resources-header">
-            <span className="cursive-tag-gold">Resources</span>
-            <h2 className="resources-main-heading">
-              Learn More about L-1A &amp; L-1B Visas
-            </h2>
-          </div>
-
-          <div className="resources-carousel-wrapper">
-            {/* Left Nav Button */}
-            <button className="carousel-nav-btn prev" aria-label="Previous resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            <div className="resources-cards-grid">
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" 
-                    alt="Corporate executive reviewing transfer documents" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    L-1 Complete Guide: L-1A Executive vs L-1B Specialized Knowledge
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" 
-                    alt="Athlete with US flag" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    L-1 Requirements: Establishing U.S. New Offices &amp; Corporate Affiliations
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" 
-                    alt="US Visa stamp" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    Transitioning from L-1A to EB-1C Green Card in 2026
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Right Nav Button */}
-            <button className="carousel-nav-btn next" aria-label="Next resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Insights & News Section */}
-      <section className="l1-news-section">
-        <div className="l1-news-container">
-          <div className="news-header">
-            <span className="cursive-tag-script">Insights &amp;</span>
-            <h2 className="news-main-heading">News</h2>
-          </div>
-
-          <div className="news-grid-2col">
-            {/* Left Column: Featured Card */}
-            <div className="news-left-col">
-              <Link to="/news" className="news-featured-card">
-                <div className="featured-banner-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" 
-                    alt="USCIS L-1 Corporate Audit" 
-                    className="featured-banner-img" 
-                  />
-                  <div className="featured-banner-overlay">
-                    <div className="overlay-content">
-                      <h4 className="overlay-h4">Will USCIS Approve Your Specialized Knowledge Evidence?</h4>
-                      <p className="overlay-p">What the L-1B proprietary knowledge standard actually requires</p>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="featured-card-title">
-                  The L-1B Specialized Knowledge Standard: What USCIS Is Actually Evaluating
-                </h3>
-              </Link>
-            </div>
-
-            {/* Right Column: 2 Cards Stack + View All */}
-            <div className="news-right-col">
-              <div className="news-cards-stack">
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    L-1 Blanket Petitions in 2026: Streamlining Corporate Transfers for Tech Firms
-                  </h3>
-                </Link>
-
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    L-1A to EB-1C Green Cards: Bypassing PERM Labor Certification for Executive Leadership
-                  </h3>
-                </Link>
-              </div>
-
-              <div className="news-view-all-wrap">
-                <Link to="/news" className="news-view-all-link">
-                  <span>View All</span>
-                  <span className="arrow-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Bottom CTA Banner */}
       <BottomCtaBanner />

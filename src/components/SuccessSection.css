@@ -228,7 +228,7 @@
   position: relative;
 }
 
-/* Card Container */
+/* Card Container - Slides Right to Left */
 .case-study-card {
   background-color: #002868; /* Signature navy blue matching screenshot */
   border-radius: 16px;
@@ -240,6 +240,16 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+
+  /* Right-to-Left Slide Animation */
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.success-section.in-view .case-study-card {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Top Right Badge Tab */
@@ -258,7 +268,7 @@
   box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.04);
 }
 
-/* Overlapping Poster Image Card (Top Left) */
+/* Overlapping Poster Image Card (Top Left) - Slides Left to Right */
 .case-poster-overlapping {
   position: absolute;
   top: -30px;
@@ -269,6 +279,16 @@
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   z-index: 5;
+
+  /* Left-to-Right Slide Animation */
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.success-section.in-view .case-poster-overlapping {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .poster-graphic-card {

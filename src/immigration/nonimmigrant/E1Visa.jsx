@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RecognitionSection from '../../components/RecognitionSection';
 import TestimonialsSection from '../../components/TestimonialsSection';
@@ -7,6 +7,35 @@ import './E1Visa.css';
 
 export default function E1Visa() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const whatIsRef = useRef(null);
+  const requirementsRef = useRef(null);
+  const goalsRef = useRef(null);
+  const faqRef = useRef(null);
+
+  const [isWhatIsVisible, setIsWhatIsVisible] = useState(false);
+  const [isRequirementsVisible, setIsRequirementsVisible] = useState(false);
+  const [isGoalsVisible, setIsGoalsVisible] = useState(false);
+  const [isFaqVisible, setIsFaqVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWhatIs = new IntersectionObserver(([entry]) => setIsWhatIsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerReq = new IntersectionObserver(([entry]) => setIsRequirementsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerGoals = new IntersectionObserver(([entry]) => setIsGoalsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerFaq = new IntersectionObserver(([entry]) => setIsFaqVisible(entry.isIntersecting), { threshold: 0.1 });
+
+    if (whatIsRef.current) observerWhatIs.observe(whatIsRef.current);
+    if (requirementsRef.current) observerReq.observe(requirementsRef.current);
+    if (goalsRef.current) observerGoals.observe(goalsRef.current);
+    if (faqRef.current) observerFaq.observe(faqRef.current);
+
+    return () => {
+      if (whatIsRef.current) observerWhatIs.unobserve(whatIsRef.current);
+      if (requirementsRef.current) observerReq.unobserve(requirementsRef.current);
+      if (goalsRef.current) observerGoals.unobserve(goalsRef.current);
+      if (faqRef.current) observerFaq.unobserve(faqRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -51,7 +80,7 @@ export default function E1Visa() {
 
   return (
     <div className="e1-visa-page">
-      {/* Practice Hero Banner matching media_1788287136490.png */}
+      {/* Practice Hero Banner */}
       <section className="practice-hero-banner e1-hero-banner">
         <div className="practice-hero-container e1-hero-container">
           <div className="e1-hero-content">
@@ -72,11 +101,11 @@ export default function E1Visa() {
       <RecognitionSection title="More than 20 years of Excellence in Immigration Law" />
 
       {/* What Is the E-1 Visa? Section */}
-      <section className="e1-whatis-section">
+      <section className={`e1-whatis-section ${isWhatIsVisible ? 'in-view' : ''}`} ref={whatIsRef}>
         <div className="e1-whatis-container">
           <div className="e1-whatis-grid">
             
-            {/* Left Column: Narrative & Features */}
+            {/* Left Column: Narrative & Features (Animates Bottom to Top) */}
             <div className="e1-whatis-content">
               <h2 className="e1-whatis-heading">What Is the E-1 Visa?</h2>
               
@@ -105,7 +134,7 @@ export default function E1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Indefinite renewal capability</span>
+                  <span>Spouse automatic work authorization</span>
                 </div>
 
                 <div className="e1-feature-item">
@@ -114,7 +143,7 @@ export default function E1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Spousal work authorization (EAD)</span>
+                  <span>Indefinite renewal potential</span>
                 </div>
 
                 <div className="e1-feature-item">
@@ -123,7 +152,7 @@ export default function E1Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>No minimum capital investment</span>
+                  <span>Covers essential employees</span>
                 </div>
               </div>
 
@@ -135,12 +164,12 @@ export default function E1Visa() {
               </div>
             </div>
 
-            {/* Right Column: Image */}
+            {/* Right Column: Image (Animates Right to Left) */}
             <div className="e1-whatis-img-col">
               <div className="e1-img-wrapper">
                 <img 
                   src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" 
-                  alt="International trade and cargo shipping" 
+                  alt="Global cargo and international trade" 
                   className="e1-statue-img" 
                 />
               </div>
@@ -151,19 +180,19 @@ export default function E1Visa() {
       </section>
 
       {/* E-1 Visa Requirements: Do You Qualify? Section */}
-      <section className="e1-requirements-section">
+      <section className={`e1-requirements-section ${isRequirementsVisible ? 'in-view' : ''}`} ref={requirementsRef}>
         <div className="e1-requirements-container">
           <h2 className="requirements-main-heading">
             E-1 Visa Requirements:<br />Do You Qualify?
           </h2>
 
           <p className="requirements-intro-p">
-            USCIS and U.S. Consulates evaluate E-1 visa applications based on treaty country nationality, substantial trade volume, and principal trade percentage between the U.S. and the treaty nation. Key requirements include:
+            USCIS and the U.S. Department of State assess E-1 visa petitions based on treaty nationality, trade volume, and employee roles. Key requirements include:
           </p>
 
           <div className="criteria-table">
             {e1Criteria.map((row, idx) => (
-              <div className="criteria-row" key={idx}>
+              <div className={`criteria-row criteria-row-delay-${idx + 1}`} key={idx}>
                 <div className="criteria-col">
                   <span className="criteria-check">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
@@ -188,7 +217,7 @@ export default function E1Visa() {
           </div>
 
           <p className="requirements-footer-text">
-            For more details on each of these criteria, check out our <a href="#contact" className="e1-inline-link">in-depth look into E-1 eligibility criteria</a>.
+            For more details on each of these requirements, check out our <a href="#contact" className="e1-inline-link">in-depth look into E-1 eligibility guidelines</a>.
           </p>
 
           <div className="requirements-cta-wrapper">
@@ -200,38 +229,38 @@ export default function E1Visa() {
       </section>
 
       {/* Achieve Your Immigration Goals Section */}
-      <section className="e1-goals-section">
+      <section className={`e1-goals-section ${isGoalsVisible ? 'in-view' : ''}`} ref={goalsRef}>
         <div className="e1-goals-container">
           
           <h2 className="goals-main-heading">
-            Achieve Your Business Goals with<br />Experienced E-1 Lawyers
+            Achieve Your Immigration Goals with<br />Experienced E-1 Lawyers
           </h2>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Treaty Trader Visa Experts</h3>
-            <p className="goals-p">
-              We specialize in treaty trader visas like the E-1. Our team provides expert guidance and personalized support to help international traders, business owners, and corporate leaders seamlessly establish and maintain U.S. trade operations.
+          <div className="goals-block goals-delay-1">
+            <h3 className="goals-block-title">International Trade Petition Experts</h3>
+            <p className="goals-block-p">
+              We specialize in documenting complex cross-border trade transactions, goods shipping logs, technical service contracts, and technology transfer agreements.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Global Reach, Local Support</h3>
-            <p className="goals-p">
-              With over 450 team members across the U.S., Latin America, and around the globe, we serve treaty country entrepreneurs worldwide with personalized legal representation.
+          <div className="goals-block goals-delay-2">
+            <h3 className="goals-block-title">Global Reach, Local Support</h3>
+            <p className="goals-block-p">
+              With over 450 team members across the U.S., Latin America, and around the globe, we provide personalized guidance tailored to international business operations.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Strategic, Data-Driven Guidance</h3>
-            <p className="goals-p">
-              We create a strategy based on your trade invoices, corporate structure, and U.S. Department of State consular guidelines. By leveraging comprehensive trade data, we maximize visa approval rates.
+          <div className="goals-block goals-delay-3">
+            <h3 className="goals-block-title">Consular E-Visa Company Registration</h3>
+            <p className="goals-block-p">
+              We help companies establish formal E-visa company registration files at U.S. Embassies worldwide, simplifying future visa renewals and employee transfers.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Exclusive Technology Platform</h3>
-            <p className="goals-p">
-              Our proprietary client portal gives international business owners 24/7 visibility into case status, secure trade document uploads, and direct communication with their dedicated legal team throughout the E-1 application journey.
+          <div className="goals-block goals-delay-4">
+            <h3 className="goals-block-title">Exclusive Technology Platform</h3>
+            <p className="goals-block-p">
+              Our proprietary client portal gives you 24/7 visibility into case progress, document transfer, and direct communication with your dedicated legal team.
             </p>
           </div>
 
@@ -239,201 +268,49 @@ export default function E1Visa() {
       </section>
 
       {/* Frequently Asked Questions about E-1 Section */}
-      <section className="e1-faq-section">
+      <section className={`e1-faq-section ${isFaqVisible ? 'in-view' : ''}`} ref={faqRef}>
         <div className="e1-faq-container">
-          <h2 className="faq-main-heading">
-            Frequently Asked Questions about E-1
+          <h2 className="e1-faq-heading">
+            Frequently Asked Questions about E-1 Visas
           </h2>
 
-          <div className="faq-accordion-list">
+          <div className="e1-faq-accordion" onMouseLeave={() => setOpenFaqIndex(null)}>
             {e1Faqs.map((faq, idx) => (
-              <div className={`faq-accordion-item ${openFaqIndex === idx ? 'is-open' : ''}`} key={idx}>
-                <button className="faq-accordion-header" onClick={() => toggleFaq(idx)}>
-                  <span className="faq-question-text">{faq.question}</span>
-                  <span className="faq-toggle-icon">
-                    {openFaqIndex === idx ? '−' : '+'}
-                  </span>
-                </button>
-                {openFaqIndex === idx && (
-                  <div className="faq-accordion-body">
-                    <p className="faq-answer-text">{faq.answer}</p>
+              <div 
+                key={idx} 
+                className={`faq-item faq-card-delay-${(idx % 4) + 1} ${openFaqIndex === idx ? 'is-open' : ''}`}
+                onMouseEnter={() => setOpenFaqIndex(idx)}
+              >
+                <button 
+                  className="faq-question-btn"
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaqIndex === idx}
+                >
+                  <span className="question-text">{faq.question}</span>
+                  <div className="faq-icon-wrapper">
+                    <svg className="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                   </div>
-                )}
+                </button>
+
+                <div className="faq-answer-wrapper">
+                  <div className="faq-answer-content">
+                    <p className="answer-text">{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+
+          <p className="faq-footer-note">
+            Have additional questions about your E-1 visa eligibility? <a href="#contact" className="e1-inline-link">Schedule a consultation with our attorneys</a>.
+          </p>
         </div>
       </section>
 
       {/* Testimonials Section */}
       <TestimonialsSection />
-
-      {/* Learn More about E-1 Visas (Resources Section) */}
-      <section className="e1-resources-section">
-        <div className="e1-resources-container">
-          <div className="resources-header">
-            <span className="cursive-tag-gold">Resources</span>
-            <h2 className="resources-main-heading">
-              Learn More about the E-1 Visa
-            </h2>
-          </div>
-
-          <div className="resources-carousel-wrapper">
-            {/* Left Nav Button */}
-            <button className="carousel-nav-btn prev" aria-label="Previous resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            <div className="resources-cards-grid">
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" 
-                    alt="International business trader" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    E-1 Complete Guide: Treaty Countries, Substantial Trade, &amp; Process
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" 
-                    alt="Athlete with US flag" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    E-1 Requirements: Meeting the 50% Principal International Trade Rule
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" 
-                    alt="US Visa stamp" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    What to Expect in E-1 Consular Processing &amp; Extensions in 2026
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Right Nav Button */}
-            <button className="carousel-nav-btn next" aria-label="Next resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Insights & News Section */}
-      <section className="e1-news-section">
-        <div className="e1-news-container">
-          <div className="news-header">
-            <span className="cursive-tag-script">Insights &amp;</span>
-            <h2 className="news-main-heading">News</h2>
-          </div>
-
-          <div className="news-grid-2col">
-            {/* Left Column: Featured Card */}
-            <div className="news-left-col">
-              <Link to="/news" className="news-featured-card">
-                <div className="featured-banner-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" 
-                    alt="USCIS E-1 Trade Audit" 
-                    className="featured-banner-img" 
-                  />
-                  <div className="featured-banner-overlay">
-                    <div className="overlay-content">
-                      <h4 className="overlay-h4">Will USCIS Count Your Trade Volume as Substantial?</h4>
-                      <p className="overlay-p">What the international trade evidence standard actually requires</p>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="featured-card-title">
-                  The E-1 Substantial Trade Standard: What USCIS &amp; Consulates Are Evaluating
-                </h3>
-              </Link>
-            </div>
-
-            {/* Right Column: 2 Cards Stack + View All */}
-            <div className="news-right-col">
-              <div className="news-cards-stack">
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    E-1 vs E-2 Visas in 2026: Choosing Between Trade and Investment Pathways
-                  </h3>
-                </Link>
-
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    E-1 Spousal EAD Rules: Automatic Work Authorization for Treaty Trader Families
-                  </h3>
-                </Link>
-              </div>
-
-              <div className="news-view-all-wrap">
-                <Link to="/news" className="news-view-all-link">
-                  <span>View All</span>
-                  <span className="arrow-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Bottom CTA Banner */}
       <BottomCtaBanner />

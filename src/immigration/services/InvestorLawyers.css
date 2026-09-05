@@ -83,6 +83,17 @@
   margin-top: 0;
   margin-bottom: 4rem;
   letter-spacing: -0.01em;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.investor-lawyers-page .ways-we-help-section.in-view .ways-we-help-heading {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .investor-lawyers-page .ways-grid {
@@ -105,14 +116,39 @@
   margin-bottom: 1.5rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid #d1d5db; /* Clean light gray divider line */
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+  will-change: opacity, transform;
+}
+
+.investor-lawyers-page .ways-we-help-section.in-view .ways-column-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .investor-lawyers-page .visa-item-card {
   padding-bottom: 1.5rem;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid #d1d5db; /* Clean light gray divider line */
-  transition: all 0.2s ease;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
+
+.investor-lawyers-page .ways-we-help-section.in-view .visa-item-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delays for Visa Cards */
+.investor-lawyers-page .ways-we-help-section.in-view .visa-card-delay-1 { transition-delay: 0.15s; }
+.investor-lawyers-page .ways-we-help-section.in-view .visa-card-delay-2 { transition-delay: 0.28s; }
 
 .investor-lawyers-page .visa-item-header {
   display: flex;
@@ -196,6 +232,17 @@
   margin-bottom: 3.5rem;
   line-height: 1.3;
   letter-spacing: -0.015em;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.investor-lawyers-page .why-choose-lawyers-section.in-view .why-choose-lawyers-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .investor-lawyers-page .why-choose-lawyers-list {
@@ -207,7 +254,23 @@
   border-top: 1px solid #d0d7e5;
   padding-top: 2rem;
   padding-bottom: 2rem;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
+
+.investor-lawyers-page .why-choose-lawyers-section.in-view .why-choose-lawyers-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delays for Why Choose Items */
+.investor-lawyers-page .why-choose-lawyers-section.in-view .why-card-delay-1 { transition-delay: 0.15s; }
+.investor-lawyers-page .why-choose-lawyers-section.in-view .why-card-delay-2 { transition-delay: 0.30s; }
+.investor-lawyers-page .why-choose-lawyers-section.in-view .why-card-delay-3 { transition-delay: 0.45s; }
 
 .investor-lawyers-page .why-choose-item-title {
   font-family: var(--font-family);

@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BottomCtaBanner from '../../components/BottomCtaBanner';
 import './CorporateConcierge.css';
 
 export default function CorporateConcierge() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => {
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
+    };
+  }, []);
+
   return (
     <div className="corporate-concierge-page">
       {/* Hero Section matching exact colombohurdlaw.com practice-hero specifications */}
@@ -18,21 +35,21 @@ export default function CorporateConcierge() {
       </section>
 
       {/* Main Narrative Section */}
-      <section className="corporate-narrative-section">
+      <section className={`corporate-narrative-section ${isVisible ? 'in-view' : ''}`} ref={sectionRef}>
         <div className="corporate-narrative-container">
 
           <h2 className="corporate-main-heading">
             Comprehensive Corporate Immigration
           </h2>
 
-          <p className="corporate-p">
+          <p className="corporate-p corp-delay-1">
             For global corporations establishing or expanding operations in the United States, immigration is no longer a matter of simply securing work visas. It is a strategic necessity that touches every level of the business, from the C-suite to essential technical staff, and it carries with it reputational, operational, and financial risks that demand more than routine legal services. At Colombo &amp; Hurd, we provide a comprehensive immigration platform for corporations that require not only precision and speed, but also protection from the kinds of crises that can derail an entire enterprise.
           </p>
-          <p className="corporate-p">
+          <p className="corporate-p corp-delay-2">
             Our Corporate Concierge Immigration practice is designed to give companies peace of mind. We take full ownership of the immigration process so that business leaders can focus on growth, innovation, and investment, secure in the knowledge that their mobility strategy has been planned, executed, and safeguarded at the highest level.
           </p>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-3">
             <h3 className="corporate-h3">A Different Level of Representation</h3>
             <p className="corporate-p">
               Traditional employment-based immigration services often treat cases in isolation (an H-1B here, an L-1 there), without considering the broader corporate strategy, the impact on families, or the reputational risks when things go wrong. This piecemeal approach may suffice for routine filings, but it is inadequate for companies whose global expansion depends on seamless mobility of leadership and talent.
@@ -42,7 +59,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-4">
             <h3 className="corporate-h3">Strategic Planning and Readiness</h3>
             <p className="corporate-p">
               Our process begins with a comprehensive assessment of the company’s objectives and its anticipated mobility needs. From this foundation we develop a strategic roadmap that addresses immediate requirements, such as securing the right mix of nonimmigrant visas to facilitate near-term assignments, while also laying out a path toward permanent residency for those employees critical to the organization’s long-term U.S. operations.
@@ -52,7 +69,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-5">
             <h3 className="corporate-h3">High-Level Casework with Dedicated Support</h3>
             <p className="corporate-p">
               Once the plan is in place, we execute with the attentiveness of a dedicated in-house team. Each corporate client is assigned senior attorneys and a support pod that manages all aspects of preparation, filing, and monitoring. Our attorneys conduct direct sessions with employees and executives, ensuring that petitions and applications meet the legal standards while also conveying compelling narratives aligned with adjudicator expectations.
@@ -62,7 +79,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-6">
             <h3 className="corporate-h3">Compliance and Assurance</h3>
             <p className="corporate-p">
               In today’s enforcement climate, compliance failures can cause the greatest damage to corporate reputation and investor confidence. The collapse of major corporate visa programs under government scrutiny has shown what is at stake. Companies that approach immigration casually risk denials, delays, and the perception that they have disregarded U.S. law.
@@ -75,7 +92,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-7">
             <h3 className="corporate-h3">Advocacy and Government Relations</h3>
             <p className="corporate-p">
               Even the best-designed programs face unexpected challenges. What distinguishes Colombo &amp; Hurd is our ability to advocate effectively when those challenges arise. We maintain longstanding liaison channels with U.S. Citizenship and Immigration Services, the Department of State, and the Department of Labor, allowing us to resolve issues before they escalate. Our attorneys routinely engage the USCIS Ombudsman’s office and, when necessary, leverage congressional relationships to expedite resolution of cases that have become trapped in administrative inertia.
@@ -88,7 +105,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-8">
             <h3 className="corporate-h3">Education and Preparation for Stakeholders</h3>
             <p className="corporate-p">
               Immigration risk is not borne by attorneys alone; it is shared by executives, HR professionals, and employees. For this reason, Colombo &amp; Hurd invests in education that empowers corporate stakeholders to act with knowledge and confidence.
@@ -101,7 +118,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-9">
             <h3 className="corporate-h3">The Colombo &amp; Hurd Advantage</h3>
             <p className="corporate-p">
               Colombo &amp; Hurd is a partner in safeguarding corporate immigration strategies. Our firm has been built over more than two decades to serve global businesses that cannot afford missteps. With over 30 attorneys, many of whom have served inside government agencies, and a staff of more than 450 professionals worldwide, we offer both scale and sophistication.
@@ -114,7 +131,7 @@ export default function CorporateConcierge() {
             </p>
           </div>
 
-          <div className="corporate-block">
+          <div className="corporate-block corp-delay-10">
             <h3 className="corporate-h3">Begin the Conversation</h3>
             <p className="corporate-p">
               Immigration should never be the reason a corporate strategy falters. With Colombo &amp; Hurd as your partner, every aspect of your corporate mobility program, from planning and execution to compliance and government relations, is fully protected.

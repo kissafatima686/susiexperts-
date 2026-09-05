@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SuccessSection from '../../components/SuccessSection';
 import TestimonialsSection from '../../components/TestimonialsSection';
@@ -6,6 +6,35 @@ import BottomCtaBanner from '../../components/BottomCtaBanner';
 import './BusinessLawers.css';
 
 export default function BusinessLawers() {
+  const waysSectionRef = useRef(null);
+  const whySectionRef = useRef(null);
+  const [isWaysVisible, setIsWaysVisible] = useState(false);
+  const [isWhyVisible, setIsWhyVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWays = new IntersectionObserver(
+      ([entry]) => {
+        setIsWaysVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    const observerWhy = new IntersectionObserver(
+      ([entry]) => {
+        setIsWhyVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    if (waysSectionRef.current) observerWays.observe(waysSectionRef.current);
+    if (whySectionRef.current) observerWhy.observe(whySectionRef.current);
+
+    return () => {
+      if (waysSectionRef.current) observerWays.unobserve(waysSectionRef.current);
+      if (whySectionRef.current) observerWhy.unobserve(whySectionRef.current);
+    };
+  }, []);
+
   return (
     <div className="business-lawyers-page">
       {/* Hero Section matching exact colombohurdlaw.com practice-hero specifications */}
@@ -23,7 +52,7 @@ export default function BusinessLawers() {
       </section>
 
       {/* Ways We Help Section */}
-      <section className="ways-we-help-section">
+      <section className={`ways-we-help-section ${isWaysVisible ? 'in-view' : ''}`} ref={waysSectionRef}>
         <div className="ways-we-help-container">
           <h2 className="ways-we-help-heading">Ways We Help</h2>
 
@@ -33,7 +62,7 @@ export default function BusinessLawers() {
             <div className="ways-column">
               <h3 className="ways-column-title">Permanent Residence (Green Card) Visas</h3>
               
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-1">
                 <Link to="/immigration/eb-1a-visa" className="visa-item-header">
                   <span className="visa-item-title">EB-1A Visa</span>
                   <div className="visa-arrow-circle">
@@ -48,7 +77,7 @@ export default function BusinessLawers() {
                 </p>
               </div>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-2">
                 <Link to="/immigration/eb-2-niw-visa" className="visa-item-header">
                   <span className="visa-item-title">EB-2 NIW Visa</span>
                   <div className="visa-arrow-circle">
@@ -68,7 +97,7 @@ export default function BusinessLawers() {
             <div className="ways-column">
               <h3 className="ways-column-title">Non-Immigrant Visas</h3>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-3">
                 <Link to="/immigration/o-1-visas" className="visa-item-header">
                   <span className="visa-item-title">O-1 Visas</span>
                   <div className="visa-arrow-circle">
@@ -83,7 +112,7 @@ export default function BusinessLawers() {
                 </p>
               </div>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-4">
                 <Link to="/immigration/l-1-visas" className="visa-item-header">
                   <span className="visa-item-title">L-1 Visas (L-1A &amp; L-1B)</span>
                   <div className="visa-arrow-circle">
@@ -104,14 +133,14 @@ export default function BusinessLawers() {
       </section>
 
       {/* Why Choose Section */}
-      <section className="why-choose-lawyers-section">
+      <section className={`why-choose-lawyers-section ${isWhyVisible ? 'in-view' : ''}`} ref={whySectionRef}>
         <div className="why-choose-lawyers-container">
           <h2 className="why-choose-lawyers-title">
             Why Choose Colombo &amp; Hurd's Employment-Based &amp; Business Immigration Lawyers
           </h2>
 
           <div className="why-choose-lawyers-list">
-            <div className="why-choose-lawyers-item">
+            <div className="why-choose-lawyers-item why-card-delay-1">
               <h3 className="why-choose-item-title">
                 Proven Experience with Expertise of a Former USCIS Officer
               </h3>
@@ -120,7 +149,7 @@ export default function BusinessLawers() {
               </p>
             </div>
 
-            <div className="why-choose-lawyers-item">
+            <div className="why-choose-lawyers-item why-card-delay-2">
               <h3 className="why-choose-item-title">
                 Strategic, Data-Driven Guidance
               </h3>
@@ -129,7 +158,7 @@ export default function BusinessLawers() {
               </p>
             </div>
 
-            <div className="why-choose-lawyers-item">
+            <div className="why-choose-lawyers-item why-card-delay-3">
               <h3 className="why-choose-item-title">
                 Exclusive Technology Platform
               </h3>
@@ -153,5 +182,3 @@ export default function BusinessLawers() {
     </div>
   );
 }
-
-

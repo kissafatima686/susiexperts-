@@ -100,6 +100,36 @@
   box-sizing: border-box;
 }
 
+.federal-litigation-page .whatwedo-main-heading,
+.federal-litigation-page .litigation-block,
+.federal-litigation-page .leadership-header-wrap,
+.federal-litigation-page .leader-profile-card {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.federal-litigation-page .litigation-whatwedo-section.in-view .whatwedo-main-heading,
+.federal-litigation-page .litigation-whatwedo-section.in-view .litigation-block,
+.federal-litigation-page .litigation-leadership-section.in-view .leadership-header-wrap,
+.federal-litigation-page .litigation-leadership-section.in-view .leader-profile-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.federal-litigation-page .in-view .lit-delay-1,
+.federal-litigation-page .in-view .lit-card-delay-1 { transition-delay: 0.12s; }
+
+.federal-litigation-page .in-view .lit-delay-2,
+.federal-litigation-page .in-view .lit-card-delay-2 { transition-delay: 0.24s; }
+
+.federal-litigation-page .in-view .lit-delay-3,
+.federal-litigation-page .in-view .lit-card-delay-3 { transition-delay: 0.36s; }
+
+.federal-litigation-page .in-view .lit-delay-4,
+.federal-litigation-page .in-view .lit-card-delay-4 { transition-delay: 0.48s; }
+
 .federal-litigation-page .whatwedo-main-heading {
   font-family: var(--font-family);
   font-size: 2.15rem;
@@ -189,7 +219,7 @@
 .federal-litigation-page .litigation-card {
   display: block;
   position: relative;
-  background: linear-gradient(135deg, #02122c 0%, #052656 60%, #00367d 100%);
+  background-color: #031536;
   border-radius: 16px;
   padding: 2.25rem 1.75rem 1.75rem 1.75rem;
   text-decoration: none;
@@ -197,7 +227,23 @@
   min-height: 150px;
   box-shadow: 0 10px 25px rgba(2, 18, 44, 0.18);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.federal-litigation-page .litigation-card-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+.federal-litigation-page .litigation-card:hover .litigation-card-bg-img {
+  transform: scale(1.06);
 }
 
 .federal-litigation-page .litigation-card-bg-overlay {
@@ -206,13 +252,9 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(180deg, rgba(3, 21, 54, 0.45) 0%, rgba(3, 21, 54, 0.78) 100%);
   pointer-events: none;
-}
-
-.federal-litigation-page .litigation-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(2, 18, 44, 0.28);
+  z-index: 1;
 }
 
 .federal-litigation-page .litigation-card-content {
@@ -226,12 +268,14 @@
 
 .federal-litigation-page .litigation-card-title {
   font-family: var(--font-family);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: #ffffff;
-  line-height: 1.35;
+  line-height: 1.4;
   padding-right: 1rem;
   max-width: 280px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .federal-litigation-page .litigation-card-arrow {
@@ -239,13 +283,13 @@
   height: 36px;
   border-radius: 50%;
   background-color: #ffffff;
-  color: #002868;
+  color: #031536;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .federal-litigation-page .litigation-card-arrow svg {
@@ -253,9 +297,12 @@
   height: 18px;
 }
 
+/* Blue Hover Effect on Arrow Badge */
 .federal-litigation-page .litigation-card:hover .litigation-card-arrow {
-  transform: scale(1.1);
-  background-color: #ffffff;
+  transform: scale(1.12);
+  background-color: #002868; /* Blue background on hover */
+  color: #ffffff;            /* White arrow icon on hover */
+  box-shadow: 0 6px 14px rgba(0, 40, 104, 0.4);
 }
 
 

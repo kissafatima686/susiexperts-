@@ -58,6 +58,33 @@
   box-sizing: border-box;
 }
 
+.corporate-concierge-page .corporate-main-heading,
+.corporate-concierge-page .corporate-p,
+.corporate-concierge-page .corporate-block {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.corporate-concierge-page .corporate-narrative-section.in-view .corporate-main-heading,
+.corporate-concierge-page .corporate-narrative-section.in-view .corporate-p,
+.corporate-concierge-page .corporate-narrative-section.in-view .corporate-block {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.corporate-concierge-page .in-view .corp-delay-1 { transition-delay: 0.12s; }
+.corporate-concierge-page .in-view .corp-delay-2 { transition-delay: 0.24s; }
+.corporate-concierge-page .in-view .corp-delay-3 { transition-delay: 0.36s; }
+.corporate-concierge-page .in-view .corp-delay-4 { transition-delay: 0.48s; }
+.corporate-concierge-page .in-view .corp-delay-5 { transition-delay: 0.60s; }
+.corporate-concierge-page .in-view .corp-delay-6 { transition-delay: 0.72s; }
+.corporate-concierge-page .in-view .corp-delay-7 { transition-delay: 0.84s; }
+.corporate-concierge-page .in-view .corp-delay-8 { transition-delay: 0.96s; }
+.corporate-concierge-page .in-view .corp-delay-9 { transition-delay: 1.08s; }
+.corporate-concierge-page .in-view .corp-delay-10 { transition-delay: 1.20s; }
+
 .corporate-concierge-page .corporate-main-heading {
   font-family: var(--font-family);
   font-size: 2.15rem;

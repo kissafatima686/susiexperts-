@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TEAM_MEMBERS } from '../data/teamData';
 import BottomCtaBanner from '../components/BottomCtaBanner';
@@ -6,16 +6,37 @@ import './OurPeople.css';
 
 export default function OurPeople() {
   const navigate = useNavigate();
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.08 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
 
   return (
-    <div className="our-people-page">
+    <div className={`our-people-page ${isVisible ? 'in-view' : ''}`} ref={sectionRef}>
       <div className="our-people-container">
         
         {/* Hero Section with Large Group Photo Banner */}
         <section className="our-people-hero">
           <div className="our-people-banner-wrapper">
             <img 
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" 
+              src="/our-people-team.jpg" 
               alt="Our Attorneys and Leaders Team Photo" 
               className="our-people-banner-img" 
             />
@@ -27,12 +48,12 @@ export default function OurPeople() {
           </div>
         </section>
 
-        {/* 4-Column Team Member Cards Grid matching screenshot */}
+        {/* 4-Column Team Member Cards Grid */}
         <div className="team-grid">
-          {TEAM_MEMBERS.map((member) => (
+          {TEAM_MEMBERS.map((member, idx) => (
             <div 
               key={member.id} 
-              className="team-card"
+              className={`team-card card-delay-${(idx % 4) + 1}`}
               onClick={() => navigate(`/our-people/${member.id}`)}
             >
               {/* Rounded Portrait Image Container with Arrow Icon Badge */}
@@ -51,7 +72,7 @@ export default function OurPeople() {
                 </div>
               </div>
 
-              {/* Text Info Below Image - Fixed colors */}
+              {/* Text Info Below Image */}
               <div className="team-card-info">
                 <h3 className="team-card-name">{member.name}</h3>
                 <p className="team-card-role">{member.role}</p>
@@ -62,10 +83,8 @@ export default function OurPeople() {
 
       </div>
 
-      {/* Bottom CTA Banner matching Image 2 */}
+      {/* Bottom CTA Banner */}
       <BottomCtaBanner />
     </div>
   );
 }
-
-

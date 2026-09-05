@@ -1,11 +1,44 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BottomCtaBanner from '../../components/BottomCtaBanner';
 import './FoundersStartups.css';
 
-
 export default function FoundersStartups() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const buildSectionRef = useRef(null);
+  const visaSectionRef = useRef(null);
+  const guideSectionRef = useRef(null);
+  const faqSectionRef = useRef(null);
+  const storiesSectionRef = useRef(null);
+
+  const [isBuildVisible, setIsBuildVisible] = useState(false);
+  const [isVisaVisible, setIsVisaVisible] = useState(false);
+  const [isGuideVisible, setIsGuideVisible] = useState(false);
+  const [isFaqVisible, setIsFaqVisible] = useState(false);
+  const [isStoriesVisible, setIsStoriesVisible] = useState(false);
+
+  useEffect(() => {
+    const observerBuild = new IntersectionObserver(([entry]) => setIsBuildVisible(entry.isIntersecting), { threshold: 0.08 });
+    const observerVisa = new IntersectionObserver(([entry]) => setIsVisaVisible(entry.isIntersecting), { threshold: 0.08 });
+    const observerGuide = new IntersectionObserver(([entry]) => setIsGuideVisible(entry.isIntersecting), { threshold: 0.08 });
+    const observerFaq = new IntersectionObserver(([entry]) => setIsFaqVisible(entry.isIntersecting), { threshold: 0.08 });
+    const observerStories = new IntersectionObserver(([entry]) => setIsStoriesVisible(entry.isIntersecting), { threshold: 0.08 });
+
+    if (buildSectionRef.current) observerBuild.observe(buildSectionRef.current);
+    if (visaSectionRef.current) observerVisa.observe(visaSectionRef.current);
+    if (guideSectionRef.current) observerGuide.observe(guideSectionRef.current);
+    if (faqSectionRef.current) observerFaq.observe(faqSectionRef.current);
+    if (storiesSectionRef.current) observerStories.observe(storiesSectionRef.current);
+
+    return () => {
+      if (buildSectionRef.current) observerBuild.unobserve(buildSectionRef.current);
+      if (visaSectionRef.current) observerVisa.unobserve(visaSectionRef.current);
+      if (guideSectionRef.current) observerGuide.unobserve(guideSectionRef.current);
+      if (faqSectionRef.current) observerFaq.unobserve(faqSectionRef.current);
+      if (storiesSectionRef.current) observerStories.unobserve(storiesSectionRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -74,7 +107,7 @@ export default function FoundersStartups() {
       </section>
 
       {/* Build and Scale Your Startup Section */}
-      <section className="build-scale-section">
+      <section className={`build-scale-section ${isBuildVisible ? 'in-view' : ''}`} ref={buildSectionRef}>
         <div className="build-scale-container">
           <div className="build-scale-grid">
             
@@ -83,16 +116,16 @@ export default function FoundersStartups() {
               <h2 className="build-scale-title">
                 Build and Scale Your Startup in the U.S. with Colombo &amp; Hurd
               </h2>
-              <p className="build-scale-para">
+              <p className="build-scale-para animate-item delay-1">
                 The United States continues to be the world's most dynamic startup hub. Founders are drawn to its diverse economy, thriving startup ecosystems in cities like Silicon Valley, New York, and Miami, and unparalleled access to venture capital and investors. The U.S. also offers a skilled workforce and regulatory frameworks that support innovation.
               </p>
-              <p className="build-scale-para">
+              <p className="build-scale-para animate-item delay-2">
                 Beyond immigration, successful expansion also requires planning for business operations. Many international founders begin by testing the market through a U.S. subsidiary, branch, or even a Professional Employer Organization (PEO) arrangement before fully setting up their company. This flexibility makes it possible to hire employees, build a local presence, and attract investors while your immigration strategy is still in progress.
               </p>
             </div>
 
             {/* Right Image Column */}
-            <div className="build-scale-image-wrap">
+            <div className="build-scale-image-wrap animate-item delay-3">
               <img 
                 src="/about-firm-team.jpg" 
                 alt="Build and Scale Your Startup in the U.S. with Colombo &amp; Hurd" 
@@ -105,7 +138,7 @@ export default function FoundersStartups() {
       </section>
 
       {/* Visa Options for Founders Section */}
-      <section className="visa-options-section">
+      <section className={`visa-options-section ${isVisaVisible ? 'in-view' : ''}`} ref={visaSectionRef}>
         <div className="visa-options-container">
           <h2 className="visa-options-heading">Visa Options for Founders</h2>
 
@@ -115,7 +148,7 @@ export default function FoundersStartups() {
             <div className="ways-column">
               <h3 className="ways-column-title">Permanent Residence (Green Card) Visas</h3>
               
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-1">
                 <Link to="/immigration/eb-1a-visa" className="visa-item-header">
                   <span className="visa-item-title">EB-1A Visa</span>
                   <div className="visa-arrow-circle">
@@ -130,7 +163,7 @@ export default function FoundersStartups() {
                 </p>
               </div>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-2">
                 <Link to="/immigration/eb-2-niw-visa" className="visa-item-header">
                   <span className="visa-item-title">EB-2 NIW Visa</span>
                   <div className="visa-arrow-circle">
@@ -150,7 +183,7 @@ export default function FoundersStartups() {
             <div className="ways-column">
               <h3 className="ways-column-title">Non-Immigrant Visas</h3>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-3">
                 <Link to="/immigration/o-1-visas" className="visa-item-header">
                   <span className="visa-item-title">O-1 Visas</span>
                   <div className="visa-arrow-circle">
@@ -165,7 +198,7 @@ export default function FoundersStartups() {
                 </p>
               </div>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-4">
                 <Link to="/immigration/l-1-visas" className="visa-item-header">
                   <span className="visa-item-title">L-1 Visas (L-1A &amp; L-1B)</span>
                   <div className="visa-arrow-circle">
@@ -180,7 +213,7 @@ export default function FoundersStartups() {
                 </p>
               </div>
 
-              <div className="visa-item-card">
+              <div className="visa-item-card visa-card-delay-5">
                 <Link to="/immigration/e-2-visa" className="visa-item-header">
                   <span className="visa-item-title">E-2 Visa</span>
                   <div className="visa-arrow-circle">
@@ -201,12 +234,12 @@ export default function FoundersStartups() {
       </section>
 
       {/* Detailed Startup Visa Guide Section */}
-      <section className="startup-guide-section">
+      <section className={`startup-guide-section ${isGuideVisible ? 'in-view' : ''}`} ref={guideSectionRef}>
         <div className="startup-guide-container">
           <h2 className="guide-main-heading">Find the Right U.S. Visa for Your Startup</h2>
 
           {/* O-1A Section */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-1">
             <h3 className="guide-h3">The O-1A Extraordinary Ability Visa</h3>
             <p className="guide-p">
               The <strong>O-1A</strong> is a temporary, non-immigrant visa designed for individuals who can demonstrate extraordinary ability in the sciences, business, education, or athletics. It is especially attractive for startup founders because it avoids the H-1B lottery, offers initial approval for up to three years, and can be renewed indefinitely in one-year increments. Dependents (spouses and unmarried children under 21) may also accompany the visa holder under O-3 status.
@@ -236,7 +269,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* Callout Box 1: O-1 */}
-          <div className="profile-eval-card">
+          <div className="profile-eval-card animate-item delay-2">
             <h3 className="eval-card-title">See if you qualify for the O-1</h3>
             <p className="eval-card-subtitle">Complete our questionnaire to see if you qualify for the O-1 visa.</p>
             <a href="#contact" className="btn-evaluate-pill btn-evaluate-profile">
@@ -245,7 +278,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* E-2 Section */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-3">
             <h3 className="guide-h3">E-2 Treaty Investor Visa</h3>
             <p className="guide-p">
               The <strong>E-2 visa</strong> allows nationals of <strong>treaty countries</strong> to develop and direct a business in the United States. To qualify, applicants must make a "substantial" and non-marginal investment that ensures the business has the capacity to grow and generate income.
@@ -280,7 +313,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* Callout Box 2: E-2 */}
-          <div className="profile-eval-card">
+          <div className="profile-eval-card animate-item delay-4">
             <h3 className="eval-card-title">Check your E-2 visa eligibility</h3>
             <p className="eval-card-subtitle">Get a free evaluation for the E-2 visa.</p>
             <a href="#contact" className="btn-evaluate-pill btn-evaluate-profile">
@@ -289,7 +322,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* L-1 Section */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-5">
             <h3 className="guide-h3">L-1 Visa for Executives, Managers, and Specialized Workers</h3>
             <p className="guide-p">
               The <strong>L-1 visa</strong>, also known as the intracompany transferee visa, allows foreign companies to transfer qualified employees to the United States to work in executive, managerial, or specialized knowledge roles. The U.S. entity must have a qualifying relationship with the foreign company (such as a parent, subsidiary, branch, or affiliate), and the petition must be filed by the employer on behalf of the employee.
@@ -333,7 +366,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* Green Card Pathways Section */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-6">
             <h3 className="guide-h3">Green Card Pathways for Founders</h3>
             <p className="guide-p">
               For entrepreneurs who wish to make the U.S. their permanent home, several immigrant visa categories are available. These options allow founders to obtain permanent residence (a Green Card), though the process is more complex and typically involves two stages: the immigrant petition and the adjustment of status (or consular processing).
@@ -357,7 +390,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* The Startup Visa Process Made Simple */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-7">
             <h3 className="guide-h3">The Startup Visa Process Made Simple</h3>
             <p className="guide-p">
               Navigating U.S. immigration can feel overwhelming, but with Colombo &amp; Hurd the process becomes clear and manageable:
@@ -371,7 +404,7 @@ export default function FoundersStartups() {
                 <strong>Step 2: Prepare Documentation</strong> – Our attorneys gather and organize strong evidence, such as funding, press, patents, or executive roles, to build a compelling application.
               </li>
               <li>
-                <strong>Step 3: File the Petition</strong> – We submit all required forms and supporting documents to USCIS, carefully managing deadlines, fees, and compliance requirements.
+                <strong>Step 3: File the Petition</strong> – We submit all required forms and supporting documents to USCIS, carefully managing deadlines, fees, compliance requirements.
               </li>
               <li>
                 <strong>Step 4: Stay Compliant</strong> – Once your visa is approved, we guide you through renewals, extensions, or a transition to permanent residency so your business can continue to grow without interruption.
@@ -380,7 +413,7 @@ export default function FoundersStartups() {
           </div>
 
           {/* The Colombo & Hurd Approach */}
-          <div className="guide-block">
+          <div className="guide-block animate-item delay-8">
             <h3 className="guide-h3">The Colombo &amp; Hurd Approach</h3>
             <p className="guide-p">
               At Colombo &amp; Hurd we begin by strategizing a tailored plan for your business. We then prepare your case with the strongest possible evidence, file efficiently and accurately, and work with you to win approval. Beyond securing a visa, we remain partners as your company grows and your immigration needs evolve.
@@ -394,15 +427,16 @@ export default function FoundersStartups() {
       </section>
 
       {/* Frequently Asked Questions Section */}
-      <section className="faq-section">
+      <section className={`faq-section ${isFaqVisible ? 'in-view' : ''}`} ref={faqSectionRef}>
         <div className="faq-container">
           <h2 className="faq-main-heading">Frequently Asked Questions</h2>
 
-          <div className="faq-accordion-list">
+          <div className="faq-accordion-list" onMouseLeave={() => setOpenFaqIndex(null)}>
             {faqData.map((item, idx) => (
               <div 
                 key={idx} 
-                className={`faq-accordion-item ${openFaqIndex === idx ? 'is-open' : ''}`}
+                className={`faq-accordion-item faq-card-delay-${(idx % 4) + 1} ${openFaqIndex === idx ? 'is-open' : ''}`}
+                onMouseEnter={() => setOpenFaqIndex(idx)}
               >
                 <button 
                   className="faq-question-btn" 
@@ -410,14 +444,18 @@ export default function FoundersStartups() {
                   aria-expanded={openFaqIndex === idx}
                 >
                   <span className="faq-question-text">{item.question}</span>
-                  <span className="faq-toggle-icon">{openFaqIndex === idx ? '−' : '+'}</span>
+                  <div className="faq-icon-wrapper">
+                    <svg className="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
                 </button>
 
-                {openFaqIndex === idx && (
+                <div className="faq-answer-wrapper">
                   <div className="faq-answer-content">
                     <p className="faq-answer-text">{item.answer}</p>
                   </div>
-                )}
+                </div>
               </div>
             ))}
           </div>
@@ -429,13 +467,13 @@ export default function FoundersStartups() {
       </section>
 
       {/* Entrepreneurship in Action: Client Success Stories Section */}
-      <section className="client-success-stories-section">
+      <section className={`client-success-stories-section ${isStoriesVisible ? 'in-view' : ''}`} ref={storiesSectionRef}>
         <div className="client-success-stories-container">
           <h2 className="stories-main-heading">
             Entrepreneurship in Action: Client Success Stories
           </h2>
 
-          <div className="story-block">
+          <div className="story-block story-delay-1">
             <h3 className="story-title">
               E-2 Visa Approval for German Investor in Florida Media Company
             </h3>
@@ -444,7 +482,7 @@ export default function FoundersStartups() {
             </p>
           </div>
 
-          <div className="story-block">
+          <div className="story-block story-delay-2">
             <h3 className="story-title">
               EB-2 NIW Approval for Canadian Entrepreneur Driving Small Business Growth
             </h3>
@@ -453,7 +491,7 @@ export default function FoundersStartups() {
             </p>
           </div>
 
-          <div className="story-block">
+          <div className="story-block story-delay-3">
             <h3 className="story-title">
               O-1A Approval: Expanding an International Legal Venture to the U.S.
             </h3>
@@ -471,4 +509,3 @@ export default function FoundersStartups() {
     </div>
   );
 }
-

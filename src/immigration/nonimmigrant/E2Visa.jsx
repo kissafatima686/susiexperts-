@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RecognitionSection from '../../components/RecognitionSection';
 import TestimonialsSection from '../../components/TestimonialsSection';
@@ -7,6 +7,35 @@ import './E2Visa.css';
 
 export default function E2Visa() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const whatIsRef = useRef(null);
+  const requirementsRef = useRef(null);
+  const goalsRef = useRef(null);
+  const faqRef = useRef(null);
+
+  const [isWhatIsVisible, setIsWhatIsVisible] = useState(false);
+  const [isRequirementsVisible, setIsRequirementsVisible] = useState(false);
+  const [isGoalsVisible, setIsGoalsVisible] = useState(false);
+  const [isFaqVisible, setIsFaqVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWhatIs = new IntersectionObserver(([entry]) => setIsWhatIsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerReq = new IntersectionObserver(([entry]) => setIsRequirementsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerGoals = new IntersectionObserver(([entry]) => setIsGoalsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerFaq = new IntersectionObserver(([entry]) => setIsFaqVisible(entry.isIntersecting), { threshold: 0.1 });
+
+    if (whatIsRef.current) observerWhatIs.observe(whatIsRef.current);
+    if (requirementsRef.current) observerReq.observe(requirementsRef.current);
+    if (goalsRef.current) observerGoals.observe(goalsRef.current);
+    if (faqRef.current) observerFaq.observe(faqRef.current);
+
+    return () => {
+      if (whatIsRef.current) observerWhatIs.unobserve(whatIsRef.current);
+      if (requirementsRef.current) observerReq.unobserve(requirementsRef.current);
+      if (goalsRef.current) observerGoals.unobserve(goalsRef.current);
+      if (faqRef.current) observerFaq.unobserve(faqRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -51,7 +80,7 @@ export default function E2Visa() {
 
   return (
     <div className="e2-visa-page">
-      {/* Practice Hero Banner with 2-Column Grid matching EB-1A */}
+      {/* Practice Hero Banner with 2-Column Grid */}
       <section className="practice-hero-banner">
         <div className="practice-hero-container">
           <div className="practice-hero-grid">
@@ -113,20 +142,20 @@ export default function E2Visa() {
       <RecognitionSection title="More than 20 years of Excellence in Immigration Law" />
 
       {/* What Is the E-2 Visa? Section */}
-      <section className="e2-whatis-section">
+      <section className={`e2-whatis-section ${isWhatIsVisible ? 'in-view' : ''}`} ref={whatIsRef}>
         <div className="e2-whatis-container">
           <div className="e2-whatis-grid">
             
-            {/* Left Column: Narrative & Features */}
+            {/* Left Column: Narrative & Features (Animates Bottom to Top) */}
             <div className="e2-whatis-content">
               <h2 className="e2-whatis-heading">What Is the E-2 Visa?</h2>
               
               <p className="e2-whatis-p">
-                The E-2 Treaty Investor Visa is a non-immigrant visa designed for foreign investors who are nationals of countries maintaining a treaty of commerce and navigation with the United States. To qualify, the investor must invest a substantial amount of capital in a U.S. enterprise and develop and direct its operations.
+                The E-2 Treaty Investor Visa is a non-immigrant visa designed for foreign investors from treaty countries who wish to direct and develop a real, active U.S. commercial enterprise.
               </p>
               
               <p className="e2-whatis-p">
-                Our experienced E-2 visa attorneys work closely with founders, business buyers, and corporate investors to structure compliant investments, draft comprehensive 5-year business plans, and ensure successful visa approvals.
+                Our experienced E-2 visa attorneys help entrepreneurs, franchise buyers, and investors structure compliant business entities, verify lawful source of funds, and secure approvals through USCIS or U.S. Consulates.
               </p>
 
               {/* 2x2 Feature Checkmark Grid */}
@@ -137,7 +166,7 @@ export default function E2Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Substantial capital investment</span>
+                  <span>No minimum capital requirement</span>
                 </div>
 
                 <div className="e2-feature-item">
@@ -146,7 +175,7 @@ export default function E2Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Indefinite renewal capability</span>
+                  <span>Spouse automatic work permit</span>
                 </div>
 
                 <div className="e2-feature-item">
@@ -155,7 +184,7 @@ export default function E2Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Spousal work authorization (EAD)</span>
+                  <span>Indefinite renewal potential</span>
                 </div>
 
                 <div className="e2-feature-item">
@@ -164,7 +193,7 @@ export default function E2Visa() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>Fast processing at U.S. Consulates</span>
+                  <span>Franchise &amp; startup eligible</span>
                 </div>
               </div>
 
@@ -176,12 +205,12 @@ export default function E2Visa() {
               </div>
             </div>
 
-            {/* Right Column: Image */}
+            {/* Right Column: Image (Animates Right to Left) */}
             <div className="e2-whatis-img-col">
               <div className="e2-img-wrapper">
                 <img 
-                  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" 
-                  alt="Entrepreneur managing U.S. business investment" 
+                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" 
+                  alt="Business meeting with entrepreneurs" 
                   className="e2-statue-img" 
                 />
               </div>
@@ -192,19 +221,19 @@ export default function E2Visa() {
       </section>
 
       {/* E-2 Visa Requirements: Do You Qualify? Section */}
-      <section className="e2-requirements-section">
+      <section className={`e2-requirements-section ${isRequirementsVisible ? 'in-view' : ''}`} ref={requirementsRef}>
         <div className="e2-requirements-container">
           <h2 className="requirements-main-heading">
             E-2 Visa Requirements:<br />Do You Qualify?
           </h2>
 
           <p className="requirements-intro-p">
-            USCIS and U.S. Consulates assess E-2 visa petitions based on treaty nationality, substantial at-risk investment capital, real commercial operations, and non-marginality. Key requirements include:
+            USCIS and U.S. Embassies assess E-2 visa petitions based on treaty nationality, investment proportionality, and non-marginality. Key requirements include:
           </p>
 
           <div className="criteria-table">
             {e2Criteria.map((row, idx) => (
-              <div className="criteria-row" key={idx}>
+              <div className={`criteria-row criteria-row-delay-${idx + 1}`} key={idx}>
                 <div className="criteria-col">
                   <span className="criteria-check">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
@@ -229,7 +258,7 @@ export default function E2Visa() {
           </div>
 
           <p className="requirements-footer-text">
-            For more details on each of these criteria, check out our <a href="#contact" className="e2-inline-link">in-depth look into E-2 eligibility criteria</a>.
+            For more details on each of these requirements, check out our <a href="#contact" className="e2-inline-link">in-depth look into E-2 eligibility guidelines</a>.
           </p>
 
           <div className="requirements-cta-wrapper">
@@ -241,38 +270,38 @@ export default function E2Visa() {
       </section>
 
       {/* Achieve Your Immigration Goals Section */}
-      <section className="e2-goals-section">
+      <section className={`e2-goals-section ${isGoalsVisible ? 'in-view' : ''}`} ref={goalsRef}>
         <div className="e2-goals-container">
           
           <h2 className="goals-main-heading">
-            Achieve Your Business Goals with<br />Experienced E-2 Lawyers
+            Achieve Your Immigration Goals with<br />Experienced E-2 Lawyers
           </h2>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Treaty Investor Visa Experts</h3>
-            <p className="goals-p">
-              We specialize in treaty investor visas like the E-2. Our team provides expert guidance and personalized support to help international entrepreneurs, business buyers, and corporate investors successfully build U.S. operations.
+          <div className="goals-block goals-delay-1">
+            <h3 className="goals-block-title">Investor &amp; Business Strategy Experts</h3>
+            <p className="goals-block-p">
+              We specialize in preparing E-2 compliant business plans, capital commitment escrow agreements, and source of funds documentation.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Global Reach, Local Support</h3>
-            <p className="goals-p">
-              With over 450 team members across the U.S., Latin America, and around the globe, we serve treaty country investors worldwide with personalized legal representation.
+          <div className="goals-block goals-delay-2">
+            <h3 className="goals-block-title">Global Reach, Local Support</h3>
+            <p className="goals-block-p">
+              With over 450 team members across the U.S., Latin America, and around the globe, we provide personalized guidance tailored to international business operations.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Strategic, Data-Driven Guidance</h3>
-            <p className="goals-p">
-              We create a strategy based on your capital source, 5-year business plan, and U.S. Department of State consular rules. By leveraging comprehensive business data, we maximize approval odds.
+          <div className="goals-block goals-delay-3">
+            <h3 className="goals-block-title">Consular E-Visa Department Structuring</h3>
+            <p className="goals-block-p">
+              We guide business owners through embassy-specific E-2 submission requirements worldwide, maximizing approval probability.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Exclusive Technology Platform</h3>
-            <p className="goals-p">
-              Our proprietary client portal gives international investors 24/7 visibility into case status, secure financial document uploads, and direct communication with their dedicated legal team throughout the E-2 petition journey.
+          <div className="goals-block goals-delay-4">
+            <h3 className="goals-block-title">Exclusive Technology Platform</h3>
+            <p className="goals-block-p">
+              Our proprietary client portal gives you 24/7 visibility into case progress, document transfer, and direct communication with your dedicated legal team.
             </p>
           </div>
 
@@ -280,201 +309,49 @@ export default function E2Visa() {
       </section>
 
       {/* Frequently Asked Questions about E-2 Section */}
-      <section className="e2-faq-section">
+      <section className={`e2-faq-section ${isFaqVisible ? 'in-view' : ''}`} ref={faqRef}>
         <div className="e2-faq-container">
-          <h2 className="faq-main-heading">
-            Frequently Asked Questions about E-2
+          <h2 className="e2-faq-heading">
+            Frequently Asked Questions about E-2 Visas
           </h2>
 
-          <div className="faq-accordion-list">
+          <div className="e2-faq-accordion" onMouseLeave={() => setOpenFaqIndex(null)}>
             {e2Faqs.map((faq, idx) => (
-              <div className={`faq-accordion-item ${openFaqIndex === idx ? 'is-open' : ''}`} key={idx}>
-                <button className="faq-accordion-header" onClick={() => toggleFaq(idx)}>
-                  <span className="faq-question-text">{faq.question}</span>
-                  <span className="faq-toggle-icon">
-                    {openFaqIndex === idx ? '−' : '+'}
-                  </span>
-                </button>
-                {openFaqIndex === idx && (
-                  <div className="faq-accordion-body">
-                    <p className="faq-answer-text">{faq.answer}</p>
+              <div 
+                key={idx} 
+                className={`faq-item faq-card-delay-${(idx % 4) + 1} ${openFaqIndex === idx ? 'is-open' : ''}`}
+                onMouseEnter={() => setOpenFaqIndex(idx)}
+              >
+                <button 
+                  className="faq-question-btn"
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaqIndex === idx}
+                >
+                  <span className="question-text">{faq.question}</span>
+                  <div className="faq-icon-wrapper">
+                    <svg className="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                   </div>
-                )}
+                </button>
+
+                <div className="faq-answer-wrapper">
+                  <div className="faq-answer-content">
+                    <p className="answer-text">{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+
+          <p className="faq-footer-note">
+            Have additional questions about your E-2 visa options? <a href="#contact" className="e2-inline-link">Schedule a consultation with our attorneys</a>.
+          </p>
         </div>
       </section>
 
       {/* Testimonials Section */}
       <TestimonialsSection />
-
-      {/* Learn More about E-2 Visas (Resources Section) */}
-      <section className="e2-resources-section">
-        <div className="e2-resources-container">
-          <div className="resources-header">
-            <span className="cursive-tag-gold">Resources</span>
-            <h2 className="resources-main-heading">
-              Learn More about the E-2 Visa
-            </h2>
-          </div>
-
-          <div className="resources-carousel-wrapper">
-            {/* Left Nav Button */}
-            <button className="carousel-nav-btn prev" aria-label="Previous resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            <div className="resources-cards-grid">
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" 
-                    alt="Investor analyzing business plan" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    E-2 Complete Guide: Substantial Investment, Business Plans, &amp; Process
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" 
-                    alt="Athlete with US flag" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    E-2 Requirements: Meeting the Non-Marginality &amp; Job Creation Standards
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" 
-                    alt="US Visa stamp" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    Transitioning from E-2 Visa to EB-5 or EB-2 NIW Green Card in 2026
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Right Nav Button */}
-            <button className="carousel-nav-btn next" aria-label="Next resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Insights & News Section */}
-      <section className="e2-news-section">
-        <div className="e2-news-container">
-          <div className="news-header">
-            <span className="cursive-tag-script">Insights &amp;</span>
-            <h2 className="news-main-heading">News</h2>
-          </div>
-
-          <div className="news-grid-2col">
-            {/* Left Column: Featured Card */}
-            <div className="news-left-col">
-              <Link to="/news" className="news-featured-card">
-                <div className="featured-banner-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" 
-                    alt="USCIS E-2 Source of Funds Audit" 
-                    className="featured-banner-img" 
-                  />
-                  <div className="featured-banner-overlay">
-                    <div className="overlay-content">
-                      <h4 className="overlay-h4">Will USCIS Count Your Capital as Substantial &amp; At-Risk?</h4>
-                      <p className="overlay-p">What the E-2 investment evidence standard actually requires</p>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="featured-card-title">
-                  The E-2 Investment Capital Standard: What USCIS &amp; Consulates Are Evaluating
-                </h3>
-              </Link>
-            </div>
-
-            {/* Right Column: 2 Cards Stack + View All */}
-            <div className="news-right-col">
-              <div className="news-cards-stack">
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    E-2 Franchises in 2026: Why Buying a U.S. Franchise Offers Higher Visa Approval Rates
-                  </h3>
-                </Link>
-
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    E-2 Spousal Work Authorization: Automatic Employment Rights for Investor Spouses
-                  </h3>
-                </Link>
-              </div>
-
-              <div className="news-view-all-wrap">
-                <Link to="/news" className="news-view-all-link">
-                  <span>View All</span>
-                  <span className="arrow-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Bottom CTA Banner */}
       <BottomCtaBanner />

@@ -6,7 +6,7 @@
   width: 100%;
   z-index: 1000;
   background: transparent;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0.5rem 3.5rem 0.85rem 3.5rem;
   font-family: var(--font-family);
   box-sizing: border-box;
@@ -21,8 +21,7 @@
 }
 
 /* Mega Hovered State: Solid Dark Navy Blue Background (#031536) when dropdown is active */
-.navbar-header.mega-hovered,
-.navbar-header:has(.mega-dropdown:hover) {
+.navbar-header.mega-hovered {
   background-color: #031536 !important;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -44,7 +43,7 @@
   padding-bottom: 0.35rem;
   font-size: 0.72rem;
   margin-bottom: 0.45rem;
-  transition: all 0.3s ease;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .utility-item {
@@ -55,7 +54,11 @@
   align-items: center;
   gap: 0.35rem;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.utility-item:hover {
+  transform: translateY(-1px);
 }
 
 .flag-emoji {
@@ -78,7 +81,11 @@
   gap: 0.75rem;
   text-decoration: none;
   flex-shrink: 0;
-  transition: color 0.3s ease;
+  transition: color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
 }
 
 .brand-logo-img {
@@ -92,7 +99,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: color 0.3s ease;
+  transition: color 0.35s ease;
 }
 
 .navbar-right-section {
@@ -121,7 +128,7 @@
   padding: 0.55rem 0.95rem;
   border-radius: 8px;
   background-color: transparent;
-  transition: all 0.22s ease-in-out;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
@@ -129,7 +136,8 @@
 .nav-dropdown:hover .nav-link {
   background-color: #031536 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(3, 21, 54, 0.35);
+  box-shadow: 0 6px 20px rgba(3, 21, 54, 0.3);
+  transform: translateY(-1.5px);
 }
 
 .chevron-arrow {
@@ -137,7 +145,7 @@
   height: 6px;
   stroke-width: 1.8px;
   opacity: 0.85;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, color 0.35s ease;
 }
 
 .nav-dropdown:hover .chevron-arrow {
@@ -159,7 +167,7 @@
   text-transform: uppercase;
   text-decoration: none;
   box-shadow: 0 3px 12px rgba(207, 159, 108, 0.3);
-  transition: all 0.25s ease;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   border: 1px solid transparent;
 }
@@ -167,8 +175,8 @@
 .btn-contact-pill:hover {
   background-color: #031536 !important;
   color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 5px 16px rgba(3, 21, 54, 0.45);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 22px rgba(3, 21, 54, 0.45);
 }
 
 /* ========================================================= */
@@ -189,19 +197,18 @@
   box-shadow: 0 35px 80px rgba(0, 0, 0, 0.4);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s;
+  transform: translateY(12px) scale(0.99);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
   pointer-events: none;
   z-index: 1001;
   box-sizing: border-box;
 }
 
-/* Show mega menu on hover and when is-open state is active */
-.nav-dropdown.mega-dropdown:hover .mega-menu-dropdown,
+/* Show mega menu when is-open state is active */
 .nav-dropdown.mega-dropdown.is-open .mega-menu-dropdown {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 
@@ -271,7 +278,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   line-height: 1.4;
   box-sizing: border-box;
 }
@@ -279,8 +286,8 @@
 .mega-menu-list a:hover {
   background-color: #cf9f6c; /* Warm Gold Pill Rounded Box matching screenshot */
   color: #ffffff !important;
-  box-shadow: 0 4px 15px rgba(207, 159, 108, 0.35);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(207, 159, 108, 0.38);
+  transform: translateX(4px);
 }
 
 /* Column 2: Warm Beige Center Card (#f4ede4) */
@@ -316,13 +323,14 @@
   color: #031536;
   font-size: 0.88rem;
   font-weight: 600;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mega-menu-list.dark-text a:hover {
-  background-color: #cf9f6c; /* Warm Gold Pill Rounded Box matching screenshot */
+  background-color: #cf9f6c;
   color: #ffffff !important;
-  box-shadow: 0 4px 15px rgba(207, 159, 108, 0.35);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(207, 159, 108, 0.38);
+  transform: translateX(4px);
 }
 
 /* Column 3: Warm Gold/Tan Card (#cf9f6c) */
@@ -459,29 +467,24 @@
 }
 
 /* When MEGA HOVERED state is active: FORCE dark navy header background (#031536) and white text */
-.navbar-header.mega-hovered,
-.navbar-header:has(.mega-dropdown:hover) {
+.navbar-header.mega-hovered {
   background-color: #031536 !important;
 }
 
-.navbar-header.mega-hovered .brand-title,
-.navbar-header:has(.mega-dropdown:hover) .brand-title {
+.navbar-header.mega-hovered .brand-title {
   color: #ffffff !important;
 }
 
-.navbar-header.mega-hovered .nav-link,
-.navbar-header:has(.mega-dropdown:hover) .nav-link {
+.navbar-header.mega-hovered .nav-link {
   color: rgba(255, 255, 255, 0.95) !important;
 }
 
-.navbar-header.mega-hovered .navbar-top-utility,
-.navbar-header:has(.mega-dropdown:hover) .navbar-top-utility {
+.navbar-header.mega-hovered .navbar-top-utility {
   color: rgba(255, 255, 255, 0.88) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
-.navbar-header.mega-hovered .utility-item:hover,
-.navbar-header:has(.mega-dropdown:hover) .utility-item:hover {
+.navbar-header.mega-hovered .utility-item:hover {
   color: #ffffff !important;
 }
 

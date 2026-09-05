@@ -18,28 +18,38 @@
 /* Header Banner & Script Title */
 .our-people-hero {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3.5rem;
 }
 
 .our-people-banner-wrapper {
   position: relative;
   width: 100%;
   max-width: 980px;
-  margin: 0 auto 1.5rem auto;
-  border-radius: 12px;
+  margin: 0 auto 2.5rem auto;
+  border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 8px 30px rgba(3, 21, 54, 0.1);
   background-color: transparent;
+
+  /* Smooth Banner Slide In */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.our-people-page.in-view .our-people-banner-wrapper {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .our-people-banner-img {
   width: 100%;
-  max-height: 320px;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
   display: block;
+  object-fit: contain;
 }
 
-/* Cursive Script "About" & Title matching screenshot 2 */
+/* Cursive Script "About" & Title matching screenshot */
 .our-people-title-area {
   position: relative;
   display: inline-flex;
@@ -47,14 +57,14 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 .about-script {
   display: block;
   font-family: 'Alex Brush', 'Dancing Script', cursive;
   font-size: 3rem;
-  color: #c5a072; /* Warm subtle gold script matching screenshot */
+  color: #c5a072; /* Warm subtle gold script */
   line-height: 0.8;
   margin-bottom: -0.75rem;
   font-weight: 400;
@@ -63,10 +73,10 @@
 }
 
 .our-people-heading {
-  font-family: var(--font-family);
+  font-family: "Avenir Next", Avenir, sans-serif !important;
+  font-weight: 400 !important;
   font-size: 2.1rem;
-  font-weight: 600;
-  color: #002868; /* Deep navy blue matching screenshot */
+  color: #002868; /* Deep navy blue */
   letter-spacing: -0.01em;
   margin-top: 0;
   position: relative;
@@ -81,13 +91,28 @@
   width: 100%;
 }
 
-/* Individual Team Member Card - No movement / scale animations */
+/* Individual Team Member Card - Smooth Scroll Entrance Animation */
 .team-card {
   display: flex;
   flex-direction: column;
   background: transparent;
   cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.our-people-page.in-view .team-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered card delays for smooth grid entry */
+.our-people-page.in-view .team-card.card-delay-1 { transition-delay: 0.1s; }
+.our-people-page.in-view .team-card.card-delay-2 { transition-delay: 0.22s; }
+.our-people-page.in-view .team-card.card-delay-3 { transition-delay: 0.34s; }
+.our-people-page.in-view .team-card.card-delay-4 { transition-delay: 0.46s; }
 
 .team-card-img-wrapper {
   position: relative;
@@ -120,7 +145,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
 }
 
@@ -128,10 +153,10 @@
   width: 14px;
   height: 14px;
   stroke: #002868;
-  transition: stroke 0.2s ease;
+  transition: stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ONLY the arrow badge changes color on hover/active to open profile */
+/* Arrow badge turns navy blue on hover */
 .team-card:hover .team-card-badge {
   background-color: #002868;
   border-color: #002868;
@@ -148,9 +173,9 @@
 }
 
 .team-card-name {
-  font-family: var(--font-family);
+  font-family: "Avenir Next", Avenir, sans-serif !important;
+  font-weight: 400 !important;
   font-size: 1.02rem;
-  font-weight: 700;
   color: #002868; /* Fixed navy blue */
   line-height: 1.3;
   margin-bottom: 0.15rem;

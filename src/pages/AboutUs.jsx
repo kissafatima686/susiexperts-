@@ -1,9 +1,24 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import RecognitionSection from '../components/RecognitionSection';
 import BottomCtaBanner from '../components/BottomCtaBanner';
 import './AboutUs.css';
 
 export default function AboutUs() {
+  const valuesRef = useRef(null);
+  const [isValuesVisible, setIsValuesVisible] = useState(false);
+
+  useEffect(() => {
+    const observerValues = new IntersectionObserver(([entry]) => {
+      setIsValuesVisible(entry.isIntersecting);
+    }, { threshold: 0.1 });
+
+    if (valuesRef.current) observerValues.observe(valuesRef.current);
+
+    return () => {
+      if (valuesRef.current) observerValues.unobserve(valuesRef.current);
+    };
+  }, []);
+
   return (
     <div className="about-us-page">
       
@@ -110,8 +125,8 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Values That Guide Our Work Section */}
-      <section className="about-values-section">
+      {/* Values That Guide Our Work Section (Bottom-to-Top Scroll Animation) */}
+      <section className={`about-values-section ${isValuesVisible ? 'in-view' : ''}`} ref={valuesRef}>
         <div className="about-values-container">
           
           <h2 className="values-main-heading">Values That Guide Our Work</h2>
@@ -119,7 +134,7 @@ export default function AboutUs() {
           <div className="values-list-wrapper">
             
             {/* Value 1: Integrity */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-1">
               <h3 className="value-card-title">Integrity</h3>
               <p className="value-card-text">
                 We hold ourselves to the highest ethical standards. When decisions carry long-term impact, it is our responsibility to prepare thoroughly, explain risk honestly, and stand behind the work. That commitment to clarity, accountability, and disciplined preparation guides every case we take on.
@@ -127,7 +142,7 @@ export default function AboutUs() {
             </div>
 
             {/* Value 2: Excellence */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-2">
               <h3 className="value-card-title">Excellence</h3>
               <p className="value-card-text">
                 For us, excellence is disciplined preparation. Every petition, evidentiary strategy, and recommendation reflects careful analysis of current standards, emerging trends, and the specific profile in front of us. We are deeply invested in staying ahead of how immigration law is interpreted, applied, and enforced in practice.
@@ -135,7 +150,7 @@ export default function AboutUs() {
             </div>
 
             {/* Value 3: Foresight */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-3">
               <h3 className="value-card-title">Foresight</h3>
               <p className="value-card-text">
                 Our attorneys actively monitor outcomes across thousands of employment-based cases and share insight firm-wide. This ensures our case preparation and recommendations reflect how adjudication standards are being applied now and helps clients benefit from a collective, up-to-date understanding of review patterns.
@@ -143,7 +158,7 @@ export default function AboutUs() {
             </div>
 
             {/* Value 4: Teamwork */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-4">
               <h3 className="value-card-title">Teamwork</h3>
               <p className="value-card-text">
                 Our work is collaborative by design. Attorneys regularly share insight across cases, practice areas, and stages of review, so complex questions are examined from multiple perspectives before decisions are made.
@@ -154,7 +169,7 @@ export default function AboutUs() {
             </div>
 
             {/* Value 5: Commitment */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-5">
               <h3 className="value-card-title">Commitment</h3>
               <p className="value-card-text">
                 We take responsibility for how each petition is prepared and handled. Our clients rely on us for thoughtful, measured guidance when decisions carry significant weight.
@@ -165,7 +180,7 @@ export default function AboutUs() {
             </div>
 
             {/* Value 6: Communication */}
-            <div className="value-item-card">
+            <div className="value-item-card value-card-delay-6">
               <h3 className="value-card-title">Communication</h3>
               <p className="value-card-text">
                 Clear, proactive communication is foundational to how we work. We are available throughout what can be a complex process, ensuring clients feel informed and supported at every stage.

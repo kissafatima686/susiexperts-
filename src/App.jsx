@@ -21,6 +21,8 @@ import E2Visa from './immigration/nonimmigrant/E2Visa';
 import AboutUs from './pages/AboutUs';
 import CaseStudies from './pages/CaseStudies';
 import CaseStudyDetail from './pages/CaseStudyDetail';
+import NewsResources from './pages/NewsResources';
+import NewsDetail from './pages/NewsDetail';
 import ContactModal from './components/ContactModal';
 import FloatingWhatsapp from './components/FloatingWhatsapp';
 import Footer from './footer/Footer';
@@ -111,9 +113,11 @@ function AppContent() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/cases" element={<CaseStudies />} />
-          <Route path="/news" element={<CaseStudies />} />
-          <Route path="/resources" element={<CaseStudies />} />
+          <Route path="/news" element={<NewsResources />} />
+          <Route path="/resources" element={<NewsResources />} />
+          <Route path="/news-and-resources" element={<NewsResources />} />
           <Route path="/case-studies/:caseId" element={<CaseStudyDetail />} />
+          <Route path="/news/:articleId" element={<NewsDetail />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

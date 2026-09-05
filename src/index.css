@@ -53,14 +53,56 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Typography Defaults matching Colombo & Hurd Law */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family);
-  font-weight: 500;
+/* Typography Defaults & Component Headings Rule */
+h1, h2, h3, h4, h5, h6,
+.hero-main-title,
+.why-main-title,
+.why-approach-heading,
+.why-stat-number,
+.why-stat-label,
+.strategic-title,
+.strategic-card-title,
+.insights-title,
+.success-title,
+.testimonials-main-title,
+.testimonial-headline,
+.main-stat-title,
+.cta-banner-title,
+.contact-modal-title,
+.case-main-title,
+.featured-article-headline,
+.resource-card-title,
+.stack-card-title,
+.featured-card-title,
+.overlay-h4,
+.service-hero-title,
+.service-section-heading,
+.service-block-heading,
+.cta-card-title,
+.quick-links-title,
+.guide-main-heading,
+.guide-h3,
+.guide-h4,
+.faq-main-heading,
+.stories-main-heading,
+.story-title,
+.attorney-name,
+.team-card-name,
+.page-title,
+.about-hero-title {
+  font-family: "Avenir Next", Avenir, sans-serif !important;
+  font-weight: 400 !important;
   color: var(--primary-navy);
   line-height: 1.25;
-  margin-bottom: 0.85rem;
   letter-spacing: -0.015em;
+}
+
+/* Preserve Logo Brand Name Font */
+.brand-title,
+.footer-logo-text,
+.footer-brand,
+.navbar-brand {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
 p {

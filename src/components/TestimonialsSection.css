@@ -38,6 +38,33 @@
   box-shadow: 0 4px 18px rgba(3, 21, 54, 0.05);
   border: 1px solid rgba(3, 21, 54, 0.08);
   position: relative;
+
+  /* Bottom to Top Animation Initial State */
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonials-section.in-view .testimonial-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered entry animation delays (One by One) */
+.testimonials-section.in-view .testimonial-card.card-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.testimonials-section.in-view .testimonial-card.card-delay-2 {
+  transition-delay: 0.25s;
+}
+
+.testimonials-section.in-view .testimonial-card.card-delay-3 {
+  transition-delay: 0.4s;
+}
+
+.testimonials-section.in-view .testimonial-card.card-delay-4 {
+  transition-delay: 0.55s;
 }
 
 .testimonial-headline {

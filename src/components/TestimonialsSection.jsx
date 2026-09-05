@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './TestimonialsSection.css';
 
 const testimonials = [
@@ -29,8 +29,30 @@ const testimonials = [
 ];
 
 export default function TestimonialsSection() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section className="testimonials-section" id="reviews">
+    <section className={`testimonials-section ${isVisible ? 'in-view' : ''}`} id="reviews" ref={sectionRef}>
       <div className="testimonials-container">
         
         <h2 className="testimonials-main-title">
@@ -39,7 +61,7 @@ export default function TestimonialsSection() {
 
         <div className="testimonials-grid">
           {testimonials.map((item, idx) => (
-            <div className="testimonial-card" key={idx}>
+            <div className={`testimonial-card card-delay-${idx + 1}`} key={idx}>
               <h3 className="testimonial-headline">{item.headline}</h3>
               
               <div className="testimonial-stars" aria-label={`${item.rating} out of 5 stars`}>

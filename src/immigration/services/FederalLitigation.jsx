@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import RecognitionSection from '../../components/RecognitionSection';
 import BottomCtaBanner from '../../components/BottomCtaBanner';
@@ -7,22 +7,45 @@ import './FederalLitigation.css';
 export default function FederalLitigation() {
   const navigate = useNavigate();
 
+  const whatWeDoRef = useRef(null);
+  const leadershipRef = useRef(null);
+
+  const [isWhatWeDoVisible, setIsWhatWeDoVisible] = useState(false);
+  const [isLeadershipVisible, setIsLeadershipVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWhat = new IntersectionObserver(([entry]) => setIsWhatWeDoVisible(entry.isIntersecting), { threshold: 0.08 });
+    const observerLead = new IntersectionObserver(([entry]) => setIsLeadershipVisible(entry.isIntersecting), { threshold: 0.08 });
+
+    if (whatWeDoRef.current) observerWhat.observe(whatWeDoRef.current);
+    if (leadershipRef.current) observerLead.observe(leadershipRef.current);
+
+    return () => {
+      if (whatWeDoRef.current) observerWhat.unobserve(whatWeDoRef.current);
+      if (leadershipRef.current) observerLead.unobserve(leadershipRef.current);
+    };
+  }, []);
+
   const litigationCards = [
     {
-      title: "Challenging EB-1A Denials",
-      link: "#contact"
+      title: "CHALLENGING EB-1A DENIALS",
+      link: "#contact",
+      image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Challenging I-829 Denials",
-      link: "#contact"
+      title: "CHALLENGING I-829 DENIALS",
+      link: "#contact",
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "I-829 Mandamus: Federal Litigation for Delayed Petitions",
-      link: "#contact"
+      title: "I-829 MANDAMUS: FEDERAL LITIGATION FOR DELAYED PETITIONS",
+      link: "#contact",
+      image: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "EB-5 Mandamus: Federal Litigation for Delayed EB-5 Petitions",
-      link: "#contact"
+      title: "EB-5 MANDAMUS: FEDERAL LITIGATION FOR DELAYED EB-5 PETITIONS",
+      link: "#contact",
+      image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80"
     }
   ];
 
@@ -55,12 +78,12 @@ export default function FederalLitigation() {
       <RecognitionSection title="More than 20 years of Excellence in Immigration Law" />
 
       {/* What We Do Section */}
-      <section className="litigation-whatwedo-section">
+      <section className={`litigation-whatwedo-section ${isWhatWeDoVisible ? 'in-view' : ''}`} ref={whatWeDoRef}>
         <div className="litigation-whatwedo-container">
 
           <h2 className="whatwedo-main-heading">What We Do</h2>
 
-          <div className="litigation-block">
+          <div className="litigation-block lit-delay-1">
             <h3 className="litigation-h3">Rulemaking &amp; High-Impact APA Litigation</h3>
             <p className="litigation-p">
               We file Administrative Procedure Act (APA) challenges when rules, guidance, policy memoranda, or entrenched adjudication practices stray from statutory authority, undermine due process, or impose evidentiary demands the law does not support. These cases are built to do more than win one matter; they are designed to clarify the law and improve the rules of the road for everyone who follows.
@@ -73,7 +96,7 @@ export default function FederalLitigation() {
             </p>
           </div>
 
-          <div className="litigation-block">
+          <div className="lititeration-block lit-delay-2">
             <h3 className="litigation-h3">High-Skilled Denial Litigation</h3>
             <p className="litigation-p">
               We directly challenge improper denials in the classifications that drive U.S. competitiveness including extraordinary ability, national-interest, and other talent-based or research-driven categories. These suits focus the court on three recurring legal errors: unreasoned rejection of expert testimony or other probative evidence, misapplication of evidentiary standards that should be applied flexibly and holistically rather than as rigid checklists, and misunderstandings of the petitioner’s field that substitute assumptions for a careful reading of the record in complex disciplines such as AI, biotech, fintech, advanced manufacturing, and energy.
@@ -83,7 +106,7 @@ export default function FederalLitigation() {
             </p>
           </div>
 
-          <div className="litigation-block">
+          <div className="litigation-block lit-delay-3">
             <h3 className="litigation-h3">Unreasonable-Delay &amp; Mandamus (APA §706(1))</h3>
             <p className="litigation-p">
               Delays that run for months or years can derail hiring, research timelines, investment milestones, and family plans. When a discrete agency action has been unlawfully withheld or unreasonably delayed, we bring APA §706(1) and mandamus actions to compel a decision. Our delay practice is distinguished by disciplined use of the Time, Reason, Administrative burden, and Consensus (TRAC) factors aligned with statutory priorities, agency guidance, and the public and private stakes; by pre-suit rigor that builds a clear record of service requests, ombudsman and Congressional engagement, and escalation to agency counsel so the court sees litigation as a last resort; and by deliberate venue and remedy strategy that compels timely action while preserving the client’s merits arguments.
@@ -93,7 +116,7 @@ export default function FederalLitigation() {
             </p>
           </div>
 
-          <div className="litigation-block">
+          <div className="litigation-block lit-delay-4">
             <h3 className="litigation-h3">Who We Represent</h3>
             <p className="litigation-p">
               We represent high-skilled professionals across STEM and creative sectors, including scientists, engineers, founders, product leaders, artists, athletes, and scholars; employers and investors ranging from venture-backed startups to public companies, research labs, universities, hospitals, and funds; and families and individuals whose plans depend on fair, timely adjudication and lawful application of the rules. Because immigration strategy sits inside business and research realities, we work with an understanding of funding rounds and runway, grant cycles, lab staffing, clinical trials, product launches, regulatory milestones, and compliance obligations.
@@ -109,6 +132,7 @@ export default function FederalLitigation() {
           <div className="litigation-cards-grid">
             {litigationCards.map((card, idx) => (
               <a href={card.link} key={idx} className="litigation-card btn-evaluate-profile">
+                <img src={card.image} alt={card.title} className="litigation-card-bg-img" />
                 <div className="litigation-card-bg-overlay"></div>
                 <div className="litigation-card-content">
                   <span className="litigation-card-title">{card.title}</span>
@@ -126,7 +150,7 @@ export default function FederalLitigation() {
       </section>
 
       {/* Leadership Section matching media_17882563243.png */}
-      <section className="litigation-leadership-section">
+      <section className={`litigation-leadership-section ${isLeadershipVisible ? 'in-view' : ''}`} ref={leadershipRef}>
         <div className="litigation-leadership-container">
           <div className="leadership-header-wrap">
             <div className="leadership-divider"></div>

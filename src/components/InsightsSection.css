@@ -233,7 +233,7 @@
 }
 
 .resource-card:hover .resource-card-arrow {
-  background-color: var(--accent-beige);
+  background-color: #031536;
   color: #ffffff;
   transform: translate(1px, -1px);
 }
@@ -272,12 +272,13 @@
 }
 
 .insights-view-all-link:hover {
-  color: var(--accent-beige);
+  color: #031536;
 }
 
 .insights-view-all-link:hover .view-all-arrow-icon {
-  border-color: var(--accent-beige);
-  color: var(--accent-beige);
+  background-color: #031536;
+  border-color: #031536;
+  color: #ffffff;
   transform: translate(2px, -2px);
 }
 

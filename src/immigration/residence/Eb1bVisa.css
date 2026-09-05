@@ -131,7 +131,7 @@
 
 .eb1b-visa-page .btn-evaluate-pill {
   display: inline-block;
-  background-color: #d4882b;
+  background-color: rgb(207, 159, 108);
   color: #ffffff;
   font-family: var(--font-family);
   font-size: 0.85rem;
@@ -142,13 +142,13 @@
   border-radius: 30px;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(212, 136, 43, 0.25);
+  box-shadow: 0 4px 14px rgba(207, 159, 108, 0.3);
 }
 
 .eb1b-visa-page .btn-evaluate-pill:hover {
-  background-color: #be751f;
+  background-color: rgb(191, 143, 94);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(212, 136, 43, 0.35);
+  box-shadow: 0 6px 18px rgba(207, 159, 108, 0.45);
   color: #ffffff;
 }
 
@@ -179,6 +179,17 @@
 .eb1b-visa-page .eb1b-whatis-content {
   display: flex;
   flex-direction: column;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.eb1b-visa-page .eb1b-whatis-section.in-view .eb1b-whatis-content {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .eb1b-visa-page .eb1b-whatis-heading {
@@ -224,8 +235,8 @@
   height: 24px;
   border-radius: 6px;
   background-color: transparent;
-  border: 1.5px solid #d4882b;
-  color: #d4882b;
+  border: 1.5px solid rgb(207, 159, 108);
+  color: rgb(207, 159, 108);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,9 +252,20 @@
   margin-top: 0.5rem;
 }
 
-/* Right Image Column */
+/* Right Image Column (Smooth Right-to-Left Animation) */
 .eb1b-visa-page .eb1b-whatis-img-col {
   width: 100%;
+
+  /* Smooth Right-to-Left Animation */
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  will-change: opacity, transform;
+}
+
+.eb1b-visa-page .eb1b-whatis-section.in-view .eb1b-whatis-img-col {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .eb1b-visa-page .eb1b-img-wrapper {
@@ -277,6 +299,34 @@
   box-sizing: border-box;
   text-align: center;
 }
+
+/* Bottom-to-Top Staggered Animation Setup */
+.eb1b-visa-page .requirements-main-heading,
+.eb1b-visa-page .requirements-intro-p,
+.eb1b-visa-page .criteria-row,
+.eb1b-visa-page .requirements-footer-text,
+.eb1b-visa-page .requirements-cta-wrapper {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-main-heading,
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-intro-p,
+.eb1b-visa-page .eb1b-requirements-section.in-view .criteria-row,
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-footer-text,
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-cta-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-intro-p { transition-delay: 0.1s; }
+.eb1b-visa-page .eb1b-requirements-section.in-view .criteria-row-delay-1 { transition-delay: 0.2s; }
+.eb1b-visa-page .eb1b-requirements-section.in-view .criteria-row-delay-2 { transition-delay: 0.3s; }
+.eb1b-visa-page .eb1b-requirements-section.in-view .criteria-row-delay-3 { transition-delay: 0.4s; }
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-footer-text { transition-delay: 0.5s; }
+.eb1b-visa-page .eb1b-requirements-section.in-view .requirements-cta-wrapper { transition-delay: 0.6s; }
 
 .eb1b-visa-page .requirements-main-heading {
   font-family: var(--font-family);
@@ -354,8 +404,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 1px solid #d4882b;
-  color: #d4882b;
+  border: 1px solid rgb(207, 159, 108);
+  color: rgb(207, 159, 108);
   font-size: 0.75rem;
   font-weight: 600;
   display: flex;
@@ -367,7 +417,7 @@
 }
 
 .eb1b-visa-page .criteria-help:hover {
-  background-color: #d4882b;
+  background-color: rgb(207, 159, 108);
   color: #ffffff;
 }
 
@@ -419,6 +469,26 @@
   box-sizing: border-box;
 }
 
+/* Bottom-to-Top Staggered Animation Setup for Goals Section */
+.eb1b-visa-page .goals-main-heading,
+.eb1b-visa-page .goals-block {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-main-heading,
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-block {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-delay-1 { transition-delay: 0.12s; }
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-delay-2 { transition-delay: 0.24s; }
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-delay-3 { transition-delay: 0.36s; }
+.eb1b-visa-page .eb1b-goals-section.in-view .goals-delay-4 { transition-delay: 0.48s; }
+
 .eb1b-visa-page .goals-main-heading {
   font-family: var(--font-family);
   font-size: 2.25rem;
@@ -441,7 +511,7 @@
   border-top: 1px solid #d1d5db;
 }
 
-.eb1b-visa-page .goals-h3 {
+.eb1b-visa-page .goals-block-title {
   font-family: var(--font-family);
   font-size: 1.15rem;
   font-weight: 700;
@@ -451,7 +521,7 @@
   line-height: 1.35;
 }
 
-.eb1b-visa-page .goals-p {
+.eb1b-visa-page .goals-block-p {
   font-family: var(--font-family);
   font-size: 0.95rem;
   line-height: 1.68;
@@ -477,81 +547,134 @@
   box-sizing: border-box;
 }
 
-.eb1b-visa-page .faq-main-heading {
+.eb1b-visa-page .eb1b-faq-heading {
   font-family: var(--font-family);
-  font-size: 2.15rem;
+  font-size: 2.25rem;
   font-weight: 600;
   color: #002868;
   text-align: center;
   margin-top: 0;
   margin-bottom: 3.5rem;
   letter-spacing: -0.015em;
-  line-height: 1.25;
 }
 
-.eb1b-visa-page .faq-accordion-list {
+.eb1b-visa-page .eb1b-faq-accordion {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.15rem;
+  margin-bottom: 3rem;
 }
 
-.eb1b-visa-page .faq-accordion-item {
+.eb1b-visa-page .faq-item {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  /* Bottom-to-Top Scroll Entrance Animation */
+  opacity: 0;
+  transform: translateY(35px);
+  will-change: opacity, transform;
 }
 
-.eb1b-visa-page .faq-accordion-item.is-open {
+.eb1b-visa-page .eb1b-faq-section.in-view .faq-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.eb1b-visa-page .in-view .faq-card-delay-1 { transition-delay: 0.1s; }
+.eb1b-visa-page .in-view .faq-card-delay-2 { transition-delay: 0.2s; }
+.eb1b-visa-page .in-view .faq-card-delay-3 { transition-delay: 0.3s; }
+.eb1b-visa-page .in-view .faq-card-delay-4 { transition-delay: 0.4s; }
+
+.eb1b-visa-page .faq-item:hover {
   border-color: #cbd5e1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 40, 104, 0.06);
 }
 
-.eb1b-visa-page .faq-accordion-header {
+.eb1b-visa-page .faq-item.is-open {
+  border-color: #002868;
+  box-shadow: 0 8px 25px rgba(0, 40, 104, 0.09);
+}
+
+.eb1b-visa-page .faq-question-btn {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  padding: 1.25rem 1.5rem;
-  background: transparent;
+  background: none;
   border: none;
+  padding: 1.35rem 1.75rem;
   font-family: var(--font-family);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #002868;
   text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease;
+  outline: none;
+  transition: color 0.25s ease;
 }
 
-.eb1b-visa-page .faq-accordion-header:hover {
-  color: #004494;
-}
-
-.eb1b-visa-page .faq-question-text {
-  flex-grow: 1;
-  padding-right: 1rem;
-}
-
-.eb1b-visa-page .faq-toggle-icon {
-  font-size: 1.35rem;
-  font-weight: 400;
+.eb1b-visa-page .faq-item.is-open .faq-question-btn {
   color: #002868;
-  line-height: 1;
+}
+
+.eb1b-visa-page .question-text {
+  flex-grow: 1;
+  padding-right: 1.25rem;
+  line-height: 1.4;
+}
+
+.eb1b-visa-page .faq-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  transition: background-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.eb1b-visa-page .faq-accordion-body {
-  padding: 0 1.5rem 1.25rem 1.5rem;
-  border-top: none;
+.eb1b-visa-page .faq-item.is-open .faq-icon-wrapper {
+  background-color: #002868;
+  transform: rotate(180deg);
 }
 
-.eb1b-visa-page .faq-answer-text {
+.eb1b-visa-page .faq-chevron-icon {
+  width: 18px;
+  height: 18px;
+  color: #002868;
+  transition: color 0.3s ease;
+}
+
+.eb1b-visa-page .faq-item.is-open .faq-chevron-icon {
+  color: #ffffff;
+}
+
+.eb1b-visa-page .faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eb1b-visa-page .faq-item.is-open .faq-answer-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.eb1b-visa-page .faq-answer-content {
+  overflow: hidden;
+}
+
+.eb1b-visa-page .answer-text {
   font-family: var(--font-family);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.68;
   color: #4a5568;
+  padding: 0 1.75rem 1.5rem 1.75rem;
   margin: 0;
   font-weight: 400;
 }

@@ -185,6 +185,17 @@
   margin-top: 0;
   margin-bottom: 4rem;
   letter-spacing: -0.01em;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.founders-startups-page .visa-options-section.in-view .visa-options-heading {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .founders-startups-page .ways-grid {
@@ -207,14 +218,42 @@
   margin-bottom: 1.5rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid #d1d5db;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+  will-change: opacity, transform;
+}
+
+.founders-startups-page .visa-options-section.in-view .ways-column-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .founders-startups-page .visa-item-card {
   padding-bottom: 1.5rem;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid #d1d5db;
-  transition: all 0.2s ease;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
+
+.founders-startups-page .visa-options-section.in-view .visa-item-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delays for Visa Cards */
+.founders-startups-page .visa-options-section.in-view .visa-card-delay-1 { transition-delay: 0.15s; }
+.founders-startups-page .visa-options-section.in-view .visa-card-delay-2 { transition-delay: 0.28s; }
+.founders-startups-page .visa-options-section.in-view .visa-card-delay-3 { transition-delay: 0.40s; }
+.founders-startups-page .visa-options-section.in-view .visa-card-delay-4 { transition-delay: 0.52s; }
+.founders-startups-page .visa-options-section.in-view .visa-card-delay-5 { transition-delay: 0.64s; }
 
 .founders-startups-page .visa-item-header {
   display: flex;
@@ -272,8 +311,49 @@
 }
 
 /* ========================================================= */
-/* STARTUP VISA GUIDE SECTION                                */
+/* STARTUP VISA GUIDE SECTION & GENERIC SCROLL ANIMATIONS     */
 /* ========================================================= */
+.founders-startups-page .animate-item,
+.founders-startups-page .guide-block,
+.founders-startups-page .profile-eval-card,
+.founders-startups-page .faq-accordion-item,
+.founders-startups-page .story-block {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.founders-startups-page .build-scale-section.in-view .animate-item,
+.founders-startups-page .startup-guide-section.in-view .guide-block,
+.founders-startups-page .startup-guide-section.in-view .profile-eval-card,
+.founders-startups-page .faq-section.in-view .faq-accordion-item,
+.founders-startups-page .client-success-stories-section.in-view .story-block {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delay Helpers */
+.founders-startups-page .in-view .delay-1,
+.founders-startups-page .in-view .faq-card-delay-1,
+.founders-startups-page .in-view .story-delay-1 { transition-delay: 0.12s; }
+
+.founders-startups-page .in-view .delay-2,
+.founders-startups-page .in-view .faq-card-delay-2,
+.founders-startups-page .in-view .story-delay-2 { transition-delay: 0.24s; }
+
+.founders-startups-page .in-view .delay-3,
+.founders-startups-page .in-view .faq-card-delay-3,
+.founders-startups-page .in-view .story-delay-3 { transition-delay: 0.36s; }
+
+.founders-startups-page .in-view .delay-4,
+.founders-startups-page .in-view .faq-card-delay-4 { transition-delay: 0.48s; }
+
+.founders-startups-page .in-view .delay-5 { transition-delay: 0.60s; }
+.founders-startups-page .in-view .delay-6 { transition-delay: 0.72s; }
+.founders-startups-page .in-view .delay-7 { transition-delay: 0.84s; }
+.founders-startups-page .in-view .delay-8 { transition-delay: 0.96s; }
+
 .founders-startups-page .startup-guide-section {
   width: 100%;
   background-color: #ffffff;
@@ -425,7 +505,7 @@
 
 .founders-startups-page .btn-evaluate-pill {
   display: inline-block;
-  background-color: #d4882b; /* Gold/Tan pill button as shown in screenshot */
+  background-color: rgb(207, 159, 108);
   color: #ffffff;
   font-family: var(--font-family);
   font-size: 0.85rem;
@@ -436,13 +516,13 @@
   border-radius: 30px;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(212, 136, 43, 0.25);
+  box-shadow: 0 4px 12px rgba(207, 159, 108, 0.3);
 }
 
 .founders-startups-page .btn-evaluate-pill:hover {
-  background-color: #be751f;
+  background-color: rgb(191, 143, 94);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(212, 136, 43, 0.35);
+  box-shadow: 0 6px 16px rgba(207, 159, 108, 0.45);
   color: #ffffff;
 }
 
@@ -477,21 +557,37 @@
 .founders-startups-page .faq-accordion-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  gap: 1.15rem;
+  margin-bottom: 3rem;
 }
 
 .founders-startups-page .faq-accordion-item {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  /* Bottom-to-Top Scroll Entrance Animation */
+  opacity: 0;
+  transform: translateY(35px);
+  will-change: opacity, transform;
+}
+
+.founders-startups-page .faq-section.in-view .faq-accordion-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.founders-startups-page .faq-accordion-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 20px rgba(0, 40, 104, 0.06);
 }
 
 .founders-startups-page .faq-accordion-item.is-open {
   border-color: #002868;
-  box-shadow: 0 4px 12px rgba(0, 40, 104, 0.06);
+  box-shadow: 0 8px 25px rgba(0, 40, 104, 0.09);
 }
 
 .founders-startups-page .faq-question-btn {
@@ -501,7 +597,7 @@
   justify-content: space-between;
   background: none;
   border: none;
-  padding: 1.25rem 1.5rem;
+  padding: 1.35rem 1.75rem;
   font-family: var(--font-family);
   font-size: 1.05rem;
   font-weight: 600;
@@ -509,38 +605,75 @@
   text-align: left;
   cursor: pointer;
   outline: none;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
+}
+
+.founders-startups-page .faq-accordion-item.is-open .faq-question-btn {
+  color: #002868;
 }
 
 .founders-startups-page .faq-question-text {
   flex-grow: 1;
-  padding-right: 1rem;
+  padding-right: 1.25rem;
+  line-height: 1.4;
 }
 
-.founders-startups-page .faq-toggle-icon {
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: #002868;
+.founders-startups-page .faq-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  line-height: 1;
+  transition: background-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.founders-startups-page .faq-accordion-item.is-open .faq-icon-wrapper {
+  background-color: #002868;
+  transform: rotate(180deg);
+}
+
+.founders-startups-page .faq-chevron-icon {
+  width: 18px;
+  height: 18px;
+  color: #002868;
+  transition: color 0.3s ease;
+}
+
+.founders-startups-page .faq-accordion-item.is-open .faq-chevron-icon {
+  color: #ffffff;
+}
+
+.founders-startups-page .faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.founders-startups-page .faq-accordion-item.is-open .faq-answer-wrapper {
+  grid-template-rows: 1fr;
 }
 
 .founders-startups-page .faq-answer-content {
-  padding: 0 1.5rem 1.25rem 1.5rem;
-  border-top: 1px solid #f1f5f9;
+  overflow: hidden;
 }
 
 .founders-startups-page .faq-answer-text {
   font-family: var(--font-family);
-  font-size: 0.95rem;
-  line-height: 1.65;
+  font-size: 0.96rem;
+  line-height: 1.68;
   color: #4a5568;
-  margin: 0.75rem 0 0 0;
+  margin: 0;
+  padding: 0 1.75rem 1.5rem 1.75rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
 }
 
 .founders-startups-page .faq-footer-note {
   font-family: var(--font-family);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: #4a5568;
   text-align: center;
   margin: 0;

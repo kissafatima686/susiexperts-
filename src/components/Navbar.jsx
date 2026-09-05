@@ -36,6 +36,11 @@ export default function Navbar() {
     setNewsMegaOpen(false);
   };
 
+  const handleLinkClick = () => {
+    closeAllDropdowns();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   const handleMegaEnter = () => {
     if (megaTimerRef.current) clearTimeout(megaTimerRef.current);
     setNewsMegaOpen(false);
@@ -46,7 +51,7 @@ export default function Navbar() {
     if (megaTimerRef.current) clearTimeout(megaTimerRef.current);
     megaTimerRef.current = setTimeout(() => {
       setMegaOpen(false);
-    }, 250); // Responsive 250ms buffer
+    }, 150);
   };
 
   const handleNewsEnter = () => {
@@ -59,14 +64,15 @@ export default function Navbar() {
     if (newsMegaTimerRef.current) clearTimeout(newsMegaTimerRef.current);
     newsMegaTimerRef.current = setTimeout(() => {
       setNewsMegaOpen(false);
-    }, 250); // Responsive 250ms buffer
+    }, 150);
   };
 
-  // Determine if current page top has dark background hero (like Attorney Profile / Home / Immigration Services / About Us)
+  // Determine if current page top has dark background hero
   const isDarkHeroPage = location.pathname === '/' || 
                          location.pathname.startsWith('/our-people/') || 
                          location.pathname.startsWith('/immigration/') ||
-                         location.pathname.startsWith('/about');
+                         location.pathname.startsWith('/about') ||
+                         location.pathname.startsWith('/news/');
 
   return (
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''} ${isDarkHeroPage ? 'theme-dark-top' : 'theme-light-top'} ${megaOpen || newsMegaOpen ? 'mega-hovered' : ''}`}>
@@ -87,7 +93,7 @@ export default function Navbar() {
         <nav className="navbar-main-row">
           
           {/* Logo with logo.png and name VISA EXPERTS */}
-          <Link to="/" className="navbar-brand" onClick={closeAllDropdowns}>
+          <Link to="/" className="navbar-brand" onClick={handleLinkClick}>
             <img src="/logo.png" alt="Visa Experts Logo" className="brand-logo-img" />
             <span className="brand-title">VISA EXPERTS</span>
           </Link>
@@ -96,7 +102,7 @@ export default function Navbar() {
           <div className="navbar-right-section">
             <ul className="nav-links-menu">
               <li>
-                <Link to="/our-people" className={`nav-link ${location.pathname.startsWith('/our-people') ? 'active' : ''}`} onClick={closeAllDropdowns}>
+                <Link to="/our-people" className={`nav-link ${location.pathname.startsWith('/our-people') ? 'active' : ''}`} onClick={handleLinkClick}>
                   Our People
                 </Link>
               </li>
@@ -107,7 +113,7 @@ export default function Navbar() {
                 onMouseEnter={handleMegaEnter}
                 onMouseLeave={handleMegaLeave}
               >
-                <Link to="/immigration/business-immigration-lawyers" className={`nav-link nav-link-mega ${location.pathname.startsWith('/immigration') || megaOpen ? 'active' : ''}`} onClick={closeAllDropdowns}>
+                <Link to="/immigration/business-immigration-lawyers" className={`nav-link nav-link-mega ${location.pathname.startsWith('/immigration') || megaOpen ? 'active' : ''}`} onClick={handleLinkClick}>
                   Immigration Services
                   <svg className="chevron-arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor">
                     <path d="M1 1L5 5L9 1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -115,7 +121,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* Full-width Dark Navy Dropdown Area */}
-                <div className="mega-menu-dropdown" onClick={closeAllDropdowns}>
+                <div className="mega-menu-dropdown">
                   <div className="mega-menu-white-box">
                     <div className="mega-menu-inner">
                       
@@ -123,11 +129,11 @@ export default function Navbar() {
                       <div className="mega-card navy-card">
                         <h4 className="mega-card-title">Immigration Services</h4>
                         <ul className="mega-menu-list">
-                          <li><Link to="/immigration/business-immigration-lawyers" onClick={closeAllDropdowns}>Business Immigration Lawyers</Link></li>
-                          <li><Link to="/immigration/investor-visa-lawyers" onClick={closeAllDropdowns}>Investor Visa Lawyers</Link></li>
-                          <li><Link to="/immigration/founders-startups" onClick={closeAllDropdowns}>Immigration for Founders &amp; Startups</Link></li>
-                          <li><Link to="/immigration/corporate-concierge" onClick={closeAllDropdowns}>Corporate Concierge Immigration Services</Link></li>
-                          <li><Link to="/immigration/federal-immigration-litigation" onClick={closeAllDropdowns}>Federal Immigration Litigation</Link></li>
+                          <li><Link to="/immigration/business-immigration-lawyers" onClick={handleLinkClick}>Business Immigration Lawyers</Link></li>
+                          <li><Link to="/immigration/investor-visa-lawyers" onClick={handleLinkClick}>Investor Visa Lawyers</Link></li>
+                          <li><Link to="/immigration/founders-startups" onClick={handleLinkClick}>Immigration for Founders &amp; Startups</Link></li>
+                          <li><Link to="/immigration/corporate-concierge" onClick={handleLinkClick}>Corporate Concierge Immigration Services</Link></li>
+                          <li><Link to="/immigration/federal-immigration-litigation" onClick={handleLinkClick}>Federal Immigration Litigation</Link></li>
                         </ul>
                       </div>
 
@@ -136,20 +142,20 @@ export default function Navbar() {
                         <div className="mega-subcol">
                           <h4 className="mega-card-subtitle">Permanent Residence (Green Card) Visas</h4>
                           <ul className="mega-menu-list dark-text">
-                            <li><Link to="/immigration/eb-1a-visa" onClick={closeAllDropdowns}>EB-1A Visa</Link></li>
-                            <li><Link to="/immigration/eb-1b-visa" onClick={closeAllDropdowns}>EB-1B Visa</Link></li>
-                            <li><Link to="/immigration/eb-2-niw-visa" onClick={closeAllDropdowns}>EB-2 NIW Visa</Link></li>
-                            <li><Link to="/immigration/eb-5-visa" onClick={closeAllDropdowns}>EB-5 Visa</Link></li>
+                            <li><Link to="/immigration/eb-1a-visa" onClick={handleLinkClick}>EB-1A Visa</Link></li>
+                            <li><Link to="/immigration/eb-1b-visa" onClick={handleLinkClick}>EB-1B Visa</Link></li>
+                            <li><Link to="/immigration/eb-2-niw-visa" onClick={handleLinkClick}>EB-2 NIW Visa</Link></li>
+                            <li><Link to="/immigration/eb-5-visa" onClick={handleLinkClick}>EB-5 Visa</Link></li>
                           </ul>
                         </div>
 
                         <div className="mega-subcol">
                           <h4 className="mega-card-subtitle">Non-Immigrant Visas</h4>
                           <ul className="mega-menu-list dark-text">
-                            <li><Link to="/immigration/o-1-visas" onClick={closeAllDropdowns}>O-1 Visas</Link></li>
-                            <li><Link to="/immigration/l-1-visas" onClick={closeAllDropdowns}>L-1 Visas (L-1A &amp; L-1B)</Link></li>
-                            <li><Link to="/immigration/e-1-visa" onClick={closeAllDropdowns}>E-1 Visa</Link></li>
-                            <li><Link to="/immigration/e-2-visa" onClick={closeAllDropdowns}>E-2 Visa</Link></li>
+                            <li><Link to="/immigration/o-1a-visa" onClick={handleLinkClick}>O-1 Visas</Link></li>
+                            <li><Link to="/immigration/l-1a-l-1b-visa" onClick={handleLinkClick}>L-1 Visas (L-1A &amp; L-1B)</Link></li>
+                            <li><Link to="/immigration/e-1-visa" onClick={handleLinkClick}>E-1 Visa</Link></li>
+                            <li><Link to="/immigration/e-2-visa" onClick={handleLinkClick}>E-2 Visa</Link></li>
                           </ul>
                         </div>
                       </div>
@@ -159,7 +165,7 @@ export default function Navbar() {
                         <blockquote className="mega-testimonial-quote">
                           "I highly recommend Colombo &amp; Hurd. Their team is not only professional but also incredibly dedicated to their clients."
                         </blockquote>
-                        <a href="/#testimonials" className="mega-testimonial-link" onClick={closeAllDropdowns}>
+                        <Link to="/case-studies" className="mega-testimonial-link" onClick={handleLinkClick}>
                           <span>Read More Testimonials</span>
                           <div className="mega-arrow-circle">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -167,7 +173,7 @@ export default function Navbar() {
                               <polyline points="7 7 17 7 17 17"></polyline>
                             </svg>
                           </div>
-                        </a>
+                        </Link>
                       </div>
 
                     </div>
@@ -177,7 +183,7 @@ export default function Navbar() {
 
               {/* Case Studies Link */}
               <li>
-                <Link to="/case-studies" className={`nav-link ${location.pathname.startsWith('/case-studies') || location.pathname.startsWith('/cases') ? 'active' : ''}`} onClick={closeAllDropdowns}>
+                <Link to="/case-studies" className={`nav-link ${location.pathname.startsWith('/case-studies') || location.pathname.startsWith('/cases') ? 'active' : ''}`} onClick={handleLinkClick}>
                   Case Studies
                 </Link>
               </li>
@@ -188,15 +194,15 @@ export default function Navbar() {
                 onMouseEnter={handleNewsEnter}
                 onMouseLeave={handleNewsLeave}
               >
-                <a href="/#resources" className={`nav-link nav-link-mega ${newsMegaOpen ? 'active' : ''}`}>
+                <Link to="/resources" className={`nav-link nav-link-mega ${location.pathname.startsWith('/resources') || location.pathname.startsWith('/news') || newsMegaOpen ? 'active' : ''}`} onClick={handleLinkClick}>
                   News &amp; Resources
                   <svg className="chevron-arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor">
                     <path d="M1 1L5 5L9 1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </a>
+                </Link>
 
                 {/* Full-width Dark Navy Dropdown Area */}
-                <div className="mega-menu-dropdown" onClick={closeAllDropdowns}>
+                <div className="mega-menu-dropdown">
                   <div className="mega-menu-white-box">
                     <div className="mega-menu-inner">
                       
@@ -204,11 +210,11 @@ export default function Navbar() {
                       <div className="mega-card navy-card">
                         <h4 className="mega-card-title">Complete Visa Guides</h4>
                         <ul className="mega-menu-list">
-                          <li><Link to="/immigration/eb-1a-visa" onClick={closeAllDropdowns}>EB-1A Complete Guide</Link></li>
-                          <li><Link to="/immigration/eb-2-niw-visa" onClick={closeAllDropdowns}>EB-2 NIW Complete Guide</Link></li>
-                          <li><Link to="/immigration/o-1-visas" onClick={closeAllDropdowns}>O-1 Visa Complete Guide</Link></li>
-                          <li><Link to="/immigration/eb-5-visa" onClick={closeAllDropdowns}>EB-5 Visa Complete Guide</Link></li>
-                          <li><Link to="/immigration/e-2-visa" onClick={closeAllDropdowns}>E-2 Visa Complete Guide</Link></li>
+                          <li><Link to="/immigration/eb-1a-visa" onClick={handleLinkClick}>EB-1A Complete Guide</Link></li>
+                          <li><Link to="/immigration/eb-2-niw-visa" onClick={handleLinkClick}>EB-2 NIW Complete Guide</Link></li>
+                          <li><Link to="/immigration/o-1a-visa" onClick={handleLinkClick}>O-1 Visa Complete Guide</Link></li>
+                          <li><Link to="/immigration/eb-5-visa" onClick={handleLinkClick}>EB-5 Visa Complete Guide</Link></li>
+                          <li><Link to="/immigration/e-2-visa" onClick={handleLinkClick}>E-2 Visa Complete Guide</Link></li>
                         </ul>
                       </div>
 
@@ -217,18 +223,18 @@ export default function Navbar() {
                         <div className="mega-subcol">
                           <h4 className="mega-card-subtitle">Popular Resources</h4>
                           <ul className="mega-menu-list dark-text">
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>What to Expect: EB-1A Processing Times</a></li>
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>EB-2 NIW Processing Times</a></li>
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>How to Find a Sponsor for Your O-1 Visa</a></li>
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>Innovative EB-5 Loan Models</a></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>What to Expect: EB-1A Processing Times</Link></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>EB-2 NIW Processing Times</Link></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>How to Find a Sponsor for Your O-1 Visa</Link></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>Innovative EB-5 Loan Models</Link></li>
                           </ul>
                         </div>
 
                         <div className="mega-subcol">
                           <h4 className="mega-card-subtitle">Immigration News</h4>
                           <ul className="mega-menu-list dark-text">
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>What USCIS Looks for in EB-2 NIW Petitions: Insights from a Former USCIS Adjudicator</a></li>
-                            <li><a href="/#resources" onClick={closeAllDropdowns}>How to Read the Visa Bulletin: A Step-by-Step Guide for EB-1 and EB-2 Applicants</a></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>What USCIS Looks for in EB-2 NIW Petitions</Link></li>
+                            <li><Link to="/case-studies" onClick={handleLinkClick}>How to Read the Visa Bulletin</Link></li>
                           </ul>
                         </div>
                       </div>
@@ -237,9 +243,9 @@ export default function Navbar() {
                       <div className="mega-card gold-card">
                         <span className="mega-card-label">Featured Content</span>
                         <blockquote className="mega-testimonial-quote news-featured-title">
-                          "Federal Court Strikes Down 75-Country Immigrant Visa Ban in Case Brought by Colombo &amp; Hurd and Coalition Partners"
+                          "Federal Court Strikes Down 75-Country Immigrant Visa Ban in Case Brought by Immigration Experts"
                         </blockquote>
-                        <a href="/#resources" className="mega-testimonial-link" onClick={closeAllDropdowns}>
+                        <Link to="/case-studies" className="mega-testimonial-link" onClick={handleLinkClick}>
                           <span>Read More</span>
                           <div className="mega-arrow-circle">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -247,7 +253,7 @@ export default function Navbar() {
                               <polyline points="7 7 17 7 17 17"></polyline>
                             </svg>
                           </div>
-                        </a>
+                        </Link>
                       </div>
 
                     </div>
@@ -257,7 +263,7 @@ export default function Navbar() {
 
               {/* About Us Link */}
               <li>
-                <Link to="/about-us" className={`nav-link ${location.pathname.startsWith('/about') ? 'active' : ''}`} onClick={closeAllDropdowns}>
+                <Link to="/about-us" className={`nav-link ${location.pathname.startsWith('/about') ? 'active' : ''}`} onClick={handleLinkClick}>
                   About Us
                 </Link>
               </li>

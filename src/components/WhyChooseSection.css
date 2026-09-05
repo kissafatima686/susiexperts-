@@ -225,7 +225,7 @@
 
 .why-faq-item:hover .why-faq-icon-btn,
 .why-faq-item.active .why-faq-icon-btn {
-  background-color: var(--accent-beige);
+  background-color: #031536;
   color: #ffffff;
 }
 

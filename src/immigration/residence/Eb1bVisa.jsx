@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RecognitionSection from '../../components/RecognitionSection';
 import TestimonialsSection from '../../components/TestimonialsSection';
@@ -7,6 +7,35 @@ import './Eb1bVisa.css';
 
 export default function Eb1bVisa() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const whatIsRef = useRef(null);
+  const requirementsRef = useRef(null);
+  const goalsRef = useRef(null);
+  const faqRef = useRef(null);
+
+  const [isWhatIsVisible, setIsWhatIsVisible] = useState(false);
+  const [isRequirementsVisible, setIsRequirementsVisible] = useState(false);
+  const [isGoalsVisible, setIsGoalsVisible] = useState(false);
+  const [isFaqVisible, setIsFaqVisible] = useState(false);
+
+  useEffect(() => {
+    const observerWhatIs = new IntersectionObserver(([entry]) => setIsWhatIsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerReq = new IntersectionObserver(([entry]) => setIsRequirementsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerGoals = new IntersectionObserver(([entry]) => setIsGoalsVisible(entry.isIntersecting), { threshold: 0.1 });
+    const observerFaq = new IntersectionObserver(([entry]) => setIsFaqVisible(entry.isIntersecting), { threshold: 0.1 });
+
+    if (whatIsRef.current) observerWhatIs.observe(whatIsRef.current);
+    if (requirementsRef.current) observerReq.observe(requirementsRef.current);
+    if (goalsRef.current) observerGoals.observe(goalsRef.current);
+    if (faqRef.current) observerFaq.observe(faqRef.current);
+
+    return () => {
+      if (whatIsRef.current) observerWhatIs.unobserve(whatIsRef.current);
+      if (requirementsRef.current) observerReq.unobserve(requirementsRef.current);
+      if (goalsRef.current) observerGoals.unobserve(goalsRef.current);
+      if (faqRef.current) observerFaq.unobserve(faqRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -113,11 +142,11 @@ export default function Eb1bVisa() {
       <RecognitionSection title="More than 20 years of Excellence in Immigration Law" />
 
       {/* What Is the EB-1B Visa? Section */}
-      <section className="eb1b-whatis-section">
+      <section className={`eb1b-whatis-section ${isWhatIsVisible ? 'in-view' : ''}`} ref={whatIsRef}>
         <div className="eb1b-whatis-container">
           <div className="eb1b-whatis-grid">
             
-            {/* Left Column: Narrative & Features */}
+            {/* Left Column: Narrative & Features (Animates Bottom to Top) */}
             <div className="eb1b-whatis-content">
               <h2 className="eb1b-whatis-heading">What Is the EB-1B Visa?</h2>
               
@@ -176,7 +205,7 @@ export default function Eb1bVisa() {
               </div>
             </div>
 
-            {/* Right Column: Image */}
+            {/* Right Column: Image (Animates Right to Left) */}
             <div className="eb1b-whatis-img-col">
               <div className="eb1b-img-wrapper">
                 <img 
@@ -192,7 +221,7 @@ export default function Eb1bVisa() {
       </section>
 
       {/* EB-1B Visa Requirements: Do You Qualify? Section */}
-      <section className="eb1b-requirements-section">
+      <section className={`eb1b-requirements-section ${isRequirementsVisible ? 'in-view' : ''}`} ref={requirementsRef}>
         <div className="eb1b-requirements-container">
           <h2 className="requirements-main-heading">
             EB-1B Visa Requirements:<br />Do You Qualify?
@@ -204,7 +233,7 @@ export default function Eb1bVisa() {
 
           <div className="criteria-table">
             {eb1bCriteria.map((row, idx) => (
-              <div className="criteria-row" key={idx}>
+              <div className={`criteria-row criteria-row-delay-${idx + 1}`} key={idx}>
                 <div className="criteria-col">
                   <span className="criteria-check">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
@@ -241,37 +270,37 @@ export default function Eb1bVisa() {
       </section>
 
       {/* Achieve Your Immigration Goals Section */}
-      <section className="eb1b-goals-section">
+      <section className={`eb1b-goals-section ${isGoalsVisible ? 'in-view' : ''}`} ref={goalsRef}>
         <div className="eb1b-goals-container">
           
           <h2 className="goals-main-heading">
             Achieve Your Immigration Goals with<br />Experienced EB-1B Lawyers
           </h2>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Academic &amp; Research Petition Experts</h3>
-            <p className="goals-p">
+          <div className="goals-block goals-delay-1">
+            <h3 className="goals-block-title">Academic &amp; Research Petition Experts</h3>
+            <p className="goals-block-p">
               We specialize in green card petitions for professors and researchers like the EB-1B. Our team provides expert guidance and personalized support to help you navigate the complex immigration process and maximize your chances of success based on your scholarly qualifications.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Global Reach, Local Support</h3>
-            <p className="goals-p">
+          <div className="goals-block goals-delay-2">
+            <h3 className="goals-block-title">Global Reach, Local Support</h3>
+            <p className="goals-block-p">
               With over 450 team members across the U.S., Latin America, and around the globe, we serve academic professionals worldwide with personalized guidance that feels close to home—wherever you are.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Strategic, Data-Driven Guidance</h3>
-            <p className="goals-p">
+          <div className="goals-block goals-delay-3">
+            <h3 className="goals-block-title">Strategic, Data-Driven Guidance</h3>
+            <p className="goals-block-p">
               We create a strategy based on your publication history, citation impact, and evolving USCIS adjudication policies. By leveraging comprehensive USCIS data, we maximize your chances of approval.
             </p>
           </div>
 
-          <div className="goals-block">
-            <h3 className="goals-h3">Exclusive Technology Platform</h3>
-            <p className="goals-p">
+          <div className="goals-block goals-delay-4">
+            <h3 className="goals-block-title">Exclusive Technology Platform</h3>
+            <p className="goals-block-p">
               Our proprietary client portal gives you 24/7 visibility into your case status, secure document uploads, and direct communication with your dedicated legal team throughout your EB-1B petition journey.
             </p>
           </div>
@@ -280,201 +309,49 @@ export default function Eb1bVisa() {
       </section>
 
       {/* Frequently Asked Questions about EB-1B Section */}
-      <section className="eb1b-faq-section">
+      <section className={`eb1b-faq-section ${isFaqVisible ? 'in-view' : ''}`} ref={faqRef}>
         <div className="eb1b-faq-container">
-          <h2 className="faq-main-heading">
+          <h2 className="eb1b-faq-heading">
             Frequently Asked Questions about EB-1B
           </h2>
 
-          <div className="faq-accordion-list">
+          <div className="eb1b-faq-accordion" onMouseLeave={() => setOpenFaqIndex(null)}>
             {eb1bFaqs.map((faq, idx) => (
-              <div className={`faq-accordion-item ${openFaqIndex === idx ? 'is-open' : ''}`} key={idx}>
-                <button className="faq-accordion-header" onClick={() => toggleFaq(idx)}>
-                  <span className="faq-question-text">{faq.question}</span>
-                  <span className="faq-toggle-icon">
-                    {openFaqIndex === idx ? '−' : '+'}
-                  </span>
-                </button>
-                {openFaqIndex === idx && (
-                  <div className="faq-accordion-body">
-                    <p className="faq-answer-text">{faq.answer}</p>
+              <div 
+                key={idx} 
+                className={`faq-item faq-card-delay-${(idx % 4) + 1} ${openFaqIndex === idx ? 'is-open' : ''}`}
+                onMouseEnter={() => setOpenFaqIndex(idx)}
+              >
+                <button 
+                  className="faq-question-btn"
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaqIndex === idx}
+                >
+                  <span className="question-text">{faq.question}</span>
+                  <div className="faq-icon-wrapper">
+                    <svg className="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                   </div>
-                )}
+                </button>
+
+                <div className="faq-answer-wrapper">
+                  <div className="faq-answer-content">
+                    <p className="answer-text">{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+
+          <p className="faq-footer-note">
+            Have additional questions about your EB-1B eligibility? <a href="#contact" className="eb1b-inline-link">Schedule a consultation with our attorneys</a>.
+          </p>
         </div>
       </section>
 
       {/* Testimonials Section */}
       <TestimonialsSection />
-
-      {/* Learn More about the EB-1B Visa (Resources Section) */}
-      <section className="eb1b-resources-section">
-        <div className="eb1b-resources-container">
-          <div className="resources-header">
-            <span className="cursive-tag-gold">Resources</span>
-            <h2 className="resources-main-heading">
-              Learn More about the EB-1B Visa
-            </h2>
-          </div>
-
-          <div className="resources-carousel-wrapper">
-            {/* Left Nav Button */}
-            <button className="carousel-nav-btn prev" aria-label="Previous resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            <div className="resources-cards-grid">
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" 
-                    alt="Scientist in lab" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    EB-1B Complete Guide: Requirements, Process, &amp; Timeline
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" 
-                    alt="Athlete with US flag" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    EB-1B Requirements: In-Depth Look At Outstanding Researcher Criteria
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-
-              <Link to="/resources" className="resource-item-card">
-                <div className="resource-card-img-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" 
-                    alt="US Visa stamp" 
-                    className="resource-card-img" 
-                  />
-                </div>
-                <div className="resource-card-body">
-                  <h3 className="resource-card-title">
-                    What to Expect in EB-1B Processing Times in 2026
-                  </h3>
-                  <div className="resource-read-more">
-                    <span>Read More</span>
-                    <span className="arrow-circle-badge">
-                      <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Right Nav Button */}
-            <button className="carousel-nav-btn next" aria-label="Next resource">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Insights & News Section */}
-      <section className="eb1b-news-section">
-        <div className="eb1b-news-container">
-          <div className="news-header">
-            <span className="cursive-tag-script">Insights &amp;</span>
-            <h2 className="news-main-heading">News</h2>
-          </div>
-
-          <div className="news-grid-2col">
-            {/* Left Column: Featured Card */}
-            <div className="news-left-col">
-              <Link to="/news" className="news-featured-card">
-                <div className="featured-banner-wrap">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" 
-                    alt="USCIS Research Evaluation" 
-                    className="featured-banner-img" 
-                  />
-                  <div className="featured-banner-overlay">
-                    <div className="overlay-content">
-                      <h4 className="overlay-h4">Will USCIS Count Your Publications as Outstanding?</h4>
-                      <p className="overlay-p">What the research criterion actually requires for EB-1B</p>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="featured-card-title">
-                  The EB-1B Research Evidence Standard: What USCIS Is Actually Evaluating
-                </h3>
-              </Link>
-            </div>
-
-            {/* Right Column: 2 Cards Stack + View All */}
-            <div className="news-right-col">
-              <div className="news-cards-stack">
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    EB-1B vs EB-2 NIW in 2026: Which Path Is Best for Postdocs and Faculty?
-                  </h3>
-                </Link>
-
-                <Link to="/news" className="news-stack-card">
-                  <h3 className="stack-card-title">
-                    EB-1B Publications &amp; Citations: How USCIS Evaluates Academic Impact
-                  </h3>
-                </Link>
-              </div>
-
-              <div className="news-view-all-wrap">
-                <Link to="/news" className="news-view-all-link">
-                  <span>View All</span>
-                  <span className="arrow-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Bottom CTA Banner */}
       <BottomCtaBanner />

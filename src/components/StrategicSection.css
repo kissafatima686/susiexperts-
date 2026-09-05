@@ -202,7 +202,7 @@
 }
 
 .strategic-card:hover .strategic-arrow-btn {
-  background-color: var(--accent-beige);
+  background-color: #031536;
   color: #ffffff;
   transform: scale(1.08);
 }

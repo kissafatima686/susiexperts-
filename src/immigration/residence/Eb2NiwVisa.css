@@ -131,7 +131,7 @@
 
 .eb2niw-visa-page .btn-evaluate-pill {
   display: inline-block;
-  background-color: #d4882b;
+  background-color: rgb(207, 159, 108);
   color: #ffffff;
   font-family: var(--font-family);
   font-size: 0.85rem;
@@ -142,13 +142,13 @@
   border-radius: 30px;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(212, 136, 43, 0.25);
+  box-shadow: 0 4px 14px rgba(207, 159, 108, 0.3);
 }
 
 .eb2niw-visa-page .btn-evaluate-pill:hover {
-  background-color: #be751f;
+  background-color: rgb(191, 143, 94);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(212, 136, 43, 0.35);
+  box-shadow: 0 6px 18px rgba(207, 159, 108, 0.45);
   color: #ffffff;
 }
 
@@ -179,6 +179,17 @@
 .eb2niw-visa-page .eb2niw-whatis-content {
   display: flex;
   flex-direction: column;
+
+  /* Smooth Bottom-to-Top Animation */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.eb2niw-visa-page .eb2niw-whatis-section.in-view .eb2niw-whatis-content {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .eb2niw-visa-page .eb2niw-whatis-heading {
@@ -224,8 +235,8 @@
   height: 24px;
   border-radius: 6px;
   background-color: transparent;
-  border: 1.5px solid #d4882b;
-  color: #d4882b;
+  border: 1.5px solid rgb(207, 159, 108);
+  color: rgb(207, 159, 108);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,9 +252,20 @@
   margin-top: 0.5rem;
 }
 
-/* Right Image Column */
+/* Right Image Column (Smooth Right-to-Left Animation) */
 .eb2niw-visa-page .eb2niw-whatis-img-col {
   width: 100%;
+
+  /* Smooth Right-to-Left Animation */
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  will-change: opacity, transform;
+}
+
+.eb2niw-visa-page .eb2niw-whatis-section.in-view .eb2niw-whatis-img-col {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .eb2niw-visa-page .eb2niw-img-wrapper {
