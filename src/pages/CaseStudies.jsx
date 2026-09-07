@@ -122,10 +122,7 @@ export default function CaseStudies() {
 
               <Link to="/case-studies/eb-2-niw-economist" className="featured-read-more">
                 <span>Read More</span>
-                <svg className="read-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <span className="read-more-arrow"></span>
               </Link>
             </div>
 
@@ -194,10 +191,6 @@ export default function CaseStudies() {
             title="Next Page"
             aria-label="Next Page"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
           </button>
         </div>
 

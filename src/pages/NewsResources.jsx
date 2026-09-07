@@ -167,10 +167,7 @@ export default function NewsResources() {
               <Link to="/news/chambers-usa-2026-recognition" className="read-more-link">
                 <span>Read More</span>
                 <div className="read-more-circle-icon">
-                  <svg className="read-more-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <span className="read-more-arrow-icon"></span>
                 </div>
               </Link>
             </div>
@@ -207,10 +204,7 @@ export default function NewsResources() {
                 <div className="read-more-link">
                   <span>Read More</span>
                   <div className="read-more-circle-icon">
-                    <svg className="read-more-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
+                    <span className="read-more-arrow-icon"></span>
                   </div>
                 </div>
               </div>
@@ -249,10 +243,6 @@ export default function NewsResources() {
             title="Next Page"
             aria-label="Next Page"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
           </button>
         </div>
 

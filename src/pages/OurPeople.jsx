@@ -65,11 +65,7 @@ export default function OurPeople() {
                   loading="lazy"
                 />
                 {/* Arrow Icon Badge in bottom-right corner */}
-                <div className="team-card-badge">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
+                <div className="team-card-badge"></div>
               </div>
 
               {/* Text Info Below Image */}

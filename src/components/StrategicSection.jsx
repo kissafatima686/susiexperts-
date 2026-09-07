@@ -53,12 +53,7 @@ export default function StrategicSection() {
   return (
     <section className={`strategic-section ${isVisible ? 'in-view' : ''}`} ref={sectionRef}>
       {/* Background Watermark Crest */}
-      <div className="strategic-watermark" aria-hidden="true">
-        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="150" cy="150" r="130" stroke="rgba(255,255,255,0.85)" strokeWidth="32" />
-          <path d="M100 150H200" stroke="rgba(255,255,255,0.85)" strokeWidth="32" strokeLinecap="round" />
-        </svg>
-      </div>
+      <div className="strategic-watermark" aria-hidden="true"></div>
 
       <div className="strategic-container">
         {/* Top 2-Column Header */}
@@ -92,12 +87,7 @@ export default function StrategicSection() {
               <div className="strategic-card-overlay"></div>
               <div className="strategic-card-content">
                 <h3 className="strategic-card-title">{card.title}</h3>
-                <div className="strategic-arrow-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
+                <div className="strategic-arrow-btn"></div>
               </div>
             </Link>
           ))}

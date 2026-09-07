@@ -173,12 +173,7 @@ export default function Navbar() {
                         </blockquote>
                         <Link to="/case-studies" className="mega-testimonial-link" onClick={handleLinkClick}>
                           <span>Read More Testimonials</span>
-                          <div className="mega-arrow-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                              <line x1="7" y1="17" x2="17" y2="7"></line>
-                              <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                          </div>
+                          <div className="mega-arrow-circle"></div>
                         </Link>
                       </div>
 
@@ -253,12 +248,7 @@ export default function Navbar() {
                         </blockquote>
                         <Link to="/case-studies" className="mega-testimonial-link" onClick={handleLinkClick}>
                           <span>Read More</span>
-                          <div className="mega-arrow-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                              <line x1="7" y1="17" x2="17" y2="7"></line>
-                              <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                          </div>
+                          <div className="mega-arrow-circle"></div>
                         </Link>
                       </div>
 

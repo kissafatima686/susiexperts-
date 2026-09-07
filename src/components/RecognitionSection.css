@@ -108,6 +108,11 @@
 .bbb-flame {
   width: 18px;
   height: 18px;
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2327272a'%3E%3Cpath d='M12 2C10.5 5 8.5 7.5 8.5 10.5C8.5 12.5 10 14 12 14C14 14 15.5 12.5 15.5 10.5C15.5 7.5 13.5 5 12 2ZM12 16C9 16 6 18.5 6 21.5H18C18 18.5 15 16 12 16Z'/%3E%3C/svg%3E");
 }
 
 .bbb-text {

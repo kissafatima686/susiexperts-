@@ -68,24 +68,14 @@ export default function InsightsSection() {
               
               <a href="#resources" className="resource-card">
                 <h3 className="resource-card-title">E-2 Visa for South Korean Investors</h3>
-                <span className="resource-card-arrow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
+                <span className="resource-card-arrow"></span>
               </a>
 
               <a href="#resources" className="resource-card">
                 <h3 className="resource-card-title">
                   E-2 Employees of Treaty Investors: Eligibility and Visa Requirements
                 </h3>
-                <span className="resource-card-arrow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
+                <span className="resource-card-arrow"></span>
               </a>
 
             </div>
@@ -94,12 +84,7 @@ export default function InsightsSection() {
             <div className="insights-view-all-wrap">
               <a href="#resources" className="insights-view-all-link">
                 View All
-                <span className="view-all-arrow-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
+                <span className="view-all-arrow-icon"></span>
               </a>
             </div>
           </div>

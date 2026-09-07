@@ -25,9 +25,7 @@ export default function RecognitionSection({
           <div className="recognition-badge bbb-badge" title="BBB Accredited Business A+ Rating">
             <div className="bbb-content">
               <div className="bbb-left">
-                <svg className="bbb-flame" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C10.5 5 8.5 7.5 8.5 10.5C8.5 12.5 10 14 12 14C14 14 15.5 12.5 15.5 10.5C15.5 7.5 13.5 5 12 2ZM12 16C9 16 6 18.5 6 21.5H18C18 18.5 15 16 12 16Z" />
-                </svg>
+                <span className="bbb-flame"></span>
                 <span className="bbb-text">BBB</span>
               </div>
               <div className="bbb-divider"></div>

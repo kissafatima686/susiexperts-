@@ -3,49 +3,25 @@ import './WhyChooseSection.css';
 
 const statsData = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="stat-svg">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
-    ),
+    iconClass: 'icon-countries',
     number: '100+',
     label: 'Countries',
     desc: 'Experience working with clients around the world, bringing broader perspective to every case'
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="stat-svg">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <path d="M9 15l2 2 4-4" />
-      </svg>
-    ),
+    iconClass: 'icon-approvals',
     number: '10,000+',
     label: 'Approvals',
     desc: 'Proven results across employment-based visas, self-sponsored green cards, investor pathways & complex immigration matters'
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="stat-svg">
-        <circle cx="12" cy="8" r="7" />
-        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-      </svg>
-    ),
+    iconClass: 'icon-years',
     number: '20+',
     label: 'Years',
     desc: 'Guiding professionals, founders, and investors through evolving U.S. immigration standards'
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="stat-svg">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
+    iconClass: 'icon-team',
     number: '450+',
     label: 'Team Members',
     desc: 'High-quality, consistent case preparation backed by a culture built on collaboration and shared expertise'
@@ -123,7 +99,7 @@ export default function WhyChooseSection() {
         <div className="why-stats-grid">
           {statsData.map((item, idx) => (
             <div className={`why-stat-column card-delay-${idx + 1}`} key={idx}>
-              <div className="why-stat-icon-wrap">{item.icon}</div>
+              <div className="why-stat-icon-wrap"><span className={`stat-svg ${item.iconClass}`}></span></div>
               <div className="why-stat-number">{item.number}</div>
               <div className="why-stat-label">{item.label}</div>
               <p className="why-stat-description">{item.desc}</p>

@@ -108,12 +108,7 @@ export default function SuccessSection() {
                   <div className="case-card-bottom-row">
                     <Link to="/case-studies" className="read-case-action-btn">
                       <span className="read-case-text">Read Case Study</span>
-                      <div className="read-case-arrow-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </div>
+                      <div className="read-case-arrow-circle"></div>
                     </Link>
 
                     <div className="case-meta-tags">
@@ -132,12 +127,7 @@ export default function SuccessSection() {
               <div className="all-cases-link-wrap">
                 <Link to="/case-studies" className="all-cases-link">
                   <span>All Case Studies</span>
-                  <span className="all-cases-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
+                  <span className="all-cases-arrow"></span>
                 </Link>
               </div>
 
