@@ -1,0 +1,152 @@
+/* Privacy Policy Page Styles */
+
+.privacy-policy-page {
+  background-color: #ffffff;
+  min-height: 100vh;
+  padding-top: 130px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #2d3748;
+}
+
+.privacy-policy-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 24px 80px 24px;
+}
+
+.privacy-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: #002868;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  font-family: "Avenir Next", Avenir, sans-serif;
+}
+
+.privacy-disclaimer-lead {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4a5568;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.privacy-intro {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.privacy-section {
+  margin-top: 36px;
+}
+
+.privacy-section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #002868;
+  margin-bottom: 14px;
+  font-family: "Avenir Next", Avenir, sans-serif;
+}
+
+.privacy-section p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a5568;
+  margin-bottom: 14px;
+}
+
+.privacy-subsection {
+  margin-top: 20px;
+  padding-left: 8px;
+}
+
+.privacy-subsection h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #032256;
+  margin-bottom: 10px;
+}
+
+.privacy-list {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  padding-left: 24px;
+  list-style-type: disc;
+}
+
+.privacy-list li {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.privacy-contact-note {
+  font-weight: 500;
+  color: #032256 !important;
+  background-color: #f8fafc;
+  padding: 16px 20px;
+  border-left: 4px solid #002868;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .privacy-policy-container {
+    padding: 20px 20px 60px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .privacy-policy-page {
+    padding-top: 100px;
+  }
+  .privacy-title {
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+  .privacy-disclaimer-lead {
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+  .privacy-intro,
+  .privacy-section p,
+  .privacy-list li {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .privacy-section {
+    margin-top: 28px;
+  }
+  .privacy-section h2 {
+    font-size: 20px;
+  }
+  .privacy-subsection h3 {
+    font-size: 16.5px;
+  }
+  .privacy-contact-note {
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .privacy-policy-page {
+    padding-top: 85px;
+  }
+  .privacy-policy-container {
+    padding: 16px 14px 40px 14px;
+  }
+  .privacy-title {
+    font-size: 24px;
+  }
+  .privacy-section h2 {
+    font-size: 18px;
+  }
+  .privacy-list {
+    padding-left: 18px;
+  }
+}

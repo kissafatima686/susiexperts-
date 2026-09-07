@@ -81,7 +81,7 @@ export default function FoundersStartups() {
               U.S. Immigration for Founders
             </h1>
             <p className="practice-hero-description">
-              Whether you're launching a new venture or scaling your business in the United States, the right visa strategy is essential. At Colombo &amp; Hurd, our experienced immigration attorneys help entrepreneurs, investors, and innovators secure U.S. visas so they can focus on building and growing their companies.
+              Whether you're launching a new venture or scaling your business in the United States, the right visa strategy is essential. At Susi Visa Experts, our experienced immigration attorneys help entrepreneurs, investors, and innovators secure U.S. visas so they can focus on building and growing their companies.
             </p>
 
             <ul className="hero-bullet-list">
@@ -114,7 +114,7 @@ export default function FoundersStartups() {
             {/* Left Content Column */}
             <div className="build-scale-content">
               <h2 className="build-scale-title">
-                Build and Scale Your Startup in the U.S. with Colombo &amp; Hurd
+                Build and Scale Your Startup in the U.S. with Susi Visa Experts
               </h2>
               <p className="build-scale-para animate-item delay-1">
                 The United States continues to be the world's most dynamic startup hub. Founders are drawn to its diverse economy, thriving startup ecosystems in cities like Silicon Valley, New York, and Miami, and unparalleled access to venture capital and investors. The U.S. also offers a skilled workforce and regulatory frameworks that support innovation.
@@ -128,7 +128,7 @@ export default function FoundersStartups() {
             <div className="build-scale-image-wrap animate-item delay-3">
               <img 
                 src="/about-firm-team.jpg" 
-                alt="Build and Scale Your Startup in the U.S. with Colombo &amp; Hurd" 
+                alt="Build and Scale Your Startup in the U.S. with Susi Visa Experts" 
                 className="build-scale-img" 
               />
             </div>
@@ -393,7 +393,7 @@ export default function FoundersStartups() {
           <div className="guide-block animate-item delay-7">
             <h3 className="guide-h3">The Startup Visa Process Made Simple</h3>
             <p className="guide-p">
-              Navigating U.S. immigration can feel overwhelming, but with Colombo &amp; Hurd the process becomes clear and manageable:
+              Navigating U.S. immigration can feel overwhelming, but with Susi Visa Experts the process becomes clear and manageable:
             </p>
 
             <ul className="guide-steps-list">
@@ -412,11 +412,11 @@ export default function FoundersStartups() {
             </ul>
           </div>
 
-          {/* The Colombo & Hurd Approach */}
+          {/* The Susi Visa Experts Approach */}
           <div className="guide-block animate-item delay-8">
-            <h3 className="guide-h3">The Colombo &amp; Hurd Approach</h3>
+            <h3 className="guide-h3">The Susi Visa Experts Approach</h3>
             <p className="guide-p">
-              At Colombo &amp; Hurd we begin by strategizing a tailored plan for your business. We then prepare your case with the strongest possible evidence, file efficiently and accurately, and work with you to win approval. Beyond securing a visa, we remain partners as your company grows and your immigration needs evolve.
+              At Susi Visa Experts we begin by strategizing a tailored plan for your business. We then prepare your case with the strongest possible evidence, file efficiently and accurately, and work with you to win approval. Beyond securing a visa, we remain partners as your company grows and your immigration needs evolve.
             </p>
             <p className="guide-p">
               Our mission is to empower professionals and investors to achieve their immigration dreams in the United States. With an unwavering commitment to excellence, integrity, and client success, we deliver life-changing results, one professional, one family, and one case at a time.
@@ -487,7 +487,7 @@ export default function FoundersStartups() {
               EB-2 NIW Approval for Canadian Entrepreneur Driving Small Business Growth
             </h3>
             <p className="story-text">
-              A <strong>Canadian business consultant</strong> business strategy consultant secured EB-2 National Interest Waiver approval on August 19, 2025, opening the door to expand her proven framework for strengthening small and medium-sized enterprises. Over nearly twenty years, she has driven revenue growth of more than 600 percent, earned national awards for entrepreneurship, and guided companies through major transitions. Colombo &amp; Hurd attorneys reframed her petition to emphasize nationwide economic benefits, overcoming USCIS concerns about scope. With approval in place, she is preparing to establish a consulting office in North Carolina, where her methodology will support job creation and resilient business growth across industries.
+              A <strong>Canadian business consultant</strong> business strategy consultant secured EB-2 National Interest Waiver approval on August 19, 2025, opening the door to expand her proven framework for strengthening small and medium-sized enterprises. Over nearly twenty years, she has driven revenue growth of more than 600 percent, earned national awards for entrepreneurship, and guided companies through major transitions. Susi Visa Experts attorneys reframed her petition to emphasize nationwide economic benefits, overcoming USCIS concerns about scope. With approval in place, she is preparing to establish a consulting office in North Carolina, where her methodology will support job creation and resilient business growth across industries.
             </p>
           </div>
 
@@ -496,7 +496,7 @@ export default function FoundersStartups() {
               O-1A Approval: Expanding an International Legal Venture to the U.S.
             </h3>
             <p className="story-text">
-              The O-1A visa is available to entrepreneurs and founders across many industries. If you're building something innovative and want to bring your work to the United States, Colombo &amp; Hurd can help you explore this pathway. We have secured O-1 visa approvals for a wide range of professions, including this attorney seeking to grow a global legal practice. Our client, an accomplished <strong>Russian attorney</strong> specializing in cross-border litigation and arbitration secured an O-1A visa approval in July 2025. His work connects multinational corporations and sovereign entities to effective dispute resolution strategies across jurisdictions. Senior Immigration Attorney Mandy Nease, a former USCIS officer, led the strategy, presenting evidence of his leadership at a premier international law firm, original contributions to complex cases, published insights, media recognition, and top-tier compensation. With premium processing and thorough consular preparation, both he and his spouse were granted visas, paving the way to expand his entrepreneurial legal services and support global clients from a U.S. base.
+              The O-1A visa is available to entrepreneurs and founders across many industries. If you're building something innovative and want to bring your work to the United States, Susi Visa Experts can help you explore this pathway. We have secured O-1 visa approvals for a wide range of professions, including this attorney seeking to grow a global legal practice. Our client, an accomplished <strong>Russian attorney</strong> specializing in cross-border litigation and arbitration secured an O-1A visa approval in July 2025. His work connects multinational corporations and sovereign entities to effective dispute resolution strategies across jurisdictions. Senior Immigration Attorney Mandy Nease, a former USCIS officer, led the strategy, presenting evidence of his leadership at a premier international law firm, original contributions to complex cases, published insights, media recognition, and top-tier compensation. With premium processing and thorough consular preparation, both he and his spouse were granted visas, paving the way to expand his entrepreneurial legal services and support global clients from a U.S. base.
             </p>
           </div>
 

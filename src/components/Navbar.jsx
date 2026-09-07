@@ -6,6 +6,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [newsMegaOpen, setNewsMegaOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileNewsOpen, setMobileNewsOpen] = useState(false);
   const location = useLocation();
 
   const megaTimerRef = useRef(null);
@@ -24,7 +27,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Whenever the URL route changes, close all mega dropdowns immediately
+  // Whenever the URL route changes, close all mega dropdowns and mobile menu immediately
   useEffect(() => {
     closeAllDropdowns();
   }, [location.pathname]);
@@ -34,6 +37,9 @@ export default function Navbar() {
     if (newsMegaTimerRef.current) clearTimeout(newsMegaTimerRef.current);
     setMegaOpen(false);
     setNewsMegaOpen(false);
+    setMobileMenuOpen(false);
+    setMobileServicesOpen(false);
+    setMobileNewsOpen(false);
   };
 
   const handleLinkClick = () => {
@@ -75,7 +81,7 @@ export default function Navbar() {
                          location.pathname.startsWith('/news/');
 
   return (
-    <header className={`navbar-header ${scrolled ? 'scrolled' : ''} ${isDarkHeroPage ? 'theme-dark-top' : 'theme-light-top'} ${megaOpen || newsMegaOpen ? 'mega-hovered' : ''}`}>
+    <header className={`navbar-header ${scrolled ? 'scrolled' : ''} ${isDarkHeroPage ? 'theme-dark-top' : 'theme-light-top'} ${megaOpen || newsMegaOpen ? 'mega-hovered' : ''} ${mobileMenuOpen ? 'mobile-menu-active' : ''}`}>
       <div className="navbar-container-inner">
         
         {/* Top Utility Bar */}
@@ -98,7 +104,7 @@ export default function Navbar() {
             <span className="brand-title">VISA EXPERTS</span>
           </Link>
 
-          {/* Navigation Menu & Action Button on Right */}
+          {/* Navigation Menu & Action Button on Right (Desktop) */}
           <div className="navbar-right-section">
             <ul className="nav-links-menu">
               <li>
@@ -163,7 +169,7 @@ export default function Navbar() {
                       {/* Column 3: Gold/Tan Testimonial Card */}
                       <div className="mega-card gold-card">
                         <blockquote className="mega-testimonial-quote">
-                          "I highly recommend Colombo &amp; Hurd. Their team is not only professional but also incredibly dedicated to their clients."
+                          "I highly recommend Susi Visa Experts. Their team is not only professional but also incredibly dedicated to their clients."
                         </blockquote>
                         <Link to="/case-studies" className="mega-testimonial-link" onClick={handleLinkClick}>
                           <span>Read More Testimonials</span>
@@ -275,7 +281,99 @@ export default function Navbar() {
             </a>
           </div>
 
+          {/* Mobile Hamburger Toggle Button - 3 horizontal lines */}
+          <button 
+            className={`mobile-menu-toggle ${mobileMenuOpen ? 'is-active' : ''}`}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            <span className="hamburger-bar"></span>
+            <span className="hamburger-bar"></span>
+            <span className="hamburger-bar"></span>
+          </button>
+
         </nav>
+      </div>
+
+      {/* Mobile Navigation Drawer Dropdown */}
+      <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'is-open' : ''}`}>
+        <div className="mobile-nav-content">
+          <ul className="mobile-nav-list">
+            <li>
+              <Link to="/our-people" className="mobile-nav-item" onClick={handleLinkClick}>
+                Our People
+              </Link>
+            </li>
+
+            <li className="mobile-dropdown-group">
+              <div 
+                className="mobile-nav-item mobile-nav-accordion-header"
+                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              >
+                <span>Immigration Services</span>
+                <span className={`accordion-chevron ${mobileServicesOpen ? 'open' : ''}`}>▾</span>
+              </div>
+              {mobileServicesOpen && (
+                <ul className="mobile-subnav-list">
+                  <li><Link to="/immigration/business-immigration-lawyers" onClick={handleLinkClick}>Business Immigration Lawyers</Link></li>
+                  <li><Link to="/immigration/investor-visa-lawyers" onClick={handleLinkClick}>Investor Visa Lawyers</Link></li>
+                  <li><Link to="/immigration/founders-startups" onClick={handleLinkClick}>Founders &amp; Startups</Link></li>
+                  <li><Link to="/immigration/corporate-concierge" onClick={handleLinkClick}>Corporate Concierge</Link></li>
+                  <li><Link to="/immigration/federal-immigration-litigation" onClick={handleLinkClick}>Federal Litigation</Link></li>
+                  <li><Link to="/immigration/eb-1a-visa" onClick={handleLinkClick}>EB-1A Visa</Link></li>
+                  <li><Link to="/immigration/eb-2-niw-visa" onClick={handleLinkClick}>EB-2 NIW Visa</Link></li>
+                  <li><Link to="/immigration/e-2-visa" onClick={handleLinkClick}>E-2 Visa</Link></li>
+                </ul>
+              )}
+            </li>
+
+            <li>
+              <Link to="/case-studies" className="mobile-nav-item" onClick={handleLinkClick}>
+                Case Studies
+              </Link>
+            </li>
+
+            <li className="mobile-dropdown-group">
+              <div 
+                className="mobile-nav-item mobile-nav-accordion-header"
+                onClick={() => setMobileNewsOpen(!mobileNewsOpen)}
+              >
+                <span>News &amp; Resources</span>
+                <span className={`accordion-chevron ${mobileNewsOpen ? 'open' : ''}`}>▾</span>
+              </div>
+              {mobileNewsOpen && (
+                <ul className="mobile-subnav-list">
+                  <li><Link to="/resources" onClick={handleLinkClick}>All News &amp; Articles</Link></li>
+                  <li><Link to="/immigration/eb-1a-visa" onClick={handleLinkClick}>EB-1A Complete Guide</Link></li>
+                  <li><Link to="/immigration/eb-2-niw-visa" onClick={handleLinkClick}>EB-2 NIW Complete Guide</Link></li>
+                </ul>
+              )}
+            </li>
+
+            <li>
+              <Link to="/about-us" className="mobile-nav-item" onClick={handleLinkClick}>
+                About Us
+              </Link>
+            </li>
+          </ul>
+
+          {/* CONTACT US Action Button inside Mobile Drawer */}
+          <div className="mobile-drawer-cta-wrap">
+            <a href="#contact" className="btn-contact-pill mobile-contact-btn" onClick={handleLinkClick}>
+              CONTACT US
+            </a>
+          </div>
+
+          {/* Top Utility Links at Bottom of Drawer */}
+          <div className="mobile-utility-bar">
+            <a href="#payment" className="mobile-utility-link" onClick={handleLinkClick}>Make a Payment</a>
+            <div className="mobile-lang-row">
+              <span className="mobile-lang-item">🇪🇸 Español</span>
+              <span className="mobile-lang-item">🇧🇷 Português</span>
+            </div>
+          </div>
+
+        </div>
       </div>
     </header>
   );

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './ContactModal.css';
 
 export default function ContactModal({ isOpen, onClose }) {
@@ -163,7 +164,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
                 {/* Disclaimer Paragraph */}
                 <p className="modal-disclaimer">
-                  By submitting this form, I agree to receive marketing communications from Colombo &amp; Hurd, including recurring promotional text messages at the mobile number I provide. Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to unsubscribe or HELP for help at any time. Carriers are not liable for delayed or undelivered messages. We do not share your mobile number with third parties for their own marketing purposes. My information will be handled as outlined in the <a href="#privacy" className="disclaimer-link">Privacy Policy</a>.
+                  By submitting this form, I agree to receive marketing communications from Susi Visa Experts, including recurring promotional text messages at the mobile number I provide. Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to unsubscribe or HELP for help at any time. Carriers are not liable for delayed or undelivered messages. We do not share your mobile number with third parties for their own marketing purposes. My information will be handled as outlined in the <Link to="/privacy-policy" className="disclaimer-link" onClick={onClose}>Privacy Policy</Link>.
                 </p>
 
                 {/* Turnstile Success Badge */}

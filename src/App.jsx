@@ -23,7 +23,9 @@ import CaseStudies from './pages/CaseStudies';
 import CaseStudyDetail from './pages/CaseStudyDetail';
 import NewsResources from './pages/NewsResources';
 import NewsDetail from './pages/NewsDetail';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import ContactModal from './components/ContactModal';
+import Slide1 from './evaluationforms/Slide1';
 import FloatingWhatsapp from './components/FloatingWhatsapp';
 import Footer from './footer/Footer';
 import './index.css';
@@ -40,6 +42,7 @@ function ScrollToTop() {
 
 function AppContent() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isEvaluationOpen, setIsEvaluationOpen] = useState(false);
 
   useEffect(() => {
     const handleGlobalClick = (e) => {
@@ -48,13 +51,31 @@ function AppContent() {
 
       const href = target.getAttribute('href');
       const bsTarget = target.getAttribute('data-bs-target');
+      const text = (target.textContent || target.innerText || '').toUpperCase();
+
+      const isEvaluateBtn =
+        target.classList.contains('btn-evaluate-profile') ||
+        target.classList.contains('btn-evaluate-pill') ||
+        target.classList.contains('evaluate-profile-sidebar-btn') ||
+        text.includes('EVALUATE MY PROFILE') ||
+        text.includes('EVALUATE YOUR PROFILE') ||
+        text.includes('EVALUATE MY CASE') ||
+        text.includes('EVALUATE YOUR CASE') ||
+        text.includes('EVALUATE PROFILE') ||
+        href === '#evaluate';
+
+      if (isEvaluateBtn) {
+        e.preventDefault();
+        setIsEvaluationOpen(true);
+        return;
+      }
+
       const isContactBtn =
         target.classList.contains('btn-contact-pill') ||
         target.classList.contains('schedule-call') ||
         target.classList.contains('btn-sidebar-consultation') ||
         target.classList.contains('btn-profile-consultation') ||
         target.classList.contains('btn-about-cta') ||
-        target.classList.contains('btn-evaluate-profile') ||
         href === '#contact' ||
         href === '#modal-2798' ||
         bsTarget === '#modal-2798';
@@ -76,6 +97,8 @@ function AppContent() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/evaluate" element={<Slide1 isPage={true} />} />
+          <Route path="/evaluation" element={<Slide1 isPage={true} />} />
           <Route path="/our-people" element={<OurPeople />} />
           <Route path="/our-people/:id" element={<AttorneyProfile />} />
           <Route path="/immigration/business-immigration-lawyers" element={<BusinessLawers />} />
@@ -104,11 +127,6 @@ function AppContent() {
           <Route path="/immigration/e-2-visa" element={<E2Visa />} />
           <Route path="/immigration/e2-visa" element={<E2Visa />} />
           <Route path="/immigration/:serviceSlug" element={<ImmigrationServicePage />} />
-
-
-
-
-
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/case-studies" element={<CaseStudies />} />
@@ -118,12 +136,15 @@ function AppContent() {
           <Route path="/news-and-resources" element={<NewsResources />} />
           <Route path="/case-studies/:caseId" element={<CaseStudyDetail />} />
           <Route path="/news/:articleId" element={<NewsDetail />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
       <Footer />
       <FloatingWhatsapp />
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      <Slide1 isOpen={isEvaluationOpen} onClose={() => setIsEvaluationOpen(false)} />
     </div>
   );
 }

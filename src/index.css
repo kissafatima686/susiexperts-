@@ -41,6 +41,10 @@
 html {
   scroll-behavior: smooth;
   font-size: 14.5px;
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  scroll-padding-top: 95px;
 }
 
 body {
@@ -51,6 +55,46 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0;
+  padding: 0;
+}
+
+#root, .app, main {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Ensure all sections, headings, targets, and anchors maintain clean gap below fixed navbar */
+section,
+article,
+header,
+main > div,
+.section,
+[id],
+h1, h2, h3, h4, h5, h6,
+.hero-section,
+.why-section,
+.strategic-section,
+.insights-section,
+.testimonials-section,
+.recognition-section,
+.bottom-cta-banner,
+.our-people-page,
+.attorney-profile-page,
+.about-us-page,
+.case-studies-page,
+.news-resources-page,
+.privacy-policy-page,
+.practice-page-container {
+  scroll-margin-top: 95px;
+}
+
+img, video, iframe, svg {
+  max-width: 100%;
 }
 
 /* Typography Defaults & Component Headings Rule */

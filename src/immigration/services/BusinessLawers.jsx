@@ -45,7 +45,7 @@ export default function BusinessLawers() {
               Employment-Based &amp; Business Immigration Lawyers
             </h1>
             <p className="practice-hero-description">
-              Looking to work in the U.S. or hire global talent? With many employment-based visa options available, choosing the right one is key. At Colombo &amp; Hurd, we provide prompt, precise immigration services tailored to both individuals and employers. Our experienced immigration attorneys use advanced technology to ensure every petition is accurate and timely. Whether you're pursuing new opportunities or building your team, we're here to guide you every step of the way.
+              Looking to work in the U.S. or hire global talent? With many employment-based visa options available, choosing the right one is key. At Susi Visa Experts, we provide prompt, precise immigration services tailored to both individuals and employers. Our experienced immigration attorneys use advanced technology to ensure every petition is accurate and timely. Whether you're pursuing new opportunities or building your team, we're here to guide you every step of the way.
             </p>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function BusinessLawers() {
       <section className={`why-choose-lawyers-section ${isWhyVisible ? 'in-view' : ''}`} ref={whySectionRef}>
         <div className="why-choose-lawyers-container">
           <h2 className="why-choose-lawyers-title">
-            Why Choose Colombo &amp; Hurd's Employment-Based &amp; Business Immigration Lawyers
+            Why Choose Susi Visa Experts' Employment-Based &amp; Business Immigration Lawyers
           </h2>
 
           <div className="why-choose-lawyers-list">

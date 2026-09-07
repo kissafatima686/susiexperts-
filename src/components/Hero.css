@@ -1,13 +1,16 @@
-/* Hero Section Container */
+/* ========================================================= */
+/* HERO SECTION CONTAINER & LAYOUT                            */
+/* ========================================================= */
 .hero-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 8.5rem 5rem 6.5rem 5rem;
+  padding: 9.5rem 5rem 6.5rem 5rem;
   overflow: hidden;
   font-family: var(--font-family);
+  box-sizing: border-box;
 }
 
 /* 5-Image Smooth Crossfade Slider */
@@ -75,9 +78,11 @@
 .hero-content-container {
   position: relative;
   z-index: 2;
+  width: 100%;
   max-width: 680px;
   color: #ffffff;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .hero-subtitle {
@@ -100,7 +105,7 @@
 }
 
 .hero-lead-text {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.9);
   font-weight: 400;
@@ -108,7 +113,7 @@
 }
 
 .hero-desc-text {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.85);
   font-weight: 400;
@@ -120,11 +125,11 @@
   align-items: center;
 }
 
-/* White Pill Action Button matching Screenshot */
+/* White Pill Action Button */
 .btn-hero-white-pill {
   display: inline-block;
   background-color: #ffffff;
-  color: #031536; /* Deep navy text */
+  color: #031536;
   padding: 0.85rem 2.25rem;
   border-radius: 50px;
   font-family: var(--font-family);
@@ -136,6 +141,7 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
   transition: all 0.25s ease;
   border: 1px solid #ffffff;
+  text-align: center;
 }
 
 .btn-hero-white-pill:hover {
@@ -180,7 +186,7 @@
 }
 
 .hero-dot-btn.active {
-  background-color: #cf9f6c; /* Active dot in warm beige */
+  background-color: #cf9f6c;
   border-color: #cf9f6c;
   transform: scale(1.25);
 }
@@ -212,10 +218,12 @@
   font-size: 0.68rem;
 }
 
-/* Responsive adjustments */
+/* ========================================================= */
+/* RESPONSIVE BREAKPOINTS                                    */
+/* ========================================================= */
 @media (max-width: 1024px) {
   .hero-section {
-    padding: 7rem 2.5rem 5rem 2.5rem;
+    padding: 8.5rem 2.5rem 5.5rem 2.5rem;
   }
   .hero-main-title {
     font-size: 2.35rem;
@@ -228,20 +236,52 @@
 
 @media (max-width: 640px) {
   .hero-section {
-    padding: 6.5rem 1.5rem 4.5rem 1.5rem;
+    padding: 7.5rem 1.25rem 4.5rem 1.25rem;
+    min-height: auto;
   }
-  .hero-main-title {
-    font-size: 1.95rem;
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 21, 54, 0.95) 0%,
+      rgba(3, 21, 54, 0.88) 55%,
+      rgba(3, 21, 54, 0.8) 100%
+    );
   }
   .hero-subtitle {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
+    margin-bottom: 0.65rem;
+  }
+  .hero-main-title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
   }
   .hero-lead-text,
   .hero-desc-text {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .btn-hero-white-pill {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.78rem;
   }
   .hero-slider-controls {
-    left: 1.5rem;
+    left: 1.25rem;
     bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-section {
+    padding: 6.5rem 1rem 4rem 1rem;
+  }
+  .hero-main-title {
+    font-size: 1.6rem;
+  }
+  .hero-subtitle {
+    font-size: 0.88rem;
   }
 }

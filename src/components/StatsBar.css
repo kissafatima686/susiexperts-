@@ -6,6 +6,7 @@
   color: var(--white);
   padding: 1.75rem 3rem;
   font-family: var(--font-sans);
+  box-sizing: border-box;
 }
 
 .stats-container {
@@ -29,6 +30,7 @@
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .stat-text-group {
@@ -67,6 +69,8 @@
 .rating-left {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .stars {
@@ -89,6 +93,9 @@
 .rating-right {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .reviews-count {
@@ -146,14 +153,76 @@
   background-color: rgba(197, 160, 89, 0.25);
 }
 
-/* Responsive Scaling */
+/* ========================================================= */
+/* RESPONSIVE SCALING - CENTERED CONTAINER, LEFT ALIGNED ITEMS*/
+/* ========================================================= */
 @media (max-width: 1100px) {
   .stats-container {
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 2rem;
   }
   .stat-divider {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-bar-section {
+    padding: 2.75rem 1.25rem 2.25rem 1.25rem;
+    overflow-x: hidden;
+  }
+  /* Centered container box in the middle of screen */
+  .stats-container {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+  }
+  .stat-block {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+  }
+  .stat-block:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  /* Fixed width left icon/score column for perfect 2-column vertical alignment */
+  .stat-block:first-child .clutch-wreath-img {
+    height: 48px;
+    width: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .rating-left {
+    width: 72px;
+    min-width: 72px;
+    flex-shrink: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .shield-badge-wrapper {
+    width: 72px;
+    min-width: 72px;
+    flex-shrink: 0;
+    justify-content: flex-start;
+  }
+  .stat-text-group {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .rating-right {
+    align-items: flex-start;
+    text-align: left;
   }
 }

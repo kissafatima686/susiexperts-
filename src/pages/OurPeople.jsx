@@ -7,7 +7,7 @@ import './OurPeople.css';
 export default function OurPeople() {
   const navigate = useNavigate();
   const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

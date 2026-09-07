@@ -91,7 +91,7 @@ export default function E1Visa() {
               The E-1 Treaty Trader Visa allows citizens of treaty countries to live and work in the United States by managing substantial international trade. If your country has a qualifying treaty with the U.S., this visa can open the door for you and your family to pursue new business opportunities in America.
             </p>
             <p className="practice-hero-description e1-hero-p">
-              At Colombo &amp; Hurd, our experienced immigration attorneys have guided entrepreneurs, executives, and business owners through the E-1 visa process, helping them expand their global business presence.
+              At Susi Visa Experts, our experienced immigration attorneys have guided entrepreneurs, executives, and business owners through the E-1 visa process, helping them expand their global business presence.
             </p>
           </div>
         </div>

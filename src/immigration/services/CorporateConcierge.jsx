@@ -43,7 +43,7 @@ export default function CorporateConcierge() {
           </h2>
 
           <p className="corporate-p corp-delay-1">
-            For global corporations establishing or expanding operations in the United States, immigration is no longer a matter of simply securing work visas. It is a strategic necessity that touches every level of the business, from the C-suite to essential technical staff, and it carries with it reputational, operational, and financial risks that demand more than routine legal services. At Colombo &amp; Hurd, we provide a comprehensive immigration platform for corporations that require not only precision and speed, but also protection from the kinds of crises that can derail an entire enterprise.
+            For global corporations establishing or expanding operations in the United States, immigration is no longer a matter of simply securing work visas. It is a strategic necessity that touches every level of the business, from the C-suite to essential technical staff, and it carries with it reputational, operational, and financial risks that demand more than routine legal services. At Susi Visa Experts, we provide a comprehensive immigration platform for corporations that require not only precision and speed, but also protection from the kinds of crises that can derail an entire enterprise.
           </p>
           <p className="corporate-p corp-delay-2">
             Our Corporate Concierge Immigration practice is designed to give companies peace of mind. We take full ownership of the immigration process so that business leaders can focus on growth, innovation, and investment, secure in the knowledge that their mobility strategy has been planned, executed, and safeguarded at the highest level.
@@ -55,7 +55,7 @@ export default function CorporateConcierge() {
               Traditional employment-based immigration services often treat cases in isolation (an H-1B here, an L-1 there), without considering the broader corporate strategy, the impact on families, or the reputational risks when things go wrong. This piecemeal approach may suffice for routine filings, but it is inadequate for companies whose global expansion depends on seamless mobility of leadership and talent.
             </p>
             <p className="corporate-p">
-              Colombo &amp; Hurd approaches corporate immigration as a holistic system. Every decision is made in the context of the company’s long-term growth, its public profile, and the well-being of the individuals and families involved. We align short-term visa needs with permanent residency pathways, anticipate government concerns before they arise, and ensure that every filing is part of an integrated strategy that minimizes both delays and exposure.
+              Susi Visa Experts approaches corporate immigration as a holistic system. Every decision is made in the context of the company’s long-term growth, its public profile, and the well-being of the individuals and families involved. We align short-term visa needs with permanent residency pathways, anticipate government concerns before they arise, and ensure that every filing is part of an integrated strategy that minimizes both delays and exposure.
             </p>
           </div>
 
@@ -85,17 +85,17 @@ export default function CorporateConcierge() {
               In today’s enforcement climate, compliance failures can cause the greatest damage to corporate reputation and investor confidence. The collapse of major corporate visa programs under government scrutiny has shown what is at stake. Companies that approach immigration casually risk denials, delays, and the perception that they have disregarded U.S. law.
             </p>
             <p className="corporate-p">
-              At Colombo &amp; Hurd, compliance is treated as a core pillar, not an afterthought. Our attorneys design frameworks that embed immigration compliance into the company’s operations, ensuring readiness for government oversight at all times. We guide corporations through I-9 verification, E-Verify monitoring, public access file maintenance, and Department of Labor obligations. We conduct rigorous mock audits and site visit simulations so that when federal officers arrive, the company is prepared to demonstrate best-in-class practices.
+              At Susi Visa Experts, compliance is treated as a core pillar, not an afterthought. Our attorneys design frameworks that embed immigration compliance into the company’s operations, ensuring readiness for government oversight at all times. We guide corporations through I-9 verification, E-Verify monitoring, public access file maintenance, and Department of Labor obligations. We conduct rigorous mock audits and site visit simulations so that when federal officers arrive, the company is prepared to demonstrate best-in-class practices.
             </p>
             <p className="corporate-p">
-              This level of preparation provides legal security in addition to reputational assurance. For companies wary of becoming the next public example of failed compliance, Colombo &amp; Hurd offers a shield of credibility and readiness that can only come from decades of experience at the highest levels of government and private practice.
+              This level of preparation provides legal security in addition to reputational assurance. For companies wary of becoming the next public example of failed compliance, Susi Visa Experts offers a shield of credibility and readiness that can only come from decades of experience at the highest levels of government and private practice.
             </p>
           </div>
 
           <div className="corporate-block corp-delay-7">
             <h3 className="corporate-h3">Advocacy and Government Relations</h3>
             <p className="corporate-p">
-              Even the best-designed programs face unexpected challenges. What distinguishes Colombo &amp; Hurd is our ability to advocate effectively when those challenges arise. We maintain longstanding liaison channels with U.S. Citizenship and Immigration Services, the Department of State, and the Department of Labor, allowing us to resolve issues before they escalate. Our attorneys routinely engage the USCIS Ombudsman’s office and, when necessary, leverage congressional relationships to expedite resolution of cases that have become trapped in administrative inertia.
+              Even the best-designed programs face unexpected challenges. What distinguishes Susi Visa Experts is our ability to advocate effectively when those challenges arise. We maintain longstanding liaison channels with U.S. Citizenship and Immigration Services, the Department of State, and the Department of Labor, allowing us to resolve issues before they escalate. Our attorneys routinely engage the USCIS Ombudsman’s office and, when necessary, leverage congressional relationships to expedite resolution of cases that have become trapped in administrative inertia.
             </p>
             <p className="corporate-p">
               When consular posts place cases into extended security checks or administrative processing, we design escalation strategies tailored to the circumstances. When sudden denials or regulatory changes threaten critical business plans, we mobilize rapid-response teams to intervene immediately.
@@ -108,7 +108,7 @@ export default function CorporateConcierge() {
           <div className="corporate-block corp-delay-8">
             <h3 className="corporate-h3">Education and Preparation for Stakeholders</h3>
             <p className="corporate-p">
-              Immigration risk is not borne by attorneys alone; it is shared by executives, HR professionals, and employees. For this reason, Colombo &amp; Hurd invests in education that empowers corporate stakeholders to act with knowledge and confidence.
+              Immigration risk is not borne by attorneys alone; it is shared by executives, HR professionals, and employees. For this reason, Susi Visa Experts invests in education that empowers corporate stakeholders to act with knowledge and confidence.
             </p>
             <p className="corporate-p">
               Through our CH University platform, we deliver digital workshops and recorded briefings that prepare teams for their roles in the immigration process. Executives and employees participate in mock consular interviews, port-of-entry preparation sessions, and training modules on compliance responsibilities. HR teams receive detailed guidance on policy shifts, visa bulletin changes, and adjudication trends so they can align internal planning with external realities.
@@ -119,9 +119,9 @@ export default function CorporateConcierge() {
           </div>
 
           <div className="corporate-block corp-delay-9">
-            <h3 className="corporate-h3">The Colombo &amp; Hurd Advantage</h3>
+            <h3 className="corporate-h3">The Susi Visa Experts Advantage</h3>
             <p className="corporate-p">
-              Colombo &amp; Hurd is a partner in safeguarding corporate immigration strategies. Our firm has been built over more than two decades to serve global businesses that cannot afford missteps. With over 30 attorneys, many of whom have served inside government agencies, and a staff of more than 450 professionals worldwide, we offer both scale and sophistication.
+              Susi Visa Experts is a partner in safeguarding corporate immigration strategies. Our firm has been built over more than two decades to serve global businesses that cannot afford missteps. With over 30 attorneys, many of whom have served inside government agencies, and a staff of more than 450 professionals worldwide, we offer both scale and sophistication.
             </p>
             <p className="corporate-p">
               Our reputation is grounded in results: thousands of approvals, recognition from Martindale-Hubbell with the highest AV Preeminent rating, and a consistent record of resolving the most complex and high-stakes immigration matters. We combine this legal excellence with the ethos of a firm founded by immigrants, committed to changing lives and empowering businesses through lawful mobility.
@@ -134,7 +134,7 @@ export default function CorporateConcierge() {
           <div className="corporate-block corp-delay-10">
             <h3 className="corporate-h3">Begin the Conversation</h3>
             <p className="corporate-p">
-              Immigration should never be the reason a corporate strategy falters. With Colombo &amp; Hurd as your partner, every aspect of your corporate mobility program, from planning and execution to compliance and government relations, is fully protected.
+              Immigration should never be the reason a corporate strategy falters. With Susi Visa Experts as your partner, every aspect of your corporate mobility program, from planning and execution to compliance and government relations, is fully protected.
             </p>
 
             {/* Gray Email Contact Callout Box */}
@@ -142,8 +142,8 @@ export default function CorporateConcierge() {
               <p className="email-card-text">
                 To learn more about our Corporate Concierge Immigration Services, contact us directly at:
               </p>
-              <a href="mailto:corporateconcierge@colombohurd.com" className="email-card-link">
-                corporateconcierge@colombohurd.com
+              <a href="mailto:corporateconcierge@visaexperts.com" className="email-card-link">
+                corporateconcierge@visaexperts.com
               </a>
             </div>
 

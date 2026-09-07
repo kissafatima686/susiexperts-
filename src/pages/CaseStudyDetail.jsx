@@ -36,7 +36,7 @@ export default function CaseStudyDetail() {
 
             {/* Body Paragraphs */}
             <p className="case-detail-p">
-              Colombo &amp; Hurd secured approval of an <strong>{caseData.p1BoldText || 'EB-2 National Interest Waiver (NIW)'}</strong> petition for an economist from South Africa whose work focuses on opening doors to employment for people who face barriers to accessing workforce participation. The petition was approved after the legal team responded to a Request for Evidence (RFE) from USCIS.
+              Susi Visa Experts secured approval of an <strong>{caseData.p1BoldText || 'EB-2 National Interest Waiver (NIW)'}</strong> petition for an economist from South Africa whose work focuses on opening doors to employment for people who face barriers to accessing workforce participation. The petition was approved after the legal team responded to a Request for Evidence (RFE) from USCIS.
             </p>
 
             <p className="case-detail-p">
@@ -253,7 +253,7 @@ export default function CaseStudyDetail() {
 
           {/* Footnote Legal Disclaimer Paragraph */}
           <p className="case-legal-disclaimer">
-            This case was handled by Senior Attorney Jason Qiu (Initial Filing) and Senior Attorney Nizar Kafrouni (RFE Response) of Colombo &amp; Hurd, a U.S. immigration law firm specializing in employment-based visas including EB-2 NIW and EB-1A petitions. The firm has secured over 10,000 successful visa and green card approvals for clients from more than 100 countries, including more than 2,500 approvals in EB-2 NIW and EB-1A categories since 2023.
+            This case was handled by Senior Attorney Jason Qiu (Initial Filing) and Senior Attorney Nizar Kafrouni (RFE Response) of Susi Visa Experts, a U.S. immigration law firm specializing in employment-based visas including EB-2 NIW and EB-1A petitions. The firm has secured over 10,000 successful visa and green card approvals for clients from more than 100 countries, including more than 2,500 approvals in EB-2 NIW and EB-1A categories since 2023.
           </p>
 
         </div>

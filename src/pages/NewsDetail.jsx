@@ -190,7 +190,7 @@ const articlesDatabase = {
         content: [
           {
             type: 'paragraph',
-            text: 'At Colombo & Hurd, our legal team regularly works with engineers, researchers, and technical executives to translate technical accomplishments into persuasive legal arguments. By demonstrating how your work directly supports critical U.S. infrastructure and defense objectives, we help build robust petitions that meet strict USCIS adjudication standards.'
+            text: 'At Susi Visa Experts, our legal team regularly works with engineers, researchers, and technical executives to translate technical accomplishments into persuasive legal arguments. By demonstrating how your work directly supports critical U.S. infrastructure and defense objectives, we help build robust petitions that meet strict USCIS adjudication standards.'
           }
         ]
       }
@@ -494,7 +494,7 @@ export default function NewsDetail() {
                   />
                   <div className="related-banner-overlay" style={{ background: relArt.bgGradient }}>
                     <div className="related-banner-logo">
-                      <span className="related-logo-symbol">CH</span> ColomboHurd
+                      <span className="related-logo-symbol">(H)</span> Susi Visa Experts
                     </div>
                     <h3 className="related-banner-text">{relArt.bannerTitle}</h3>
                     <div className="related-banner-divider"></div>

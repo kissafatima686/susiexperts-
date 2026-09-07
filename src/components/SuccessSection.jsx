@@ -79,8 +79,8 @@ export default function SuccessSection() {
                 <div className="case-poster-overlapping">
                   <div className="poster-graphic-card">
                     <div className="poster-brand-header">
-                      <span className="poster-h-icon">H</span>
-                      <span className="poster-brand-name">ColomboHurd</span>
+                      <span className="poster-h-icon">(H)</span>
+                      <span className="poster-brand-name">Susi Visa Experts</span>
                     </div>
                     <div className="poster-title-text">
                       NIW Approved<br />for Dutch<br />Biotech<br />Professional
@@ -102,7 +102,7 @@ export default function SuccessSection() {
                   </h3>
                   
                   <p className="case-description-para">
-                    Colombo &amp; Hurd Senior Immigration Attorney Vivian Daher highlights the strategic approach used to secure EB-2 NIW approval for a Dutch bioinformatics expert seeking to revolutionize software frameworks for the U.S. biotechnology sector.
+                    Susi Visa Experts Senior Immigration Attorney Vivian Daher highlights the strategic approach used to secure EB-2 NIW approval for a Dutch bioinformatics expert seeking to revolutionize software frameworks for the U.S. biotechnology sector.
                   </p>
 
                   <div className="case-card-bottom-row">

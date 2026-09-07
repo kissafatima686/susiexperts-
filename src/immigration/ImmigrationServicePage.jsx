@@ -47,7 +47,7 @@ export default function ImmigrationServicePage() {
             </div>
 
             <div className="service-section-block">
-              <h3 className="service-block-heading">Why Choose Colombo &amp; Hurd</h3>
+              <h3 className="service-block-heading">Why Choose Susi Visa Experts</h3>
               <ul className="service-bullet-list check-list">
                 {service.experience.map((exp, idx) => (
                   <li key={idx}>{exp}</li>

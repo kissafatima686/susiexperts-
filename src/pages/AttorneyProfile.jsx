@@ -81,7 +81,16 @@ export default function AttorneyProfile() {
       {/* Top Deep Navy Banner */}
       <section className="profile-hero-banner">
         <div className="profile-hero-inner">
-          <div className="profile-hero-title-box">
+          <div className="profile-hero-left">
+            <div className="profile-portrait-card">
+              <img 
+                src={attorney.image} 
+                alt={attorney.name} 
+                className="profile-portrait-img"
+              />
+            </div>
+          </div>
+          <div className="profile-hero-right">
             <h1 className="profile-hero-name">{attorney.name}</h1>
             <p className="profile-hero-role">{attorney.role}</p>
           </div>
@@ -91,17 +100,9 @@ export default function AttorneyProfile() {
       {/* Main Grid Content Container */}
       <main className="profile-main-container">
         
-        {/* Left Column with Overlapping Portrait Photo Card */}
+        {/* Left Column: Phone + CTA Button */}
         <div className="profile-left-col">
-          <div className="profile-portrait-card">
-            <img 
-              src={attorney.image} 
-              alt={attorney.name} 
-              className="profile-portrait-img"
-            />
-          </div>
-
-          {/* Phone Number Link */}
+          {/* Phone Number Link directly below image */}
           <div className="profile-phone-box">
             <a href={`tel:${(attorney.phone || '(407) 478-1111').replace(/[^0-9]/g, '')}`} className="profile-phone-link">
               <svg viewBox="0 0 24 24" fill="currentColor">
@@ -111,20 +112,16 @@ export default function AttorneyProfile() {
             </a>
           </div>
 
-          {/* Gold Pill CTA Button matching screenshot */}
+          {/* Gold Pill CTA Button directly below phone number */}
           <a href="/#contact" className="btn-profile-consultation">
             REQUEST A CONSULTATION
           </a>
         </div>
 
-        {/* Right Column Content */}
+        {/* Right Column: Bio Paragraphs & Experience Details */}
         <div className="profile-right-col">
           
-          <Link to="/our-people" className="profile-back-link">
-            ← Back to Our People
-          </Link>
-
-          {/* Biography Paragraphs */}
+          {/* Biography Paragraphs on right of image */}
           <div className="profile-bio-text">
             {Array.isArray(attorney.bio) ? (
               attorney.bio.map((paragraph, index) => (

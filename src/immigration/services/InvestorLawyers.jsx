@@ -45,7 +45,7 @@ export default function InvestorLawyers() {
               Investor Visa Lawyers for Entrepreneurs &amp; Global Investors
             </h1>
             <p className="practice-hero-description">
-              At Colombo &amp; Hurd, we guide individuals and businesses through the complexities of U.S. Investor visas, including E-2 Treaty Investor Visas and EB-5 Immigrant Investor Visas. Our experienced attorneys develop tailored strategies aligned with your business goals, managing everything from approvals to renewals, to give you the freedom to pursue your business goals within the United States.
+              At Susi Visa Experts, we guide individuals and businesses through the complexities of U.S. Investor visas, including E-2 Treaty Investor Visas and EB-5 Immigrant Investor Visas. Our experienced attorneys develop tailored strategies aligned with your business goals, managing everything from approvals to renewals, to give you the freedom to pursue your business goals within the United States.
             </p>
             <p className="practice-hero-description hero-desc-p2">
               With one-on-one support and advanced technology, we keep you informed and your case on track — so you can focus on growing your investments while we handle your path to the U.S.
@@ -109,7 +109,7 @@ export default function InvestorLawyers() {
       <section className={`why-choose-lawyers-section ${isWhyVisible ? 'in-view' : ''}`} ref={whySectionRef}>
         <div className="why-choose-lawyers-container">
           <h2 className="why-choose-lawyers-title">
-            Why Choose Colombo &amp; Hurd's Investor Visa Attorneys
+            Why Choose Susi Visa Experts' Investor Visa Attorneys
           </h2>
 
           <div className="why-choose-lawyers-list">

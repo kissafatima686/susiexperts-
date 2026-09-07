@@ -32,14 +32,14 @@ export default function AboutUs() {
         <div className="about-hero-container">
           <div className="about-hero-content">
             
-            <h1 className="about-pretitle">About Colombo &amp; Hurd</h1>
+            <h1 className="about-pretitle">About Susi Visa Experts</h1>
             
             <h2 className="about-maintitle">
               Immigration Law for Decisions That Shape Your Future
             </h2>
 
             <p className="about-hero-paragraph">
-              At Colombo &amp; Hurd, we help accomplished professionals, founders, and entrepreneurs build their future in the United States. At this level, immigration is not just paperwork; it's consequential, shaping careers, companies, and families for decades to come. Behind every petition is a person making an important decision about their future. We understand what is at stake, and we approach each case with care, responsibility, and a genuine respect for the trust placed in us.
+              At Susi Visa Experts, we help accomplished professionals, founders, and entrepreneurs build their future in the United States. At this level, immigration is not just paperwork; it's consequential, shaping careers, companies, and families for decades to come. Behind every petition is a person making an important decision about their future. We understand what is at stake, and we approach each case with care, responsibility, and a genuine respect for the trust placed in us.
             </p>
 
             <p className="about-hero-paragraph">
@@ -70,7 +70,7 @@ export default function AboutUs() {
             </h2>
 
             <p className="narrative-p">
-              Founded in 2006, Colombo &amp; Hurd has grown into a global law firm of more than 400 professionals, including over 35 U.S. immigration attorneys. We represent clients from over 100 countries and advise on high-skilled, employment-based immigration pathways, including self-sponsored options like EB-2 National Interest Waiver (NIW) and EB-1A, as well as investor visa pathways.
+              Founded in 2006, Susi Visa Experts has grown into a global law firm of more than 400 professionals, including over 35 U.S. immigration attorneys. We represent clients from over 100 countries and advise on high-skilled, employment-based immigration pathways, including self-sponsored options like EB-2 National Interest Waiver (NIW) and EB-1A, as well as investor visa pathways.
             </p>
 
             <p className="narrative-p">
@@ -78,7 +78,7 @@ export default function AboutUs() {
             </p>
 
             <p className="narrative-p">
-              Colombo &amp; Hurd has been recognized in the 2026 edition of Chambers USA, widely regarded as one of the legal industry's leading ranking publications. Our firm has earned the AV&reg; Preeminent rating from Martindale-Hubbell, the highest distinction for legal ability and ethical standards, along with an A+ rating from the Better Business Bureau. Our attorneys are frequently featured in national media as trusted voices on immigration law and policy.
+              Susi Visa Experts has been recognized in the 2026 edition of Chambers USA, widely regarded as one of the legal industry's leading ranking publications. Our firm has earned the AV&reg; Preeminent rating from Martindale-Hubbell, the highest distinction for legal ability and ethical standards, along with an A+ rating from the Better Business Bureau. Our attorneys are frequently featured in national media as trusted voices on immigration law and policy.
             </p>
 
             <p className="narrative-p">
@@ -90,7 +90,7 @@ export default function AboutUs() {
           <div className="narrative-image-banner">
             <img 
               src="/about-firm-team.jpg" 
-              alt="Colombo &amp; Hurd Law Firm Team and Practice" 
+              alt="Susi Visa Experts Law Firm Team and Practice" 
               className="narrative-img" 
             />
           </div>
@@ -231,7 +231,7 @@ export default function AboutUs() {
             </h2>
 
             <p className="narrative-p">
-              Colombo &amp; Hurd was built by immigrants, and that foundation continues to shape how we practice law. We understand the weight of uncertainty, the cost of delay, and what approval can mean for a family.
+              Susi Visa Experts was built by immigrants, and that foundation continues to shape how we practice law. We understand the weight of uncertainty, the cost of delay, and what approval can mean for a family.
             </p>
 
             <p className="narrative-p">

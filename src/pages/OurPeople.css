@@ -31,15 +31,10 @@
   box-shadow: 0 8px 30px rgba(3, 21, 54, 0.1);
   background-color: transparent;
 
-  /* Smooth Banner Slide In */
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.our-people-page.in-view .our-people-banner-wrapper {
+  /* Banner Display */
   opacity: 1;
   transform: translateY(0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .our-people-banner-img {
@@ -98,14 +93,9 @@
   background: transparent;
   cursor: pointer;
 
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.our-people-page.in-view .team-card {
   opacity: 1;
   transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Staggered card delays for smooth grid entry */
@@ -195,13 +185,13 @@
 @media (max-width: 1000px) {
   .team-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem 1rem;
+    gap: 2rem 1.15rem;
   }
 }
 
 @media (max-width: 720px) {
   .our-people-container {
-    padding: 1rem 1rem 4rem 1rem;
+    padding: 1rem 1.25rem 4rem 1.25rem;
   }
   .about-script {
     font-size: 2.5rem;
@@ -209,21 +199,38 @@
   .our-people-heading {
     font-size: 1.75rem;
   }
+  /* 1 Profile per row on mobile matching reference screenshot */
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 0.85rem;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .team-card-img-wrapper {
+    border-radius: 14px;
+  }
+  .team-card-badge {
+    width: 36px;
+    height: 36px;
+    bottom: 12px;
+    right: 12px;
+  }
+  .team-card-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+  .team-card-name {
+    font-size: 1.15rem;
+  }
+  .team-card-role {
+    font-size: 0.88rem;
   }
 }
 
 @media (max-width: 440px) {
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 0.75rem;
-  }
-  .team-card-name {
-    font-size: 0.92rem;
-  }
-  .team-card-role {
-    font-size: 0.76rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 310px;
   }
 }

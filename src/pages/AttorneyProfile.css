@@ -83,82 +83,117 @@
 .profile-hero-banner {
   width: 100%;
   background-color: #002868; /* Solid deep navy */
-  min-height: 280px;
-  padding: 130px 2rem 2.5rem 2rem;
+  min-height: auto;
+  padding: 135px 0 3.5rem 0; /* 0 side padding so inner container X alignment matches main container */
   box-sizing: border-box;
   color: #ffffff;
   position: relative;
+  z-index: 10;
+  overflow: visible;
 }
 
 .profile-hero-inner {
-  max-width: 1050px;
+  max-width: 1400px;
   margin: 0 auto;
-  display: flex;
-  justify-content: flex-end;
+  padding-left: 70px;
+  padding-right: 3rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 4.5rem;
+  align-items: flex-start;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 20;
 }
 
-.profile-hero-title-box {
-  width: calc(100% - 340px);
-  padding-left: 1rem;
-  padding-top: 0;
-  margin-top: 0;
+.profile-hero-left {
+  width: 300px;
+  max-width: 300px;
+  position: relative;
+  z-index: 9999;
+  box-sizing: border-box;
+}
+
+.profile-portrait-card {
+  width: 300px;
+  max-width: 300px;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 14px;
+  overflow: hidden;
+  position: absolute;
+  top: -10px;
+  left: 0;
+  box-shadow: 0 14px 36px rgba(3, 21, 54, 0.35);
+  background-color: #f8fafc;
+  z-index: 99999;
+  box-sizing: border-box;
+}
+
+.profile-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+}
+
+.profile-hero-right {
+  padding-top: 0.5rem;
+  padding-left: 2.25rem; /* Shifted slightly right as requested */
+  text-align: left;
 }
 
 .profile-hero-name {
   font-family: var(--font-family);
-  font-size: 2.45rem;
+  font-size: 2.75rem;
   font-weight: 700;
   color: #ffffff;
   margin-top: 0;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
   letter-spacing: -0.015em;
   line-height: 1.15;
+  text-align: left;
 }
 
 .profile-hero-role {
   font-family: var(--font-family);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #c5a072; /* warm subtle gold accent */
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #cf9f6c; /* warm subtle gold accent */
   margin-bottom: 0;
   letter-spacing: 0.02em;
+  text-align: left;
 }
 
 /* Official Main Grid Container matching colombohurdlaw.com .intro-grid */
 .profile-main-container {
-  max-width: 1050px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 2rem 5rem 2rem;
+  padding-top: 0;
+  padding-bottom: 5rem;
+  padding-left: 70px;
+  padding-right: 3rem;
   display: grid;
   grid-template-columns: 300px 1fr;
-  gap: 3.5rem;
+  gap: 4.5rem;
+  position: relative;
+  z-index: 5;
+  overflow: visible;
+  box-sizing: border-box;
 }
 
-/* Left Column with Overlapping Portrait Card (.intro-grid__image) */
+/* Left Column with Phone & CTA Button */
 .profile-left-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.profile-portrait-card {
-  width: 100%;
-  aspect-ratio: 4 / 4.8;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-top: -150px; /* Overlaps up into hero banner so top edge aligns level with attorney name */
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  background-color: #e2e8f0;
+  width: 300px;
+  max-width: 300px;
+  padding-top: 235px; /* Room for portrait card hanging down from hero section */
   position: relative;
   z-index: 5;
-}
-
-.profile-portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
+  box-sizing: border-box;
 }
 
 /* Phone Number Link matching colombohurdlaw.com */
@@ -197,7 +232,10 @@
 /* Request Consultation Button matching colombohurdlaw.com .schedule-call */
 .btn-profile-consultation {
   display: block;
-  width: 100%;
+  width: 280px;
+  max-width: 280px;
+  margin-left: 20px; /* Shifted further right to sit directly under image */
+  box-sizing: border-box;
   margin-top: 1.25rem;
   background-color: #cf9f6c;
   color: #ffffff;
@@ -226,8 +264,10 @@
 /* Right Column Content matching colombohurdlaw.com .intro-grid__content */
 .profile-right-col {
   padding-top: 2rem;
+  padding-left: 2.25rem; /* Shifted slightly right as requested */
   display: flex;
   flex-direction: column;
+  text-align: left;
 }
 
 .profile-back-link {
@@ -328,45 +368,90 @@
 @media (max-width: 900px) {
   .profile-hero-banner {
     min-height: auto;
-    padding: 100px 1.5rem 2rem 1.5rem;
+    padding: 110px 1.5rem 2rem 1.5rem;
+    text-align: center;
   }
   .profile-hero-inner {
-    justify-content: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 1.5rem;
   }
-  .profile-hero-title-box {
+  .profile-hero-left-spacer {
+    display: none;
+  }
+  .profile-portrait-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 88%;
+    max-width: 310px;
+    aspect-ratio: 1 / 1.05;
+    margin-top: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(3, 21, 54, 0.14);
+  }
+  .profile-hero-right {
+    order: -1;
     width: 100%;
-    padding-left: 0;
+    text-align: center;
     padding-top: 0;
+    padding-left: 0;
+  }
+  .profile-hero-name {
+    font-size: 2.15rem;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    text-align: center;
+  }
+  .profile-hero-role {
+    font-size: 1.05rem;
+    text-align: center;
   }
   .profile-main-container {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
+    padding: 1.5rem 1.5rem 4rem 1.5rem;
   }
   .profile-left-col {
-    max-width: 320px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
     margin: 0 auto;
-  }
-  .profile-portrait-card {
-    margin-top: -80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0;
   }
   .profile-right-col {
     padding-top: 0;
+    padding-left: 0;
+  }
+  .sticky-social-sidebar {
+    display: none;
   }
 }
 
 @media (max-width: 600px) {
   .profile-hero-banner {
-    padding: 90px 1.25rem 2rem 1.25rem;
+    padding: 100px 1.25rem 1.75rem 1.25rem;
   }
   .profile-hero-name {
     font-size: 1.85rem;
   }
-  .profile-main-container {
-    padding: 0 1.25rem 3.5rem 1.25rem;
+  .profile-portrait-card {
+    width: 88%;
+    max-width: 295px;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 14px;
   }
-  .sticky-social-sidebar {
-    top: auto;
-    bottom: 20px;
-    transform: none;
+  .profile-main-container {
+    padding: 1rem 1.25rem 3.5rem 1.25rem;
+  }
+  .btn-profile-consultation {
+    max-width: 310px;
   }
 }

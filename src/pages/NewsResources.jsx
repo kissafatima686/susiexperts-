@@ -17,7 +17,7 @@ export const newsArticlesPage1 = [
     id: 'mass-visa-pause-motion',
     title: "Amid Reports of Mass Visa 'Pause,' Groups File Emergency Motion to Enforce Court Order Striking Down 75-Country Visa Ban",
     category: 'litigation-updates',
-    badge: 'COLOMBO & HURD AND PARTNERS',
+    badge: 'SUSI VISA EXPERTS AND PARTNERS',
     bannerTitle: 'File Emergency Motion After Reports of Mass Visa "Pause"',
     bgGradient: 'linear-gradient(135deg, rgba(3, 21, 54, 0.92) 0%, rgba(5, 40, 101, 0.88) 100%)',
     bgImage: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80'
@@ -42,7 +42,7 @@ export const newsArticlesPage1 = [
   },
   {
     id: 'chambers-usa-2026-recognition',
-    title: 'Colombo & Hurd Earns Top Tier Recognition in 2026 Chambers USA Immigration Rankings',
+    title: 'Susi Visa Experts Earns Top Tier Recognition in 2026 Chambers USA Immigration Rankings',
     category: 'firm-news',
     badge: 'CHAMBERS USA 2026',
     bannerTitle: 'Recognized Among Nation\'s Top Immigration Law Firms',
@@ -145,10 +145,10 @@ export default function NewsResources() {
                   <span className="badge-chambers-text">Chambers USA 2026</span>
                 </div>
                 <h3 className="featured-overlay-title">
-                  Colombo &amp; Hurd Recognized as <strong>Leading Immigration Law Firm</strong> in Chambers USA 2026
+                  Susi Visa Experts Recognized as <strong>Leading Immigration Law Firm</strong> in Chambers USA 2026
                 </h3>
                 <div className="featured-overlay-logo">
-                  <span className="logo-symbol">CH</span> Colombo&amp;Hurd
+                  <span className="logo-symbol">(H)</span> Susi Visa Experts
                 </div>
               </div>
               <img 
@@ -161,7 +161,7 @@ export default function NewsResources() {
             {/* Right White Content Box */}
             <div className="featured-news-content-col">
               <h2 className="featured-news-title">
-                Colombo &amp; Hurd Recognized Among Nation's Leading Immigration Law Firms in 2026 Chambers USA Guide
+                Susi Visa Experts Recognized Among Nation's Leading Immigration Law Firms in 2026 Chambers USA Guide
               </h2>
 
               <Link to="/news/chambers-usa-2026-recognition" className="read-more-link">
@@ -191,9 +191,9 @@ export default function NewsResources() {
                   className="news-banner-bg" 
                 />
                 <div className="news-banner-overlay" style={{ background: article.bgGradient }}>
-                  <div className="banner-logo">
-                    <span className="banner-logo-icon">CH</span> ColomboHurd
-                  </div>
+                    <div className="banner-logo">
+                      <span className="banner-logo-icon">(H)</span> Susi Visa Experts
+                    </div>
                   <h3 className="news-banner-text">{article.bannerTitle}</h3>
                   <div className="banner-divider"></div>
                   <span className="news-card-badge">{article.badge}</span>

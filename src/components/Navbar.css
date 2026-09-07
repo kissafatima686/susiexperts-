@@ -1,26 +1,32 @@
-/* Main Header Wrapper - Fixed on top */
+/* ========================================================= */
+/* MAIN HEADER WRAPPER - FIXED STICKY TOP                    */
+/* ========================================================= */
 .navbar-header {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
+  max-width: 100vw;
   z-index: 1000;
   background: transparent;
-  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
   padding: 0.5rem 3.5rem 0.85rem 3.5rem;
   font-family: var(--font-family);
   box-sizing: border-box;
 }
 
-/* Scrolled State: Solid White Background for all pages */
+/* Scrolled State: Crisp White Glassmorphism Header */
 .navbar-header.scrolled {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 4px 20px rgba(3, 21, 54, 0.08);
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
   padding: 0.35rem 3.5rem 0.55rem 3.5rem;
 }
 
-/* Mega Hovered State: Solid Dark Navy Blue Background (#031536) when dropdown is active */
+/* Mega Hovered State: Solid Dark Navy (#031536) when mega menu is open */
 .navbar-header.mega-hovered {
   background-color: #031536 !important;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25) !important;
@@ -32,9 +38,12 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
-/* Base Utility Bar Layout */
+/* ========================================================= */
+/* TOP UTILITY BAR LAYOUT                                    */
+/* ========================================================= */
 .navbar-top-utility {
   display: flex;
   justify-content: flex-end;
@@ -43,7 +52,7 @@
   padding-bottom: 0.35rem;
   font-size: 0.72rem;
   margin-bottom: 0.45rem;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s ease;
 }
 
 .utility-item {
@@ -54,7 +63,7 @@
   align-items: center;
   gap: 0.35rem;
   cursor: pointer;
-  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .utility-item:hover {
@@ -67,7 +76,9 @@
   line-height: 1;
 }
 
-/* Main Navigation Row */
+/* ========================================================= */
+/* MAIN NAVIGATION ROW                                       */
+/* ========================================================= */
 .navbar-main-row {
   display: flex;
   align-items: center;
@@ -81,7 +92,7 @@
   gap: 0.75rem;
   text-decoration: none;
   flex-shrink: 0;
-  transition: color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.35s ease, transform 0.35s ease;
 }
 
 .navbar-brand:hover {
@@ -92,6 +103,7 @@
   height: 44px;
   width: auto;
   object-fit: contain;
+  transition: height 0.3s ease;
 }
 
 .brand-title {
@@ -99,7 +111,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: color 0.35s ease;
+  transition: color 0.35s ease, font-size 0.3s ease;
 }
 
 .navbar-right-section {
@@ -128,7 +140,7 @@
   padding: 0.55rem 0.95rem;
   border-radius: 8px;
   background-color: transparent;
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
   white-space: nowrap;
 }
 
@@ -145,7 +157,7 @@
   height: 6px;
   stroke-width: 1.8px;
   opacity: 0.85;
-  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, color 0.35s ease;
+  transition: transform 0.38s ease, opacity 0.35s ease, color 0.35s ease;
 }
 
 .nav-dropdown:hover .chevron-arrow {
@@ -167,7 +179,7 @@
   text-transform: uppercase;
   text-decoration: none;
   box-shadow: 0 3px 12px rgba(207, 159, 108, 0.3);
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
   white-space: nowrap;
   border: 1px solid transparent;
 }
@@ -191,20 +203,19 @@
   top: 100%;
   left: 0;
   right: 0;
-  width: 100vw;
-  background-color: #031536; /* Dark Navy Blue background matching header */
+  width: 100%;
+  background-color: #031536;
   padding: 0.4rem 0 1.75rem 0;
   box-shadow: 0 35px 80px rgba(0, 0, 0, 0.4);
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px) scale(0.99);
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
   pointer-events: none;
   z-index: 1001;
   box-sizing: border-box;
 }
 
-/* Show mega menu when is-open state is active */
 .nav-dropdown.mega-dropdown.is-open .mega-menu-dropdown {
   opacity: 1;
   visibility: visible;
@@ -212,10 +223,9 @@
   pointer-events: auto;
 }
 
-/* White Box Container - Expanded to full screen width with small side margin for dark blue */
 .mega-menu-white-box {
-  width: calc(100vw - 3.5rem);
-  max-width: none;
+  width: calc(100% - 2rem);
+  max-width: 1360px;
   margin: 0 auto;
   background-color: #ffffff;
   border-radius: 16px;
@@ -232,9 +242,8 @@
   width: 100%;
 }
 
-/* Column 1: Navy Card - Attorney Profile Blue (#002868) */
 .mega-card.navy-card {
-  background-color: #002868; /* Exact blue from attorney profile */
+  background-color: #002868;
   border-radius: 12px;
   padding: 2.1rem 1.6rem;
   color: #ffffff;
@@ -268,7 +277,6 @@
   border-bottom: none;
 }
 
-/* Links with exact Gold Pill rounded box hover effect */
 .mega-menu-list a {
   display: block;
   padding: 0.95rem 1.15rem;
@@ -278,19 +286,18 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   line-height: 1.4;
   box-sizing: border-box;
 }
 
 .mega-menu-list a:hover {
-  background-color: #cf9f6c; /* Warm Gold Pill Rounded Box matching screenshot */
+  background-color: #cf9f6c;
   color: #ffffff !important;
   box-shadow: 0 6px 18px rgba(207, 159, 108, 0.38);
   transform: translateX(4px);
 }
 
-/* Column 2: Warm Beige Center Card (#f4ede4) */
 .mega-card.beige-card {
   background-color: #f4ede4;
   border-radius: 12px;
@@ -323,7 +330,6 @@
   color: #031536;
   font-size: 0.88rem;
   font-weight: 600;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mega-menu-list.dark-text a:hover {
@@ -333,7 +339,6 @@
   transform: translateX(4px);
 }
 
-/* Column 3: Warm Gold/Tan Card (#cf9f6c) */
 .mega-card.gold-card {
   background-color: #cf9f6c;
   border-radius: 12px;
@@ -407,8 +412,7 @@
 }
 
 /* ========================================================= */
-/* THEME 1: Light Top Pages (e.g. /our-people list page)     */
-/* Always keep text blue (#031536) at start and upon scroll */
+/* THEMES: LIGHT & DARK TOP PAGES                            */
 /* ========================================================= */
 .theme-light-top .brand-title {
   color: #031536;
@@ -427,10 +431,7 @@
   color: var(--accent-beige);
 }
 
-/* ========================================================= */
-/* THEME 2: Dark Top Pages (e.g. /our-people/:id profile)    */
-/* White text at start, changes to blue (#031536) on scroll */
-/* ========================================================= */
+/* Dark Top Pages (Not Scrolled) */
 .theme-dark-top:not(.scrolled) .brand-title {
   color: #ffffff;
 }
@@ -448,7 +449,7 @@
   color: #ffffff;
 }
 
-/* When theme-dark-top is scrolled: turn text to blue on white bg */
+/* Dark Top Pages (Scrolled) */
 .theme-dark-top.scrolled .brand-title {
   color: #031536;
 }
@@ -466,7 +467,7 @@
   color: var(--accent-beige);
 }
 
-/* When MEGA HOVERED state is active: FORCE dark navy header background (#031536) and white text */
+/* Mega Hovered State */
 .navbar-header.mega-hovered {
   background-color: #031536 !important;
 }
@@ -488,34 +489,270 @@
   color: #ffffff !important;
 }
 
-/* Responsive */
+/* ========================================================= */
+/* MOBILE HAMBURGER TOGGLE BUTTON & DRAWER                   */
+/* ========================================================= */
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 3px 0;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  z-index: 1010;
+  position: relative;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #031536;
+  border-radius: 2px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background-color 0.3s ease;
+  transform-origin: center;
+}
+
+.theme-dark-top:not(.scrolled) .hamburger-bar {
+  background-color: #ffffff;
+}
+
+.scrolled .hamburger-bar,
+.theme-light-top .hamburger-bar,
+.mega-hovered .hamburger-bar,
+.mobile-menu-active .hamburger-bar {
+  background-color: #031536;
+}
+
+/* Perfect centered symmetrical Cross (X) icon when mobile menu is active */
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Mobile Drawer Overlay & Panel */
+.mobile-nav-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(3, 21, 54, 0.18);
+  border-top: 1px solid #edf2f7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  opacity: 0;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.mobile-nav-drawer.is-open {
+  max-height: 85vh;
+  opacity: 1;
+  overflow-y: auto;
+}
+
+.mobile-nav-content {
+  padding: 20px 20px 32px 20px;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #031536;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-nav-item:hover {
+  color: #002868;
+  background-color: #f8fafc;
+}
+
+.mobile-subnav-list {
+  list-style: none;
+  padding: 8px 0 8px 16px;
+  margin: 0;
+  background-color: #f8fafc;
+  border-radius: 6px;
+}
+
+.mobile-subnav-list li a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+}
+
+.mobile-subnav-list li a:hover {
+  color: #032256;
+}
+
+.accordion-chevron {
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.accordion-chevron.open {
+  transform: rotate(180deg);
+}
+
+.mobile-drawer-cta-wrap {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mobile-contact-btn {
+  display: block !important;
+  width: 100%;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #cf9f6c !important;
+  color: #031536 !important;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+.mobile-utility-bar {
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.mobile-utility-link {
+  color: #002868;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-lang-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* ========================================================= */
+/* RESPONSIVE BREAKPOINTS                                    */
+/* ========================================================= */
 @media (max-width: 1200px) {
+  .navbar-header {
+    padding: 0.5rem 2rem 0.75rem 2rem;
+  }
+  .navbar-header.scrolled {
+    padding: 0.35rem 2rem 0.5rem 2rem;
+  }
   .mega-menu-inner {
     grid-template-columns: 250px 1fr 250px;
     gap: 1rem;
   }
-}
-
-@media (max-width: 1024px) {
-  .navbar-header {
-    padding: 0.5rem 1.5rem 0.65rem 1.5rem;
-  }
   .nav-links-menu {
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
   .nav-link {
     font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
   }
   .navbar-right-section {
     gap: 1.25rem;
   }
-  .mega-menu-dropdown {
+}
+
+@media (max-width: 992px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .mobile-nav-drawer {
+    display: block;
+  }
+  .navbar-right-section {
     display: none;
+  }
+  .navbar-top-utility {
+    display: none;
+  }
+  .navbar-header {
+    padding: 0.75rem 1.25rem !important;
+    box-sizing: border-box !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+  .navbar-header.theme-dark-top:not(.scrolled):not(.mobile-menu-active) {
+    background-color: rgba(3, 21, 54, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .navbar-header.theme-dark-top:not(.scrolled):not(.mobile-menu-active) .brand-title {
+    color: #ffffff !important;
+  }
+  .navbar-header.theme-dark-top:not(.scrolled):not(.mobile-menu-active) .hamburger-bar {
+    background-color: #ffffff !important;
+  }
+  .navbar-header.scrolled,
+  .navbar-header.theme-light-top,
+  .navbar-header.mobile-menu-active {
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(3, 21, 54, 0.08);
+    border-bottom: 1px solid #edf2f7;
+  }
+  .navbar-header.scrolled .brand-title,
+  .navbar-header.theme-light-top .brand-title,
+  .navbar-header.mobile-menu-active .brand-title {
+    color: #031536 !important;
+  }
+  .navbar-header.scrolled .hamburger-bar,
+  .navbar-header.theme-light-top .hamburger-bar,
+  .navbar-header.mobile-menu-active .hamburger-bar {
+    background-color: #031536 !important;
   }
 }
 
-@media (max-width: 860px) {
-  .nav-links-menu {
-    display: none;
+@media (max-width: 480px) {
+  .navbar-header {
+    padding: 0.65rem 0.85rem !important;
+  }
+  .brand-logo-img {
+    height: 36px;
+  }
+  .brand-title {
+    font-size: 1.12rem;
+  }
+  .navbar-brand {
+    gap: 0.5rem;
   }
 }
